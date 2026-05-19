@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Energy Bands &amp; Band Gaps — Insulators, Semiconductors, Conductors</title>
+<link rel="icon" type="image/jpeg" href="images/president_giuse.jpg">
+<meta property="og:title" content="Energy Bands & Band Gaps — Insulators, Semiconductors, Conductors">
+<meta property="og:image" content="https://gpham321.github.io/physics-sim/images/president_giuse.jpg">
+<meta property="og:url" content="https://gpham321.github.io/physics-sim/energy_bands.html">
+<meta property="og:type" content="website">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  :root {
+    --bg: #0e1016;
+    --panel: #161924;
+    --panel-2: #1d2130;
+    --text: #e6e8ef;
+    --muted: #9aa2b6;
+    --accent: #66d9ef;
+    --good: #a6e22e;
+    --bad: #ff5f6d;
+    --warn: #ffd166;
+    --magenta: #ff4db8;
+    --border: #2a2f43;
+    --valence: #66d9ef;
+    --conduction: #ff9a4d;
+    --gap: #ff5f6d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 24px 80px;
+    background: radial-gradient(1200px 800px at 20% -10%, #1b2030 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    position: relative;
+  }
+  .portrait {
+    position: absolute; top: 22px; right: 28px;
+    width: 72px; height: 72px;
+    border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--accent);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    z-index: 10;
+  }
+  @media (max-width: 760px) {
+    .portrait { width: 52px; height: 52px; top: 12px; right: 14px; }
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { font-weight: 600; letter-spacing: 0.3px; margin-bottom: 8px; }
+  h2 { margin-top: 0; color: var(--accent); font-weight: 600; }
+  h3 { margin: 0 0 12px; color: var(--text); font-weight: 600; }
+  .lead { color: var(--muted); margin-top: 0; max-width: 760px; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 24px;
+    margin: 24px 0; box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+  }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    margin: 24px 0;
+  }
+  .grid-3 {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
+    margin: 24px 0;
+  }
+  .grid-4 {
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px;
+    margin: 18px 0;
+  }
+  @media (max-width: 880px) {
+    .grid, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px;
+  }
+  canvas {
+    display: block; width: 100%;
+    background: #04060d;
+    border: 1px solid var(--border); border-radius: 8px;
+  }
+  canvas.tall  { height: 460px; }
+  canvas.med   { height: 320px; }
+  canvas.short { height: 220px; }
+  .meters {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;
+  }
+  .meters.three { grid-template-columns: 1fr 1fr 1fr; }
+  .meters.four  { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  @media (max-width: 760px) {
+    .meters.four  { grid-template-columns: 1fr 1fr; }
+  }
+  .meter {
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .meter-label {
+    font-size: 11px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.6px;
+  }
+  .meter-val {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 17px; color: var(--accent);
+  }
+  .meter-val.good { color: var(--good); }
+  .meter-val.warn { color: var(--warn); }
+  .meter-val.bad  { color: var(--bad); }
+  .slider-grid { display: grid; gap: 18px; }
+  .slider-grid.cols-2 { grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  @media (max-width: 760px) {
+    .slider-grid.cols-2 { grid-template-columns: 1fr; }
+  }
+  .slider-row label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 6px; font-size: 14px;
+  }
+  .slider-row input[type="range"] {
+    width: 100%; accent-color: var(--accent); cursor: pointer;
+  }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .mono { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--accent); }
+  select, .picker {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    width: 100%;
+  }
+  select:focus { outline: none; border-color: var(--accent); }
+  .radio-row {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px;
+  }
+  .radio-row label {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .radio-row label:hover { border-color: var(--accent); }
+  .radio-row input[type="radio"] { display: none; }
+  .radio-row input[type="radio"]:checked + span { color: var(--accent); }
+  .radio-row label:has(input:checked) {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, #1b2c4a 0%, #112038 100%);
+  }
+  .formula-box {
+    background: rgba(102, 217, 239, 0.06);
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px; border-radius: 6px;
+    margin: 12px 0;
+  }
+  .principle-callout {
+    background: rgba(255, 209, 102, 0.08);
+    border-left: 4px solid var(--warn);
+    padding: 14px 18px; border-radius: 6px;
+    margin: 16px 0;
+  }
+  .principle-callout strong { color: var(--warn); }
+  .good-callout {
+    background: rgba(166, 226, 46, 0.06);
+    border-left: 4px solid var(--good);
+    padding: 12px 16px; border-radius: 6px;
+    margin: 12px 0;
+  }
+  .key-takeaway {
+    background: rgba(255, 77, 184, 0.08);
+    border: 1px solid rgba(255, 77, 184, 0.4);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+  }
+  .key-takeaway strong { color: var(--magenta); }
+  ul { margin-top: 6px; }
+  ul li { margin-bottom: 4px; }
+  mjx-container { color: var(--text) !important; }
+  table.lvl {
+    width: 100%; border-collapse: collapse;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 13px;
+  }
+  table.lvl th, table.lvl td {
+    padding: 6px 10px; text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  table.lvl th {
+    color: var(--muted); font-weight: normal;
+    text-transform: uppercase; letter-spacing: 0.6px; font-size: 11px;
+  }
+  table.lvl tr.active td { color: var(--accent); }
+  .legend {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    font-size: 12px; color: var(--muted);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    margin-top: 10px;
+  }
+  .legend .swatch {
+    display: inline-block; width: 14px; height: 14px;
+    border-radius: 3px; vertical-align: middle;
+    margin-right: 6px;
+  }
+  .legend .swatch.valence    { background: var(--valence); }
+  .legend .swatch.conduction { background: var(--conduction); opacity: 0.45; }
+  .legend .swatch.gap        { background: var(--gap); opacity: 0.4; }
+  .legend .swatch.electron   { background: var(--good); border-radius: 50%; }
+
+  /* multiple-choice question */
+  .mc-question {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .mc-question .q-text {
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .mc-options { display: flex; flex-direction: column; gap: 6px; }
+  .mc-options button {
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mc-options button:hover { border-color: var(--accent); }
+  .mc-options button.right {
+    border-color: var(--good);
+    background: rgba(166,226,46,0.12);
+    color: var(--good);
+  }
+  .mc-options button.wrong {
+    border-color: var(--bad);
+    background: rgba(255,95,109,0.12);
+    color: var(--bad);
+  }
+  .mc-feedback {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .mc-feedback.show { display: block; }
+  .mc-feedback ul { padding-left: 18px; }
+
+  .ref-block {
+    background: var(--panel-2);
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13.5px;
+  }
+  .ref-block .tag {
+    display: inline-block;
+    background: rgba(102,217,239,0.15);
+    color: var(--accent);
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    margin-right: 6px;
+  }
+</style>
+</head>
+<body>
+<a href="index.html"><img src="images/president_giuse.jpg" alt="President Giuse" class="portrait"></a>
+<div class="wrap">
+
+<h1>Energy Bands &amp; Band Gaps</h1>
+<p class="lead">When two atoms come together, their electron energy levels split. When 10<sup>23</sup> atoms come together — i.e., a solid — those split levels fuse into continuous <em>bands</em>. Whether the band right above the highest filled level is reachable (or just out of reach) is what makes a chunk of carbon a diamond that won't conduct, a chunk of silicon a chip you can dope into a transistor, and a chunk of copper a wire.</p>
+
+<!-- ============================================================ -->
+<!-- 1. BACKGROUND — BONDING & ANTIBONDING                        -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>1. Two atoms — bonding vs. antibonding</h2>
+<p>Start with a single hydrogen atom. Its 1s electron sits at the Rydberg energy <span class="mono">E₁ = −13.6 eV</span>. Bring a second hydrogen atom close, and one of two things happens:</p>
+
+<div class="principle-callout">
+<strong>Pauli's rule applied to two H atoms.</strong> Two electrons can share an orbital only if they have <em>opposite</em> spins. Spin-up + spin-down on the same overlapping 1s creates a <strong>bonding</strong> state with energy <em>lower</em> than −13.6 eV — a stable H₂ molecule. Spin-up + spin-up <em>can't</em> share that orbital, so one electron is pushed up into an <strong>antibonding</strong> state with energy <em>higher</em> than −13.6 eV — the atoms repel. The single Rydberg level splits in two.
+</div>
+
+<p>The amount of splitting depends on how close the two atoms get. The interactive below lets you slide them together and watch the bonding (lower) and antibonding (upper) curves emerge.</p>
+
+<div class="card">
+  <div class="slider-grid cols-2">
+    <div class="slider-row">
+      <label><span>Separation distance <span class="mono">d</span></span><span id="hhDistRead" class="mono">2.0 Å</span></label>
+      <input type="range" id="hhDist" min="0.4" max="4.5" step="0.01" value="2.0">
+      <div class="hint">Equilibrium bond length for H₂ is ≈ 0.74 Å.</div>
+    </div>
+    <div class="slider-row">
+      <label><span>Spin configuration</span></label>
+      <div class="radio-row" id="hhSpin">
+        <label><input type="radio" name="spin" value="opp" checked><span>↑↓ opposite (bond forms)</span></label>
+        <label><input type="radio" name="spin" value="same"><span>↑↑ same (no bond)</span></label>
+      </div>
+      <div class="hint">Pauli forbids same-spin sharing of one orbital.</div>
+    </div>
+  </div>
+  <canvas id="cvHH" class="med" style="margin-top:18px;"></canvas>
+  <div class="meters three">
+    <div class="meter"><div class="meter-label">Bonding state</div><div class="meter-val good" id="hhBondE">−14.5 eV</div></div>
+    <div class="meter"><div class="meter-label">Antibonding state</div><div class="meter-val bad" id="hhAntiE">−12.7 eV</div></div>
+    <div class="meter"><div class="meter-label">Splitting</div><div class="meter-val" id="hhSplit">1.8 eV</div></div>
+  </div>
+  <div class="legend">
+    <span><span class="swatch" style="background:var(--good);"></span>bonding (occupied if ↑↓)</span>
+    <span><span class="swatch" style="background:var(--bad);"></span>antibonding (occupied if ↑↑)</span>
+    <span><span class="swatch" style="background:#888;height:2px;width:24px;border-radius:0;"></span>isolated-atom Rydberg level</span>
+  </div>
+</div>
+
+<p style="margin-top: 14px;">Two takeaways from this picture, both important for the rest of the page:</p>
+<ul>
+  <li><strong>Each atomic level splits into two when two atoms come together.</strong> One drops (bonding), one rises (antibonding). The lower one is the new molecular orbital.</li>
+  <li><strong>The total number of states is conserved.</strong> 1 atom has 1 state per level; 2 atoms have 2 states per level (1 bonding + 1 antibonding). Both states can hold 2 electrons (one of each spin). That accounting keeps working as we add more atoms.</li>
+</ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- 2. ENERGY vs INTERATOMIC DISTANCE — Figure 9.15 style         -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>2. Energy vs. interatomic distance — the &ldquo;dip&rdquo; that becomes a band</h2>
+<p>This is the textbook picture (UPv3 Figure 9.15). Start with N isolated atoms far apart on the right side of the plot: every atom has the same energy levels, so each level is N-fold degenerate (a single horizontal line). Now bring the atoms together. Each level fans out into N branches — the same splitting as the H&ndash;H bonding/antibonding pair from Section 1, but now with N states instead of two. The lowest branches are the most <strong>bonding</strong> (the electron wavefunction concentrates between atoms, dropping the energy &mdash; this is the &ldquo;dip&rdquo;). The highest branches are the most <strong>antibonding</strong> (the wavefunction has nodes between atoms, raising the energy). At a real-crystal spacing, each fan has spread into a continuous <em>band</em>, and the forbidden region between two bands is the <strong>band gap</strong>.</p>
+
+<div class="grid">
+  <div class="card">
+    <h3>2D lattice of atoms</h3>
+    <canvas id="cvLattice" class="med"></canvas>
+    <div class="slider-row" style="margin-top: 14px;">
+      <label><span>Number of atoms <span class="mono">N</span></span><span id="latticeNRead" class="mono">16 atoms (4×4)</span></label>
+      <input type="range" id="latticeN" min="1" max="6" step="1" value="4">
+      <div class="hint">Multiples of 2: 2, 4, 8, 16, 32, 64. The lattice grid expands to keep the shape roughly square.</div>
+    </div>
+    <div class="slider-row" style="margin-top: 14px;">
+      <label><span>Interatomic spacing <span class="mono">d</span></span><span id="latticeDRead" class="mono">2.0 Å</span></label>
+      <input type="range" id="latticeD" min="0.7" max="5.0" step="0.02" value="2.0">
+      <div class="hint">Real bond lengths: C–C in diamond ≈ 1.54 Å · Si–Si ≈ 2.35 Å · Cu–Cu ≈ 2.56 Å. Drag to walk along the horizontal axis of the right plot.</div>
+    </div>
+    <div class="meters three" style="margin-top: 12px;">
+      <div class="meter"><div class="meter-label">N atoms</div><div class="meter-val" id="latticeNMeter">16</div></div>
+      <div class="meter"><div class="meter-label">Levels per band</div><div class="meter-val" id="latticeLevels">16</div></div>
+      <div class="meter"><div class="meter-label">Total states (incl. spin)</div><div class="meter-val" id="latticeStates">32</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Energy vs. d — Figure 9.15 fan plot</h3>
+    <canvas id="cvFan" class="tall"></canvas>
+    <div class="legend">
+      <span><span class="swatch" style="background:var(--good);"></span>bonding states (lower half of band)</span>
+      <span><span class="swatch" style="background:var(--bad);"></span>antibonding states (upper half)</span>
+      <span><span class="swatch" style="background:rgba(255,95,109,0.45);"></span>band gap</span>
+      <span><span class="swatch" style="background:#66d9ef;height:2px;width:18px;border-radius:0;"></span>current d</span>
+    </div>
+    <div class="meters three" style="margin-top: 12px;">
+      <div class="meter"><div class="meter-label">Lower band width</div><div class="meter-val" id="fanWLower">2.4 eV</div></div>
+      <div class="meter"><div class="meter-label">Upper band width</div><div class="meter-val" id="fanWUpper">3.6 eV</div></div>
+      <div class="meter"><div class="meter-label">Band gap at this d</div><div class="meter-val" id="fanGap">3.4 eV</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="principle-callout">
+<strong>Where the &ldquo;dip&rdquo; comes from.</strong> Look at the lowest curve in the lower fan — the fully bonding state. As two atoms approach from far apart, two things happen at once: <strong>(i)</strong> electron sharing pulls the energy <em>down</em> (the coupling <span class="mono">J(r)</span> grows as orbital overlap increases); <strong>(ii)</strong> the cores start to feel each other and a hard short-range repulsion <span class="mono">R(r)</span> pushes the energy <em>up</em>. Bonding lets <span class="mono">J</span> win out over <span class="mono">R</span> for a stretch of intermediate r → the curve dips below the asymptote. At <span class="mono">r = r_eq</span> the two effects balance — that's the bottom of the well, the equilibrium bond length. For r &lt; r_eq the repulsion dominates and the curve climbs steeply. The <em>antibonding</em> curves don't get the electron-sharing gain — for them <span class="mono">J</span> <em>adds</em> to <span class="mono">R</span> (both repulsive), so they rise <em>monotonically</em> as r decreases. That's why only the lowest curve in each fan shows a dip.
+</div>
+
+<div class="key-takeaway">
+<strong>Bonding ↓, antibonding ↑, gap in between.</strong> Each of the N curves on the lower fan is a molecular orbital with some <em>bonding character</em> (electrons piled between atoms → lower energy); each on the upper fan is mostly <em>antibonding</em>. At a typical crystal spacing the curves span a few eV — that's the band <em>width</em>. The energy between &ldquo;highest state of the lower band&rdquo; and &ldquo;lowest state of the upper band&rdquo; is the <strong>band gap</strong>. Slide r leftward in the plot and the two bands widen as orbitals overlap more strongly — the gap shrinks. Push hard enough and the bands actually cross: the top of one band rises above the bottom of the other and the gap goes negative (the meter switches to &ldquo;bands overlap — metal&rdquo;). Make the gap small but positive → semiconductor; make it big → insulator; close it → metal.
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 3. N ATOMS → BANDS                                            -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>3. From N atoms to a continuous band</h2>
+<p>From the worksheet: with 4 atoms, each atomic level splits into 4. With 9 atoms, 9 splits. With 36 atoms, the lines crowd so close they look continuous. In a real crystal there are <span class="mono">~10<sup>23</sup></span> atoms — the levels merge into a <strong>band</strong> with a continuous range of allowed energies. The width of the band depends on how strongly the atoms interact (closer ≈ stronger overlap ≈ wider band).</p>
+
+<div class="formula-box">
+  <strong>Rule of thumb:</strong> &nbsp; <span class="mono">N atoms → N split levels per original atomic level</span>. Each level holds 2 electrons (spin ↑ and ↓), so the band can hold <span class="mono">2N</span> electrons total.
+</div>
+
+<div class="card">
+  <div class="slider-row">
+    <label><span>Number of atoms <span class="mono">N</span></span><span id="nAtomsRead" class="mono">9</span></label>
+    <input type="range" id="nAtoms" min="1" max="200" step="1" value="9">
+    <div class="hint">Drag to add atoms. Watch the discrete lines melt into a band.</div>
+  </div>
+  <canvas id="cvN" class="med" style="margin-top:14px;"></canvas>
+  <div class="meters three">
+    <div class="meter"><div class="meter-label">Levels per band</div><div class="meter-val" id="nLevels">9</div></div>
+    <div class="meter"><div class="meter-label">Max electrons per band</div><div class="meter-val" id="nCapacity">18</div></div>
+    <div class="meter"><div class="meter-label">Looks like</div><div class="meter-val" id="nLooksLike">discrete</div></div>
+  </div>
+</div>
+
+<div class="key-takeaway">
+<strong>Why this is the whole story.</strong> Once you accept that (i) atomic levels split when atoms get close and (ii) the number of states stacks linearly with N, everything that follows — insulators, conductors, semiconductors, doping, diodes, LEDs — is just bookkeeping about which bands are full and how wide the gap is between the highest filled band and the lowest empty one.
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 3. THE FOUR MATERIAL CATEGORIES                              -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>4. The four cases — what determines insulator, semiconductor, or conductor</h2>
+<p>For each material, draw a horizontal axis of "filled vs empty" states stacked by energy. The <strong>valence band</strong> is the highest band that contains electrons at <span class="mono">T = 0</span>. The <strong>conduction band</strong> is the lowest band that's empty (or partially empty). The gap between them — <span class="mono">E<sub>g</sub></span> — sets everything.</p>
+
+<div class="grid-4">
+
+  <div class="card">
+    <h3 style="color: var(--bad);">Insulator</h3>
+    <canvas class="short" id="cvCatInsulator"></canvas>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px;">Valence band <strong>full</strong>; conduction band <strong>empty</strong>; gap <strong>large</strong> (&gt; 3 eV). Thermal energy <span class="mono">kT ≈ 0.025 eV</span> at room temperature can't promote any electron. Diamond, NaCl, quartz.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="color: var(--warn);">Wide-gap / transparent insulator</h3>
+    <canvas class="short" id="cvCatWideGap"></canvas>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px;">Same as insulator but the gap is so big it's wider than visible photons (1.65–3.10 eV). Visible light can't be absorbed → the material is <strong>transparent</strong>. Diamond, sapphire, quartz, GaN.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="color: var(--accent);">Semiconductor</h3>
+    <canvas class="short" id="cvCatSemi"></canvas>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px;">Valence band <strong>full</strong>; conduction band <strong>empty at T = 0</strong>; gap <strong>small</strong> (~0.1–3 eV). Thermal energy or a visible photon can kick electrons up. Si (1.1 eV), Ge (0.67 eV), GaAs (1.42 eV).</p>
+  </div>
+
+  <div class="card">
+    <h3 style="color: var(--good);">Conductor (metal)</h3>
+    <canvas class="short" id="cvCatMetal"></canvas>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px;">Either the valence band is <strong>partially filled</strong> (Na, Cu, Au — one valence electron) <em>or</em> the valence and conduction bands <strong>overlap</strong> (Mg, Al). Empty states sit infinitesimally above filled ones, so electrons are mobile at any temperature.</p>
+  </div>
+
+</div>
+
+<div class="principle-callout">
+<strong>Visible-light test.</strong> Visible photons span <span class="mono">~1.65 eV (red)</span> to <span class="mono">~3.10 eV (violet)</span>. If <span class="mono">E<sub>g</sub> &gt; 3.1 eV</span> → no visible photon has enough energy → <strong>transparent</strong>. If <span class="mono">E<sub>g</sub> &lt; 1.65 eV</span> → every visible photon can be absorbed → <strong>opaque</strong> (with a metallic luster if it's a conductor). If <span class="mono">1.65 &lt; E<sub>g</sub> &lt; 3.10 eV</span> → only the higher-energy photons (blue/violet end) are absorbed, the rest pass through — the material looks <strong>colored</strong>.
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 4. MAIN INTERACTIVE — MATERIAL EXPLORER                      -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>5. Material explorer — change the element and bond type</h2>
+<p>Pick a material from the dropdown (or build one from scratch by selecting two elements and a bond type) and watch the band diagram, the visible-light absorption strip, and the classification update.</p>
+
+<div class="grid">
+  <div class="card">
+    <div class="slider-row">
+      <label><span>Material preset</span></label>
+      <select id="matSelect">
+        <optgroup label="Insulators (wide gap)">
+          <option value="diamond">Diamond (C, covalent) — 5.47 eV</option>
+          <option value="quartz">Quartz (SiO₂, ionic-covalent) — 9.0 eV</option>
+          <option value="nacl">Salt (NaCl, ionic) — 8.5 eV</option>
+          <option value="mgo">Magnesium oxide (MgO, ionic) — 7.8 eV</option>
+          <option value="al2o3">Sapphire (Al₂O₃, ionic) — 8.8 eV</option>
+        </optgroup>
+        <optgroup label="Wide-gap semiconductors (visible LEDs)">
+          <option value="gan">Gallium nitride (GaN) — 3.4 eV</option>
+          <option value="sic">Silicon carbide (SiC) — 3.0 eV</option>
+          <option value="zns">Zinc sulfide (ZnS) — 3.6 eV</option>
+        </optgroup>
+        <optgroup label="Semiconductors">
+          <option value="gap2">Gallium phosphide (GaP) — 2.26 eV</option>
+          <option value="cdse">Cadmium selenide (CdSe) — 1.74 eV</option>
+          <option value="gaas" selected>Gallium arsenide (GaAs) — 1.42 eV</option>
+          <option value="silicon">Silicon (Si, covalent) — 1.12 eV</option>
+          <option value="germanium">Germanium (Ge, covalent) — 0.67 eV</option>
+          <option value="insb">Indium antimonide (InSb) — 0.17 eV</option>
+        </optgroup>
+        <optgroup label="Metals (conductors)">
+          <option value="copper">Copper (Cu, metallic)</option>
+          <option value="aluminum">Aluminum (Al, metallic)</option>
+          <option value="sodium">Sodium (Na, metallic)</option>
+          <option value="gold">Gold (Au, metallic)</option>
+          <option value="iron">Iron (Fe, metallic)</option>
+        </optgroup>
+        <optgroup label="Build your own">
+          <option value="custom">Custom — use the controls below</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <div id="customControls" style="display:none; margin-top:14px;">
+      <div class="slider-row">
+        <label><span>Element A (cation / less electronegative)</span></label>
+        <select id="elemA">
+          <option value="H">Hydrogen (H)</option>
+          <option value="Li">Lithium (Li)</option>
+          <option value="Na">Sodium (Na)</option>
+          <option value="Mg">Magnesium (Mg)</option>
+          <option value="Al">Aluminum (Al)</option>
+          <option value="Si" selected>Silicon (Si)</option>
+          <option value="Ga">Gallium (Ga)</option>
+          <option value="Ge">Germanium (Ge)</option>
+          <option value="In">Indium (In)</option>
+          <option value="Cu">Copper (Cu)</option>
+          <option value="C">Carbon (C)</option>
+        </select>
+      </div>
+      <div class="slider-row" style="margin-top:10px;">
+        <label><span>Element B (anion / more electronegative)</span></label>
+        <select id="elemB">
+          <option value="">— same as A (single element) —</option>
+          <option value="N">Nitrogen (N)</option>
+          <option value="O">Oxygen (O)</option>
+          <option value="F">Fluorine (F)</option>
+          <option value="P">Phosphorus (P)</option>
+          <option value="S">Sulfur (S)</option>
+          <option value="Cl">Chlorine (Cl)</option>
+          <option value="As">Arsenic (As)</option>
+          <option value="Se">Selenium (Se)</option>
+          <option value="Br">Bromine (Br)</option>
+        </select>
+      </div>
+      <div class="slider-row" style="margin-top:10px;">
+        <label><span>Bond type (set automatically from electronegativity difference)</span></label>
+        <div class="radio-row" id="bondTypeRow">
+          <label><input type="radio" name="bondtype" value="auto" checked><span>auto</span></label>
+          <label><input type="radio" name="bondtype" value="metallic"><span>metallic</span></label>
+          <label><input type="radio" name="bondtype" value="covalent"><span>covalent</span></label>
+          <label><input type="radio" name="bondtype" value="ionic"><span>ionic</span></label>
+        </div>
+        <div class="hint" id="bondHint">Electronegativity difference: 0.00 → metallic / covalent depending on electronegativity.</div>
+      </div>
+    </div>
+
+    <div class="meters four" style="margin-top:14px;">
+      <div class="meter"><div class="meter-label">Class</div><div class="meter-val" id="mClass">Semiconductor</div></div>
+      <div class="meter"><div class="meter-label">Band gap E_g</div><div class="meter-val" id="mEg">1.42 eV</div></div>
+      <div class="meter"><div class="meter-label">Bond type</div><div class="meter-val" id="mBond">Covalent</div></div>
+      <div class="meter"><div class="meter-label">Conducts at 300 K?</div><div class="meter-val" id="mConducts">A little</div></div>
+    </div>
+
+    <div class="meters" style="margin-top:10px;">
+      <div class="meter"><div class="meter-label">Visible photons that can excite an electron</div><div class="meter-val" id="mAbsorb">All (E_g &lt; 1.65 eV)</div></div>
+      <div class="meter"><div class="meter-label">Appearance</div><div class="meter-val" id="mLook">Opaque (metallic look)</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom: 8px;">Band diagram</h3>
+    <canvas id="cvMat" class="tall"></canvas>
+    <div class="legend">
+      <span><span class="swatch valence"></span>valence band (filled)</span>
+      <span><span class="swatch conduction"></span>conduction band (empty/partial)</span>
+      <span><span class="swatch gap"></span>band gap (forbidden)</span>
+      <span><span class="swatch electron"></span>electron</span>
+    </div>
+    <h3 style="margin-top:18px; margin-bottom:8px;">Visible-light absorption</h3>
+    <canvas id="cvSpec" class="short"></canvas>
+    <div class="hint" id="specHint" style="margin-top:6px;">Photons with energy &lt; E_g pass through (transparent at those wavelengths). Photons with energy ≥ E_g are absorbed.</div>
+  </div>
+</div>
+
+<div class="good-callout" id="materialBlurb">
+GaAs is the classic direct-gap semiconductor: at 1.42 eV its gap sits just below red light, so red LEDs and laser diodes are easy to make from it. It's a covalent solid (with a slight ionic character because As is more electronegative than Ga), arsenic-doped silicon (n-type) is a different story — covered in the diode/LED simulation.
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 5. CONCEPT-CHECK — WORKSHEET 8A MULTIPLE CHOICE              -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>6. Concept check — the worksheet's three trick questions</h2>
+<p>The Topic 15 worksheet asks three multiple-choice questions; for each one <em>more than one answer can be right</em>. Click an option to check it. Multiple-correct, so click each one you think is true.</p>
+
+<div class="mc-question" id="q1">
+  <div class="q-text">1. Pure, single-crystal diamond is <strong>transparent to visible photons</strong>. What does that tell you about the band structure of diamond?</div>
+  <div class="mc-options">
+    <button data-correct="true">(a) The valence band is full, the conduction band is empty</button>
+    <button data-correct="false">(b) There is a partially filled conduction band</button>
+    <button data-correct="true">(c) There is a gap between filled and unfilled energy bands</button>
+    <button data-correct="true">(d) The band gap is larger than 3 eV</button>
+  </div>
+  <div class="mc-feedback">
+    <strong>Correct: (a), (c), (d).</strong>
+    <ul>
+      <li><strong>(a) ✓</strong> — if the valence band weren't full, transitions <em>within</em> it would absorb visible light.</li>
+      <li><strong>(b) ✗</strong> — a partially filled conduction band is what makes a <em>metal</em>, and metals are <em>opaque</em> because electrons absorb every incident photon.</li>
+      <li><strong>(c) ✓</strong> — transparency demands a forbidden region. No allowed transition = no absorption.</li>
+      <li><strong>(d) ✓</strong> — the highest-energy visible photon (violet) is about 3.1 eV. If E_g &gt; 3 eV, no visible photon can promote an electron. Diamond's gap is 5.47 eV — comfortably wider than that.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="mc-question" id="q2">
+  <div class="q-text">2. In an old Star Trek movie, Scotty introduced a revolutionary new material called <strong>"transparent aluminum."</strong> If it were real, what could we say about it?</div>
+  <div class="mc-options">
+    <button data-correct="false">(a) It would be a transparent metal</button>
+    <button data-correct="true">(b) It would <em>not</em> be a metal</button>
+    <button data-correct="true">(c) It would have an empty conduction band</button>
+    <button data-correct="true">(d) Its band gap would be larger than 3 eV</button>
+  </div>
+  <div class="mc-feedback">
+    <strong>Correct: (b), (c), (d).</strong>
+    <ul>
+      <li><strong>(a) ✗</strong> — metals can't be transparent in the visible. A partially filled (or overlapping) band <em>guarantees</em> absorption.</li>
+      <li><strong>(b) ✓</strong> — therefore, whatever "transparent aluminum" is, it isn't acting like a metal in the optical sense. (Real-world: there <em>is</em> a compound called ALON — aluminum oxynitride — that's transparent because it's an oxide, not a metal.)</li>
+      <li><strong>(c) ✓</strong> — transparency demands a fully filled valence band and an empty band above.</li>
+      <li><strong>(d) ✓</strong> — same as Q1: E_g must exceed the violet-photon energy ≈ 3.1 eV.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="mc-question" id="q3">
+  <div class="q-text">3. Why doesn't diamond conduct electricity?</div>
+  <div class="mc-options">
+    <button data-correct="false">(a) The electrons are localized</button>
+    <button data-correct="false">(b) For every electron traveling to the right, there is one traveling to the left</button>
+    <button data-correct="true">(c) The band gap between valence and conduction bands is larger than <span class="mono">k<sub>B</sub>T/2</span></button>
+    <button data-correct="true">(d) The band gap between valence and conduction bands is larger than 3 eV</button>
+  </div>
+  <div class="mc-feedback">
+    <strong>Correct: (c) and (d).</strong>
+    <ul>
+      <li><strong>(a) ✗</strong> — diamond's electrons are <em>delocalized</em> across the crystal in covalent bonds (that's what the band picture says). It's not localization that stops conduction; it's the absence of empty states immediately above the filled ones.</li>
+      <li><strong>(b) ✓-ish, but missing the point.</strong> In any <em>full</em> band there really is a left-mover for every right-mover, so the net current vanishes. But this is a <em>consequence</em> of the band being full — and the band is only full because the gap above it is too wide to thermally excite across. Marking it correct without (c) or (d) misses the cause.</li>
+      <li><strong>(c) ✓</strong> — the criterion for thermal excitation: if <span class="mono">k<sub>B</sub>T/2 &lt; E_g</span>, the population of electrons in the conduction band is exponentially suppressed (Boltzmann factor <span class="mono">e<sup>−E_g / k_B T</sup></span>). At room T, <span class="mono">k<sub>B</sub>T ≈ 0.025 eV</span> — utterly tiny next to diamond's 5.47 eV.</li>
+      <li><strong>(d) ✓</strong> — the &gt; 3 eV criterion is the same one we used for transparency; large gaps mean both no visible absorption <em>and</em> no thermal conductivity.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="principle-callout">
+<strong>The big idea connecting all three.</strong> A material with a <em>full</em> valence band and an <em>empty</em> conduction band can neither absorb a visible photon (no allowed final state below the violet) nor conduct (no empty state for an electron to move into) — <em>provided</em> the gap is wider than the relevant energy scale (photon energy for the first, k_B T for the second). Diamond satisfies both at room temperature; silicon satisfies the second only barely, which is why it's a semiconductor instead of an insulator.
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 6. ELECTRON–HOLE PAIRS (WORKSHEET ITEMS 6–7)                  -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>7. Creating electron–hole pairs — the wave and particle pictures</h2>
+<p>When a photon of energy <span class="mono">E<sub>γ</sub> ≥ E<sub>g</sub></span> is absorbed in a semiconductor (or when a thermal fluctuation manages to deliver that much energy), an electron from the valence band jumps into the conduction band. Two carriers are created at once:</p>
+
+<div class="grid">
+  <div class="card">
+    <h3>Wave picture</h3>
+    <p style="font-size:13.5px;color:var(--muted);">Inside a full valence band the electron wavefunctions extend across the whole crystal — they're delocalized Bloch waves. Promoting one electron to the conduction band leaves a missing wave in the valence band. Both the conduction electron and the valence-band vacancy carry crystal momentum <span class="mono">k</span>; the two must be created with equal-and-opposite k so total momentum is conserved.</p>
+  </div>
+  <div class="card">
+    <h3>Particle picture</h3>
+    <p style="font-size:13.5px;color:var(--muted);">It's easier to track the <em>vacancy</em> rather than the rearranged electrons. Picture the empty spot as a positively charged particle — a <strong>hole</strong> — that drifts under an applied E-field opposite to the conduction electron. One photon → one electron + one hole. Both contribute to current.</p>
+  </div>
+</div>
+
+<div class="formula-box">
+  <strong>Energy bookkeeping.</strong> &nbsp;
+  <span class="mono">E<sub>γ</sub> = E<sub>g</sub> + KE<sub>electron</sub> + KE<sub>hole</sub></span>
+  &nbsp; — the photon's energy goes into (i) paying the gap cost and (ii) any leftover kinetic energy of the two carriers. In a direct-gap material the carriers are created at the same k, so they can recombine with another photon — that's how LEDs and laser diodes work.
+</div>
+
+<div class="good-callout">
+The reverse process (electron + hole → photon) is the operating principle of the LED in the <a href="light_and_matter.html" style="color: var(--accent);">Light &amp; Matter</a> simulation, and the p–n junction that pulls electrons and holes toward each other is built from <strong>doped</strong> versions of these same band-gap materials (covered in the Burchat solid-state notes §13).
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 7. TEXTBOOK REFERENCES                                       -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>8. Where this material lives in the textbooks</h2>
+<p>Pulled from the post-5/11 reference document. Burchat is shortest, UPv3 is the most thorough.</p>
+
+<div class="ref-block">
+  <span class="tag">Burchat §13</span> <strong>Quantum Structure of Solids: Insulators, Conductors and Semiconductors.</strong>
+  The canonical sequence: H₂ molecular orbital → N-atom splitting → band picture. Walks through diamond (E_g = 5.4 eV, insulator) and silicon (E_g = 1.1 eV, semiconductor), then doping (n-type, p-type), depletion layers, and LEDs.
+</div>
+
+<div class="ref-block">
+  <span class="tag">UPv3 §9.4</span> <strong>Free Electron Model of Metals.</strong>
+  Why a sea of overlapping orbitals → metallic conduction. Fermi energy and Fermi temperature.
+</div>
+
+<div class="ref-block">
+  <span class="tag">UPv3 §9.5</span> <strong>Band Theory of Solids.</strong>
+  The central textbook reading. Conductors vs. insulators vs. semiconductors in terms of band gaps, with the diamond / Si / metal comparison. Includes the optical-absorption argument.
+</div>
+
+<div class="ref-block">
+  <span class="tag">UPv3 §9.6</span> <strong>Semiconductors and Doping.</strong>
+  n-type (P, As, Sb) vs. p-type (B, Al, Ga), donor and acceptor levels inside the gap, intrinsic vs. extrinsic carrier concentrations.
+</div>
+
+<div class="ref-block">
+  <span class="tag">UPv3 §9.7</span> <strong>Semiconductor Devices.</strong>
+  p-n junctions, depletion layers, the diode <span class="mono">I–V</span> curve, LEDs (where <span class="mono">eV = E_photon = E_g</span>), and transistors as two coupled p-n junctions.
+</div>
+
+<div class="ref-block">
+  <span class="tag">UPv3 §9.1, §9.3</span> <strong>Molecular bonds &amp; crystalline bonding.</strong>
+  Sets up the bond types covered in this page's interactive: <em>covalent</em> (shared electrons, e.g. Si, diamond), <em>ionic</em> (transferred electrons, e.g. NaCl), <em>metallic</em> (delocalized sea, e.g. Cu), and <em>van der Waals</em> (transient dipole, e.g. solid noble gases).
+</div>
+
+<div class="ref-block">
+  <span class="tag">CP2e</span> <strong>(No dedicated solids chapter.)</strong>
+  This is one of the post-5/11 topics where the algebra-based OpenStax text doesn't have a parallel section. Use UPv3 or Burchat.
+</div>
+
+<h3 style="margin-top: 20px;">Key formulas for the exam</h3>
+<table class="lvl">
+  <thead><tr><th>Concept</th><th>Formula</th></tr></thead>
+  <tbody>
+    <tr><td>Band-formation rule</td><td>N atoms → N split levels per atomic level; 2N states per band (spin ↑ ↓)</td></tr>
+    <tr><td>Thermal benchmark</td><td>k<sub>B</sub>T ≈ 0.025 eV at room T (300 K)</td></tr>
+    <tr><td>Optical absorption criterion</td><td>E<sub>γ</sub> ≥ E<sub>g</sub> → photon absorbed</td></tr>
+    <tr><td>Visible photon range</td><td>1.65 eV (red, 750 nm) – 3.10 eV (violet, 400 nm)</td></tr>
+    <tr><td>Transparency criterion</td><td>E<sub>g</sub> &gt; 3.10 eV → transparent in visible</td></tr>
+    <tr><td>Thermal excitation (semi-Q.) criterion</td><td>n<sub>cb</sub>/n<sub>vb</sub> ∝ exp(−E<sub>g</sub>/k<sub>B</sub>T); needs E<sub>g</sub> ≲ k<sub>B</sub>T to look conductive</td></tr>
+    <tr><td>LED color from gap</td><td>λ (nm) ≈ 1240 / E<sub>g</sub> (eV)</td></tr>
+    <tr><td>Electron–hole pair energy</td><td>E<sub>γ</sub> = E<sub>g</sub> + KE<sub>e</sub> + KE<sub>h</sub></td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCRIPT                                                       -->
+<!-- ============================================================ -->
+<script>
+//===========================================================
+// Common drawing helpers
+//===========================================================
+function setupHiDPI(canvas) {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width  = Math.round(rect.width  * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: rect.width, h: rect.height };
+}
+
+const RYD = -13.6;   // eV
+const KT_300 = 0.02585; // eV, room temperature thermal scale
+const VIS_MIN = 1.65; // eV, red edge of visible
+const VIS_MAX = 3.10; // eV, violet edge of visible
+
+//===========================================================
+// 1. H–H bonding / antibonding
+//===========================================================
+const hhDist   = document.getElementById('hhDist');
+const hhRead   = document.getElementById('hhDistRead');
+const hhBondE  = document.getElementById('hhBondE');
+const hhAntiE  = document.getElementById('hhAntiE');
+const hhSplit  = document.getElementById('hhSplit');
+const cvHH     = document.getElementById('cvHH');
+
+function bondingPair(d) {
+  // simple model: splitting Δ shrinks exponentially with distance, plus
+  // a short-range repulsion that pushes bonding back up at small d.
+  // bonding curve: E_b(d) = -13.6 - 4 * exp(-(d-0.74)/0.45) + 20*exp(-d/0.15)
+  // antibonding:  E_a(d) = -13.6 + 4 * exp(-(d-0.74)/0.45) + 20*exp(-d/0.15)
+  const overlap = 4.2 * Math.exp(-(d - 0.74) / 0.45);
+  const repulse = 22 * Math.exp(-d / 0.18);
+  const Eb = RYD - overlap + repulse;
+  const Ea = RYD + overlap + repulse;
+  return { Eb, Ea };
+}
+
+function drawHH() {
+  const { ctx, w, h } = setupHiDPI(cvHH);
+  ctx.clearRect(0, 0, w, h);
+
+  const padL = 56, padR = 24, padT = 24, padB = 40;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const dMin = 0.3, dMax = 4.5;
+  const Emin = -20, Emax = -8;
+
+  const xOfD = d => padL + ((d - dMin) / (dMax - dMin)) * plotW;
+  const yOfE = E => padT + (1 - (E - Emin) / (Emax - Emin)) * plotH;
+
+  // axes
+  ctx.strokeStyle = '#2a2f43';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+  ctx.lineTo(padL + plotW, padT + plotH);
+  ctx.stroke();
+
+  // labels
+  ctx.fillStyle = '#9aa2b6';
+  ctx.font = '12px ui-monospace, monospace';
+  ctx.textAlign = 'right';
+  for (let E = Emin; E <= Emax; E += 2) {
+    const y = yOfE(E);
+    ctx.fillText(E.toFixed(0) + ' eV', padL - 8, y + 4);
+    ctx.strokeStyle = '#1c2031';
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+  }
+  ctx.textAlign = 'center';
+  for (let d = 1; d <= 4; d++) {
+    const x = xOfD(d);
+    ctx.fillText(d.toFixed(0) + ' Å', x, padT + plotH + 18);
+    ctx.strokeStyle = '#1c2031';
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+  }
+  ctx.fillStyle = '#7a8095';
+  ctx.fillText('Separation distance d', padL + plotW / 2, padT + plotH + 34);
+  ctx.save();
+  ctx.translate(16, padT + plotH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Energy', 0, 0);
+  ctx.restore();
+
+  // Rydberg reference line (-13.6 eV)
+  ctx.strokeStyle = '#666';
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath();
+  ctx.moveTo(padL, yOfE(RYD));
+  ctx.lineTo(padL + plotW, yOfE(RYD));
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#9aa2b6';
+  ctx.textAlign = 'left';
+  ctx.fillText('isolated H: −13.6 eV', padL + 8, yOfE(RYD) - 6);
+
+  // bonding & antibonding curves
+  const spin = document.querySelector('input[name="spin"]:checked').value;
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = spin === 'opp' ? '#a6e22e' : '#5a6276';
+  ctx.beginPath();
+  for (let i = 0; i <= 200; i++) {
+    const dd = dMin + (dMax - dMin) * i / 200;
+    const { Eb } = bondingPair(dd);
+    if (Eb > Emax || Eb < Emin) continue;
+    const x = xOfD(dd), y = yOfE(Eb);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.fillStyle = spin === 'opp' ? '#a6e22e' : '#5a6276';
+  ctx.textAlign = 'left';
+  ctx.fillText('bonding', padL + plotW - 70, yOfE(-15));
+
+  ctx.strokeStyle = spin === 'same' ? '#ff5f6d' : '#5a6276';
+  ctx.beginPath();
+  for (let i = 0; i <= 200; i++) {
+    const dd = dMin + (dMax - dMin) * i / 200;
+    const { Ea } = bondingPair(dd);
+    if (Ea > Emax || Ea < Emin) continue;
+    const x = xOfD(dd), y = yOfE(Ea);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.fillStyle = spin === 'same' ? '#ff5f6d' : '#5a6276';
+  ctx.fillText('antibonding', padL + plotW - 95, yOfE(-11));
+
+  // current d marker
+  const d = parseFloat(hhDist.value);
+  const { Eb, Ea } = bondingPair(d);
+  const xM = xOfD(d);
+  ctx.strokeStyle = '#66d9ef';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath();
+  ctx.moveTo(xM, padT);
+  ctx.lineTo(xM, padT + plotH);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  // dots on each curve
+  if (Eb >= Emin && Eb <= Emax) {
+    ctx.fillStyle = '#a6e22e';
+    ctx.beginPath(); ctx.arc(xM, yOfE(Eb), 5, 0, Math.PI*2); ctx.fill();
+  }
+  if (Ea >= Emin && Ea <= Emax) {
+    ctx.fillStyle = '#ff5f6d';
+    ctx.beginPath(); ctx.arc(xM, yOfE(Ea), 5, 0, Math.PI*2); ctx.fill();
+  }
+
+  // two H atoms drawn at top of plot, at separation d (scaled to canvas)
+  const atomY = padT + 16;
+  const atomSpread = Math.min(Math.max(d * 14, 12), 120);
+  const cX = padL + plotW * 0.35;
+  ctx.fillStyle = '#aaf0ff';
+  ctx.beginPath(); ctx.arc(cX - atomSpread/2, atomY, 5, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cX + atomSpread/2, atomY, 5, 0, Math.PI*2); ctx.fill();
+  // spin arrows
+  ctx.strokeStyle = '#66d9ef';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(cX - atomSpread/2, atomY - 9);
+  ctx.lineTo(cX - atomSpread/2, atomY + 9);
+  ctx.stroke();
+  // arrow head up
+  ctx.beginPath();
+  ctx.moveTo(cX - atomSpread/2 - 3, atomY - 6);
+  ctx.lineTo(cX - atomSpread/2, atomY - 10);
+  ctx.lineTo(cX - atomSpread/2 + 3, atomY - 6);
+  ctx.stroke();
+  // second arrow: down (opposite) or up (same)
+  const downSpin = spin === 'opp';
+  ctx.beginPath();
+  ctx.moveTo(cX + atomSpread/2, atomY - 9);
+  ctx.lineTo(cX + atomSpread/2, atomY + 9);
+  ctx.stroke();
+  if (downSpin) {
+    ctx.beginPath();
+    ctx.moveTo(cX + atomSpread/2 - 3, atomY + 6);
+    ctx.lineTo(cX + atomSpread/2, atomY + 10);
+    ctx.lineTo(cX + atomSpread/2 + 3, atomY + 6);
+    ctx.stroke();
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(cX + atomSpread/2 - 3, atomY - 6);
+    ctx.lineTo(cX + atomSpread/2, atomY - 10);
+    ctx.lineTo(cX + atomSpread/2 + 3, atomY - 6);
+    ctx.stroke();
+  }
+
+  // update meters
+  hhBondE.textContent = Eb.toFixed(2) + ' eV';
+  hhAntiE.textContent = Ea.toFixed(2) + ' eV';
+  hhSplit.textContent = (Ea - Eb).toFixed(2) + ' eV';
+}
+
+hhDist.addEventListener('input', () => {
+  hhRead.textContent = parseFloat(hhDist.value).toFixed(2) + ' Å';
+  drawHH();
+});
+document.querySelectorAll('input[name="spin"]').forEach(r => r.addEventListener('change', drawHH));
+
+//===========================================================
+// 2. N-atoms splitting into a band
+//===========================================================
+const nAtoms = document.getElementById('nAtoms');
+const nAtomsRead = document.getElementById('nAtomsRead');
+const nLevels = document.getElementById('nLevels');
+const nCapacity = document.getElementById('nCapacity');
+const nLooksLike = document.getElementById('nLooksLike');
+const cvN = document.getElementById('cvN');
+
+function drawN() {
+  const { ctx, w, h } = setupHiDPI(cvN);
+  ctx.clearRect(0, 0, w, h);
+  const N = parseInt(nAtoms.value);
+  const padL = 60, padR = 60, padT = 30, padB = 40;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  // we'll show splitting at a fixed close distance: width of band scales as
+  // tanh(N/40) → reaches max around N≈80
+  const bandWidth1s = 2.6; // eV at large N
+  const bandWidth2s = 4.5; // eV at large N (less tightly bound, more overlap)
+
+  const E_1s_center = -13.6;
+  const E_2s_center = -3.4;
+
+  const Emin = -18, Emax = 0;
+  const yOfE = E => padT + (1 - (E - Emin) / (Emax - Emin)) * plotH;
+
+  // y axis
+  ctx.strokeStyle = '#2a2f43';
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+  ctx.lineTo(padL + plotW, padT + plotH);
+  ctx.stroke();
+  ctx.fillStyle = '#9aa2b6';
+  ctx.font = '12px ui-monospace, monospace';
+  ctx.textAlign = 'right';
+  for (let E = Emin; E <= Emax; E += 2) {
+    const y = yOfE(E);
+    ctx.fillText(E.toFixed(0), padL - 8, y + 4);
+  }
+  ctx.fillStyle = '#7a8095';
+  ctx.save();
+  ctx.translate(18, padT + plotH/2);
+  ctx.rotate(-Math.PI/2);
+  ctx.textAlign = 'center';
+  ctx.fillText('Energy (eV)', 0, 0);
+  ctx.restore();
+  ctx.textAlign = 'center';
+  ctx.fillText(`${N} atom${N>1?'s':''}`, padL + plotW/2, padT + plotH + 28);
+
+  // draw split levels for 1s and 2s "atomic levels"
+  // splitting width grows with N: w(N) = wmax * tanh(N/12)
+  const w1 = bandWidth1s * Math.tanh(N / 12);
+  const w2 = bandWidth2s * Math.tanh(N / 12);
+
+  // band representation: when N is large, draw filled rectangle
+  // when N is small, draw individual horizontal lines
+  function drawBand(centerE, bandW, fillColor, label) {
+    if (N >= 50) {
+      // continuous band — shaded rectangle
+      const yTop = yOfE(centerE + bandW/2);
+      const yBot = yOfE(centerE - bandW/2);
+      ctx.fillStyle = fillColor;
+      ctx.fillRect(padL + 40, yTop, plotW - 80, yBot - yTop);
+      // density-of-states bracket on the right
+      ctx.strokeStyle = '#9aa2b6';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL + plotW - 36, yTop);
+      ctx.lineTo(padL + plotW - 30, yTop);
+      ctx.lineTo(padL + plotW - 30, yBot);
+      ctx.lineTo(padL + plotW - 36, yBot);
+      ctx.stroke();
+      ctx.fillStyle = '#9aa2b6';
+      ctx.textAlign = 'left';
+      ctx.fillText(`${bandW.toFixed(1)} eV`, padL + plotW - 24, (yTop + yBot)/2 + 4);
+      ctx.fillStyle = '#aaf0ff';
+      ctx.textAlign = 'left';
+      ctx.fillText(label, padL + 44, yTop - 4);
+    } else {
+      // discrete lines
+      ctx.strokeStyle = fillColor;
+      ctx.lineWidth = 1.5;
+      for (let i = 0; i < N; i++) {
+        const frac = N === 1 ? 0.5 : i / (N - 1);
+        const E = centerE - bandW/2 + frac * bandW;
+        const y = yOfE(E);
+        ctx.beginPath();
+        ctx.moveTo(padL + 50, y);
+        ctx.lineTo(padL + plotW - 50, y);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#aaf0ff';
+      ctx.textAlign = 'left';
+      ctx.fillText(label, padL + 54, yOfE(centerE + bandW/2) - 6);
+    }
+  }
+
+  drawBand(E_2s_center, w2, 'rgba(255,154,77,0.35)', '2s level → conduction band');
+  drawBand(E_1s_center, w1, 'rgba(102,217,239,0.45)', '1s level → valence band');
+
+  // electrons (always fill 2 per level → 2N total in 1s band for H)
+  if (N <= 50) {
+    ctx.fillStyle = '#a6e22e';
+    for (let i = 0; i < N; i++) {
+      const frac = N === 1 ? 0.5 : i / (N - 1);
+      const E = E_1s_center - w1/2 + frac * w1;
+      const y = yOfE(E);
+      // 2 electrons per level (spin pair) — small dots
+      ctx.beginPath(); ctx.arc(padL + 70, y, 3, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(padL + 84, y, 3, 0, Math.PI*2); ctx.fill();
+    }
+  }
+
+  // update meters
+  nAtomsRead.textContent = N;
+  nLevels.textContent = N;
+  nCapacity.textContent = 2 * N;
+  nLooksLike.textContent = N < 15 ? 'discrete lines' : N < 50 ? 'fine structure' : 'continuous band';
+}
+
+nAtoms.addEventListener('input', drawN);
+
+//===========================================================
+// 2b. Figure 9.15 — energy vs. r, fanning into bands + 2D lattice
+//===========================================================
+const latticeN       = document.getElementById('latticeN');
+const latticeD       = document.getElementById('latticeD');
+const latticeNRead   = document.getElementById('latticeNRead');
+const latticeDRead   = document.getElementById('latticeDRead');
+const latticeNMeter  = document.getElementById('latticeNMeter');
+const latticeLevels  = document.getElementById('latticeLevels');
+const latticeStates  = document.getElementById('latticeStates');
+const cvLattice      = document.getElementById('cvLattice');
+const cvFan          = document.getElementById('cvFan');
+const fanWLower      = document.getElementById('fanWLower');
+const fanWUpper      = document.getElementById('fanWUpper');
+const fanGap         = document.getElementById('fanGap');
+
+// Powers of 2 with roughly-square grid shapes
+const latticeShapes = {
+  1: { N: 2,  rows: 1, cols: 2, label: '1×2' },
+  2: { N: 4,  rows: 2, cols: 2, label: '2×2' },
+  3: { N: 8,  rows: 2, cols: 4, label: '2×4' },
+  4: { N: 16, rows: 4, cols: 4, label: '4×4' },
+  5: { N: 32, rows: 4, cols: 8, label: '4×8' },
+  6: { N: 64, rows: 8, cols: 8, label: '8×8' },
+};
+
+// Model: each curve = isolated-atom energy ε plus two terms
+//   J(r) = J0 * exp(-a(r - r_eq))         — electronic coupling
+//   R(r) = R0 * exp(-2a(r - r_eq))        — shared short-range repulsion (steeper)
+// For bonding fraction f ∈ [0, 1]:  E_k(r) = ε - (2f - 1)·J(r) + R(r)
+//   f = 1 (fully bonding): E = ε - J + R has a well at r_eq when J0 = 2·R0
+//   f = 0 (fully antibonding): E = ε + J + R rises monotonically as r ↓
+//   Antibonding is always above bonding because E_anti - E_bond = 2J(r) ≥ 0
+// Setting up two atomic levels so the picture also shows a real band gap.
+const lowerLevel = { eps: -10, J0: 1.8, R0: 0.9, a: 1.5, r_eq: 1.5 };
+const upperLevel = { eps: -3,  J0: 2.5, R0: 1.25, a: 1.5, r_eq: 1.5 };
+
+function energyAt(level, r, f) {
+  const X = Math.exp(-level.a * (r - level.r_eq));
+  const J = level.J0 * X;
+  const R = level.R0 * X * X;
+  return level.eps - (2*f - 1) * J + R;
+}
+
+function levelCurves(level, r, N) {
+  const out = [];
+  for (let k = 0; k < N; k++) {
+    const f = (Math.cos(2*Math.PI*k/N) + 1) / 2;
+    out.push(energyAt(level, r, f));
+  }
+  return out.sort((a, b) => a - b);
+}
+
+function drawFan() {
+  const { ctx, w, h } = setupHiDPI(cvFan);
+  ctx.clearRect(0, 0, w, h);
+
+  const padL = 52, padR = 22, padT = 26, padB = 40;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const rMin = 0.7, rMax = 5.0;
+  const Emin = -14, Emax = 4;
+  const xOfR = r => padL + (r - rMin)/(rMax - rMin) * plotW;
+  const yOfE = E => padT + (1 - (E - Emin)/(Emax - Emin)) * plotH;
+
+  // box + tick labels
+  ctx.strokeStyle = '#2a2f43';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+  ctx.lineTo(padL + plotW, padT + plotH);
+  ctx.stroke();
+
+  ctx.fillStyle = '#9aa2b6';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.textAlign = 'right';
+  for (let E = -14; E <= 4; E += 2) {
+    const y = yOfE(E);
+    ctx.fillText(E.toFixed(0), padL - 6, y + 4);
+    ctx.strokeStyle = '#1c2031';
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+  }
+  ctx.textAlign = 'center';
+  for (let r = 1; r <= 5; r++) {
+    const x = xOfR(r);
+    ctx.fillText(r.toFixed(0), x, padT + plotH + 16);
+    ctx.strokeStyle = '#1c2031';
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+  }
+  ctx.fillStyle = '#7a8095';
+  ctx.fillText('Interatomic distance r (Å)', padL + plotW/2, padT + plotH + 32);
+  ctx.save();
+  ctx.translate(14, padT + plotH/2);
+  ctx.rotate(-Math.PI/2);
+  ctx.fillText('Energy (eV)', 0, 0);
+  ctx.restore();
+
+  // isolated-atom asymptote lines (dashed, on the right)
+  for (const lvl of [lowerLevel, upperLevel]) {
+    if (lvl.eps < Emin || lvl.eps > Emax) continue;
+    ctx.strokeStyle = '#5a6276';
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath();
+    ctx.moveTo(xOfR(3.5), yOfE(lvl.eps));
+    ctx.lineTo(xOfR(rMax), yOfE(lvl.eps));
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#9aa2b6';
+    ctx.textAlign = 'right';
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.fillText(`isolated atom: ${lvl.eps.toFixed(0)} eV`, xOfR(rMax) - 4, yOfE(lvl.eps) - 4);
+  }
+
+  const N = latticeShapes[parseInt(latticeN.value)].N;
+  const currentR = parseFloat(latticeD.value);
+
+  // Fill the band envelope first (shaded region in figure 9.15(c))
+  if (N >= 8) {
+    for (const lvl of [lowerLevel, upperLevel]) {
+      ctx.beginPath();
+      let first = true;
+      // Top edge: most-antibonding (f=0)
+      for (let i = 0; i <= 200; i++) {
+        const r = rMin + (rMax - rMin) * i / 200;
+        const E = energyAt(lvl, r, 0);
+        if (E > Emax + 0.5) { first = true; continue; }
+        const x = xOfR(r), y = yOfE(Math.min(E, Emax));
+        if (first) { ctx.moveTo(x, y); first = false; }
+        else       { ctx.lineTo(x, y); }
+      }
+      // Bottom edge (reverse direction): most-bonding (f=1)
+      for (let i = 200; i >= 0; i--) {
+        const r = rMin + (rMax - rMin) * i / 200;
+        const E = energyAt(lvl, r, 1);
+        if (E < Emin - 0.5 || E > Emax + 0.5) continue;
+        const x = xOfR(r), y = yOfE(Math.max(E, Emin));
+        ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      const fillColor = (lvl === lowerLevel)
+        ? 'rgba(102,217,239,0.10)'   // light blue band envelope
+        : 'rgba(255,154,77,0.10)';   // light orange band envelope
+      ctx.fillStyle = fillColor;
+      ctx.fill();
+    }
+  }
+
+  // Draw each of the N curves (for both atomic levels)
+  for (const lvl of [lowerLevel, upperLevel]) {
+    for (let k = 0; k < N; k++) {
+      const f = (Math.cos(2*Math.PI*k/N) + 1) / 2;
+      // bonding (f>0.5) → green; antibonding (f<0.5) → red
+      let stroke;
+      if (f > 0.5) {
+        const i = (f - 0.5) * 2;
+        stroke = `rgba(166, 226, 46, ${0.35 + 0.55 * i})`;
+      } else {
+        const i = (0.5 - f) * 2;
+        stroke = `rgba(255, 95, 109, ${0.35 + 0.55 * i})`;
+      }
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = (f === 1 || f === 0) ? 2.0 : 1.1;
+      ctx.beginPath();
+      let first = true;
+      for (let i = 0; i <= 220; i++) {
+        const r = rMin + (rMax - rMin) * i / 220;
+        const E = energyAt(lvl, r, f);
+        if (E < Emin - 0.5 || E > Emax + 0.5) { first = true; continue; }
+        const x = xOfR(r), y = yOfE(E);
+        if (first) { ctx.moveTo(x, y); first = false; }
+        else       { ctx.lineTo(x, y); }
+      }
+      ctx.stroke();
+    }
+  }
+
+  // Compute band edges at current r
+  const lower = levelCurves(lowerLevel, currentR, N);
+  const upper = levelCurves(upperLevel, currentR, N);
+  const lowerTop = lower[lower.length - 1];
+  const lowerBot = lower[0];
+  const upperTop = upper[upper.length - 1];
+  const upperBot = upper[0];
+
+  // Band-gap shading at current r (between top of lower and bottom of upper)
+  const xM = xOfR(currentR);
+  if (upperBot > lowerTop) {
+    const yT = yOfE(upperBot), yB = yOfE(lowerTop);
+    ctx.fillStyle = 'rgba(255,95,109,0.30)';
+    ctx.fillRect(xM - 28, yT, 56, yB - yT);
+    ctx.strokeStyle = '#ff5f6d';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.strokeRect(xM - 28, yT, 56, yB - yT);
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#ff5f6d';
+    ctx.font = '11px ui-monospace, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(`gap`, xM + 32, (yT + yB)/2 - 2);
+    ctx.fillText(`${(upperBot - lowerTop).toFixed(2)} eV`, xM + 32, (yT + yB)/2 + 12);
+  }
+
+  // Dashed vertical marker at current r
+  ctx.strokeStyle = '#66d9ef';
+  ctx.lineWidth = 1.6;
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath();
+  ctx.moveTo(xM, padT);
+  ctx.lineTo(xM, padT + plotH);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#66d9ef';
+  ctx.font = '10px ui-monospace, monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText(`r = ${currentR.toFixed(2)} Å`, xM, padT - 8);
+
+  // Dots on each curve at current r (mark each band's discrete levels)
+  ctx.fillStyle = '#aaf0ff';
+  for (let k = 0; k < N; k++) {
+    const f = (Math.cos(2*Math.PI*k/N) + 1) / 2;
+    for (const lvl of [lowerLevel, upperLevel]) {
+      const E = energyAt(lvl, currentR, f);
+      if (E < Emin || E > Emax) continue;
+      ctx.beginPath();
+      ctx.arc(xM, yOfE(E), 2.4, 0, Math.PI*2);
+      ctx.fill();
+    }
+  }
+
+  // Annotate the bonding / antibonding labels on the right edge
+  ctx.fillStyle = '#a6e22e';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('bonding', xOfR(0.85), yOfE(energyAt(lowerLevel, 0.85, 1)) + 4);
+  ctx.fillStyle = '#ff5f6d';
+  ctx.fillText('antibonding', xOfR(0.85), yOfE(energyAt(upperLevel, 0.85, 0)) - 4);
+
+  // Update meters
+  fanWLower.textContent = (lowerTop - lowerBot).toFixed(2) + ' eV';
+  fanWUpper.textContent = (upperTop - upperBot).toFixed(2) + ' eV';
+  const gap = upperBot - lowerTop;
+  fanGap.className = 'meter-val';
+  if (gap > 0.05) {
+    fanGap.textContent = gap.toFixed(2) + ' eV';
+    fanGap.classList.add(gap > 3 ? 'bad' : 'warn');
+  } else {
+    fanGap.textContent = 'bands overlap (metal)';
+    fanGap.classList.add('good');
+  }
+}
+
+function drawLattice() {
+  const { ctx, w, h } = setupHiDPI(cvLattice);
+  ctx.clearRect(0, 0, w, h);
+
+  const shape = latticeShapes[parseInt(latticeN.value)];
+  const { N, rows, cols } = shape;
+  const d = parseFloat(latticeD.value);
+
+  // Map d (0.7–5.0 Å) → pixels. We want the lattice to actually look denser
+  // when d is small and looser when d is large, so make pixel-spacing
+  // proportional to d, but cap it so the largest grid still fits.
+  const padding = 30;
+  const availW = w - 2*padding;
+  const availH = h - 2*padding - 40;        // leave room for label at top
+  const maxSpan = Math.min(
+    cols > 1 ? availW / (cols - 1) : availW,
+    rows > 1 ? availH / (rows - 1) : availH
+  );
+  const idealS = Math.min(48 * d / 2.0, maxSpan);   // d=2 Å → ~48 px between atoms
+  const totalW = idealS * (cols - 1);
+  const totalH = idealS * (rows - 1);
+  const x0 = (w - totalW) / 2;
+  const y0 = (h - totalH) / 2 + 10;
+
+  const atomR = Math.max(3, Math.min(9, idealS * 0.20));
+  const showBonds = idealS > 18;
+
+  // Bond network
+  if (showBonds) {
+    ctx.strokeStyle = 'rgba(102,217,239,0.30)';
+    ctx.lineWidth = 1.6;
+    for (let i = 0; i < rows; i++) {
+      for (let j = 0; j < cols; j++) {
+        const x = x0 + j*idealS, y = y0 + i*idealS;
+        if (j < cols - 1) {
+          ctx.beginPath();
+          ctx.moveTo(x, y); ctx.lineTo(x + idealS, y);
+          ctx.stroke();
+        }
+        if (i < rows - 1) {
+          ctx.beginPath();
+          ctx.moveTo(x, y); ctx.lineTo(x, y + idealS);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  // Atoms
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < cols; j++) {
+      const x = x0 + j*idealS, y = y0 + i*idealS;
+      const grad = ctx.createRadialGradient(x, y, 0, x, y, atomR * 2);
+      grad.addColorStop(0, 'rgba(170, 240, 255, 0.85)');
+      grad.addColorStop(1, 'rgba(102, 217, 239, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, atomR * 2, 0, Math.PI*2);
+      ctx.fill();
+      ctx.fillStyle = '#aaf0ff';
+      ctx.beginPath();
+      ctx.arc(x, y, atomR, 0, Math.PI*2);
+      ctx.fill();
+    }
+  }
+
+  // Labels
+  ctx.fillStyle = '#aaf0ff';
+  ctx.font = '13px ui-monospace, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText(`${rows} × ${cols} = ${N} atoms`, 14, 22);
+  ctx.fillStyle = '#9aa2b6';
+  ctx.fillText(`spacing d = ${d.toFixed(2)} Å`, 14, 40);
+
+  // Update readouts
+  latticeNRead.textContent = `${N} atoms (${rows}×${cols})`;
+  latticeDRead.textContent = `${d.toFixed(2)} Å`;
+  latticeNMeter.textContent = N;
+  latticeLevels.textContent = N;
+  latticeStates.textContent = 2 * N;
+}
+
+latticeN.addEventListener('input', () => { drawLattice(); drawFan(); });
+latticeD.addEventListener('input', () => { drawLattice(); drawFan(); });
+
+//===========================================================
+// 3. Four-category mini-cards
+//===========================================================
+function drawCategory(canvasId, type) {
+  const cv = document.getElementById(canvasId);
+  const { ctx, w, h } = setupHiDPI(cv);
+  ctx.clearRect(0, 0, w, h);
+
+  const padL = 20, padR = 20, padT = 20, padB = 20;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+
+  // valence band (always at bottom region)
+  // conduction band (always at top region)
+  // we use a generic E-axis from 0..1 in canvas
+
+  let vbTop, cbBot;        // fractions of plotH from the bottom
+  let vbFill, cbFill;      // how much of each band is filled (0..1)
+  let cbFillColor = 'rgba(166,226,46,0.45)';
+  let label, gapLabel;
+
+  if (type === 'insulator') {
+    vbTop = 0.35; cbBot = 0.75; vbFill = 1.0; cbFill = 0;
+    gapLabel = 'gap ~5 eV';
+    label = 'Diamond';
+  } else if (type === 'wideGap') {
+    vbTop = 0.30; cbBot = 0.82; vbFill = 1.0; cbFill = 0;
+    gapLabel = 'gap > 3 eV';
+    label = 'Wide-gap';
+  } else if (type === 'semiconductor') {
+    vbTop = 0.42; cbBot = 0.62; vbFill = 1.0; cbFill = 0.03;
+    gapLabel = 'gap ~1 eV';
+    label = 'Silicon';
+  } else if (type === 'metal') {
+    vbTop = 0.55; cbBot = 0.45; vbFill = 0.5; cbFill = 0.5;
+    gapLabel = 'overlap';
+    label = 'Copper';
+  }
+
+  // y of valence-band top in canvas coords
+  const yVbTop = padT + plotH * (1 - vbTop);
+  const yVbBot = padT + plotH * (1 - 0.10);
+  const yCbTop = padT + plotH * (1 - 0.95);
+  const yCbBot = padT + plotH * (1 - cbBot);
+
+  // valence band rectangle (filled)
+  ctx.fillStyle = 'rgba(102,217,239,0.55)';
+  ctx.fillRect(padL + 20, yVbTop, plotW - 100, yVbBot - yVbTop);
+
+  // conduction band rectangle (outline + partial fill)
+  ctx.strokeStyle = 'rgba(255,154,77,0.7)';
+  ctx.lineWidth = 1.4;
+  ctx.strokeRect(padL + 20, yCbTop, plotW - 100, yCbBot - yCbTop);
+  if (cbFill > 0) {
+    const yCbFillTop = yCbBot - (yCbBot - yCbTop) * cbFill;
+    ctx.fillStyle = 'rgba(255,154,77,0.45)';
+    ctx.fillRect(padL + 20, yCbFillTop, plotW - 100, yCbBot - yCbFillTop);
+  }
+
+  // gap or overlap label
+  ctx.fillStyle = '#9aa2b6';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.textAlign = 'left';
+  if (type === 'metal') {
+    ctx.fillStyle = '#a6e22e';
+    ctx.fillText('overlap →', padL + plotW - 75, (yVbTop + yCbBot)/2 + 3);
+  } else {
+    // hatched gap region
+    ctx.fillStyle = 'rgba(255,95,109,0.12)';
+    ctx.fillRect(padL + 20, yCbBot, plotW - 100, yVbTop - yCbBot);
+    ctx.fillStyle = '#ff5f6d';
+    ctx.fillText(gapLabel, padL + plotW - 75, (yCbBot + yVbTop)/2 + 3);
+  }
+
+  // band labels
+  ctx.fillStyle = '#66d9ef';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.fillText('valence', padL + 22, yVbBot - 4);
+  ctx.fillStyle = '#ff9a4d';
+  ctx.fillText('conduction', padL + 22, yCbTop + 12);
+  // electrons drawn as small dots in the valence band
+  ctx.fillStyle = '#a6e22e';
+  const xElec = padL + 22;
+  for (let i = 0; i < 3; i++) {
+    ctx.beginPath(); ctx.arc(xElec + 30 + i*22, (yVbTop+yVbBot)/2, 2.5, 0, Math.PI*2); ctx.fill();
+  }
+  // metal: also drop a few in the conduction band
+  if (type === 'metal') {
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath(); ctx.arc(xElec + 30 + i*22, (yCbBot + (yCbBot - yCbTop) * 0.25), 2.5, 0, Math.PI*2); ctx.fill();
+    }
+  }
+}
+
+//===========================================================
+// 4. Material explorer
+//===========================================================
+const materials = {
+  diamond:    { name: 'Diamond',          formula: 'C',       Eg: 5.47, bond: 'covalent', type: 'insulator',     blurb: 'Diamond — pure carbon in a tetrahedral covalent lattice. Band gap 5.47 eV is far wider than any visible photon (3.1 eV max), so it transmits the entire visible spectrum: <strong>transparent and colorless</strong>. The wide gap also means essentially zero electrons in the conduction band at room T → diamond is an excellent insulator. Used as a heat-spreader and high-power electronics substrate.' },
+  quartz:     { name: 'Quartz',           formula: 'SiO₂',    Eg: 9.0,  bond: 'ionic-covalent', type: 'insulator', blurb: 'Quartz / fused silica — the canonical optical window. The Si–O bond has substantial ionic character (electronegativity Δχ ≈ 1.7) but covalent overlap dominates the band structure. 9.0 eV gap means transparency from deep UV down through the entire visible.' },
+  nacl:       { name: 'NaCl (salt)',      formula: 'NaCl',    Eg: 8.5,  bond: 'ionic',    type: 'insulator',    blurb: 'Sodium chloride — the textbook ionic crystal. Na donates its 3s electron to Cl, both end up with noble-gas configurations. The "valence band" is built almost entirely from Cl 3p orbitals; the "conduction band" from Na 3s. 8.5 eV gap → transparent in the visible.' },
+  mgo:        { name: 'Magnesium oxide',  formula: 'MgO',     Eg: 7.8,  bond: 'ionic',    type: 'insulator',    blurb: 'Mg²⁺ + O²⁻ in a rock-salt lattice — a fully ionic insulator with a wide gap, used as a substrate for thin-film growth.' },
+  al2o3:      { name: 'Sapphire',         formula: 'Al₂O₃',   Eg: 8.8,  bond: 'ionic',    type: 'insulator',    blurb: 'Single-crystal Al₂O₃. Transparent through visible and into the UV — Apple Watch faces, LED substrates, and wear-resistant optics.' },
+  gan:        { name: 'Gallium nitride',  formula: 'GaN',     Eg: 3.4,  bond: 'covalent-ionic', type: 'wideSemi', blurb: 'GaN — the basis for blue LEDs (2014 Nobel: Akasaki, Amano, Nakamura). 3.4 eV gap → emits violet/UV; phosphor-coated GaN diodes give white light. Power-electronics darling.' },
+  sic:        { name: 'Silicon carbide',  formula: 'SiC',     Eg: 3.0,  bond: 'covalent', type: 'wideSemi',     blurb: 'SiC — wide-gap semiconductor used in high-voltage power MOSFETs and Schottky diodes. The first blue LEDs in the 1980s were SiC, before GaN took over.' },
+  zns:        { name: 'Zinc sulfide',     formula: 'ZnS',     Eg: 3.6,  bond: 'ionic-covalent', type: 'wideSemi', blurb: 'ZnS — the original phosphor in cathode-ray tubes (when doped with Mn or Cu). Wide gap, weakly ionic.' },
+  gap2:       { name: 'Gallium phosphide',formula: 'GaP',     Eg: 2.26, bond: 'covalent', type: 'semi',         blurb: 'GaP — the first commercial visible LED (green/red). 2.26 eV gap → green light. Indirect-gap, so less efficient than GaAs.' },
+  cdse:       { name: 'Cadmium selenide', formula: 'CdSe',    Eg: 1.74, bond: 'ionic-covalent', type: 'semi',    blurb: 'CdSe — popular quantum-dot material (the "Q" in QLED TVs). Tunable optical gap depending on dot size.' },
+  gaas:       { name: 'Gallium arsenide', formula: 'GaAs',    Eg: 1.42, bond: 'covalent', type: 'semi',         blurb: 'GaAs — the classic direct-gap semiconductor. 1.42 eV sits just below red light, so red LEDs and laser diodes are easy to make. Higher electron mobility than silicon → used in microwave electronics and high-end solar cells.' },
+  silicon:    { name: 'Silicon',          formula: 'Si',      Eg: 1.12, bond: 'covalent', type: 'semi',         blurb: 'Silicon — same tetrahedral covalent structure as diamond, but with a 1.12 eV gap instead of 5.47 eV (n=3 levels overlap more than n=2). The workhorse of the chip industry. Doping pushes carriers into the conduction band or holes into the valence band; p–n junctions make diodes and transistors.' },
+  germanium:  { name: 'Germanium',        formula: 'Ge',      Eg: 0.67, bond: 'covalent', type: 'semi',         blurb: 'Germanium — same group as carbon and silicon. Smaller gap (0.67 eV) → more thermal carriers than silicon at room T; the first transistors were Ge before silicon took over for higher operating temperatures.' },
+  insb:       { name: 'Indium antimonide',formula: 'InSb',    Eg: 0.17, bond: 'covalent', type: 'semi',         blurb: 'InSb — extremely narrow gap (0.17 eV). Used for infrared detectors and Hall-effect sensors; needs to be cooled to suppress thermal noise.' },
+  copper:     { name: 'Copper',           formula: 'Cu',      Eg: 0,    bond: 'metallic', type: 'metal',        blurb: 'Cu — one 4s valence electron per atom → 4s band is half-filled → metallic. The d-band sits just below and contributes to the reddish color (electrons can absorb the blue end of visible light, reflecting the rest).' },
+  aluminum:   { name: 'Aluminum',         formula: 'Al',      Eg: 0,    bond: 'metallic', type: 'metal',        blurb: 'Al — three valence electrons in 3s²3p¹ → bands overlap, lots of states near the Fermi level. Excellent reflector across the entire visible (mirror coating of choice for ultraviolet).' },
+  sodium:     { name: 'Sodium',           formula: 'Na',      Eg: 0,    bond: 'metallic', type: 'metal',        blurb: 'Na — one 3s valence electron → 3s band exactly half-filled (a classic "free-electron metal"). All the alkali metals follow the same pattern.' },
+  gold:       { name: 'Gold',             formula: 'Au',      Eg: 0,    bond: 'metallic', type: 'metal',        blurb: 'Au — 6s¹ valence configuration, but relativistic effects pull the 6s down enough to overlap with the 5d band. Net result: blue absorbed → reflects yellow ("gold" color). Same physics gives copper its reddish tint.' },
+  iron:       { name: 'Iron',             formula: 'Fe',      Eg: 0,    bond: 'metallic', type: 'metal',        blurb: 'Fe — partially filled d-band → metallic conduction plus magnetic order from unpaired d-electron spins (ferromagnetism). Other 3d metals: Cr, Mn, Co, Ni.' },
+};
+
+// Pauling electronegativities
+const eneg = {
+  H: 2.20, Li: 0.98, Na: 0.93, Mg: 1.31, Al: 1.61, Si: 1.90, Ga: 1.81,
+  Ge: 2.01, In: 1.78, Cu: 1.90, C: 2.55,
+  N: 3.04, O: 3.44, F: 3.98, P: 2.19, S: 2.58, Cl: 3.16, As: 2.18, Se: 2.55, Br: 2.96
+};
+
+function customGap(a, b, bondtype) {
+  // very-rough model: gap correlates with electronegativity difference + element identity
+  // single element: assign empirical band gaps for the canonical solids
+  const singleEg = { H: 5.0, Li: 0.0, Na: 0.0, Mg: 0.0, Al: 0.0, Si: 1.12, Ga: 0.0, Ge: 0.67, In: 0.0, Cu: 0.0, C: 5.47 };
+  if (!b) {
+    let Eg = singleEg[a] !== undefined ? singleEg[a] : 1.0;
+    if (bondtype === 'metallic') Eg = 0;
+    else if (bondtype === 'ionic' && Eg < 4) Eg = 4 + Math.random()*2; // doesn't really apply but for completeness
+    return Eg;
+  }
+  const dchi = Math.abs((eneg[a] || 2) - (eneg[b] || 2));
+  // empirical: III-V compound gap roughly Eg ≈ 0.6 * dchi^2 + Eg_avg_of_isolated
+  // We'll use a fitted heuristic
+  // Mostly drive by Δχ for ionic; group-IV use covalent base
+  let Eg;
+  if (bondtype === 'metallic') {
+    Eg = 0;
+  } else {
+    Eg = 0.4 + 1.0 * dchi + 0.6 * dchi * dchi;
+    // tweak: very small Δχ AND both are heavy → low Eg (e.g. InSb)
+    if (dchi < 0.5 && (a === 'In' || a === 'Ga') && (b === 'As' || b === 'Sb')) Eg = 0.3 + dchi;
+    if (bondtype === 'ionic' && Eg < 4) Eg = Math.max(Eg, 4 + dchi * 1.5);
+  }
+  return Eg;
+}
+
+function autoBondType(a, b) {
+  if (!b) {
+    // single element: metallic for left side of periodic table, covalent for right
+    const metallic = ['Li','Na','Mg','Al','Ga','In','Cu'];
+    return metallic.includes(a) ? 'metallic' : 'covalent';
+  }
+  const dchi = Math.abs((eneg[a] || 2) - (eneg[b] || 2));
+  if (dchi < 0.5) return 'covalent';
+  if (dchi > 1.7) return 'ionic';
+  return 'covalent';   // intermediate: polar covalent — call it covalent for our purposes
+}
+
+function classifyMaterial(Eg, bond) {
+  if (bond === 'metallic' || Eg === 0) return 'Metal';
+  if (Eg < 0.5) return 'Narrow-gap semi';
+  if (Eg < 3.1) return 'Semiconductor';
+  return 'Insulator';
+}
+
+function visibleAbsorptionText(Eg, bond) {
+  if (bond === 'metallic') return 'All (free electrons absorb everything)';
+  if (Eg === 0) return 'All (free electrons absorb everything)';
+  if (Eg <= VIS_MIN) return 'All visible photons (E_g ≤ 1.65 eV)';
+  if (Eg >= VIS_MAX) return 'None (E_g ≥ 3.10 eV → transparent)';
+  // photons with E ≥ Eg are absorbed; the rest pass through
+  const lamCutoff = 1240 / Eg;   // nm
+  return `Photons with λ ≤ ${lamCutoff.toFixed(0)} nm (E ≥ ${Eg.toFixed(2)} eV)`;
+}
+
+function appearanceText(Eg, bond) {
+  if (bond === 'metallic') return 'Opaque, reflective (metallic luster)';
+  if (Eg >= VIS_MAX) return 'Transparent, colorless';
+  if (Eg <= VIS_MIN) return 'Opaque (typically dark/black)';
+  // colored — absorbs blue end, transmits/reflects warmer colors
+  return 'Colored (transmits red, absorbs blue)';
+}
+
+function conductivityText(Eg, bond) {
+  if (bond === 'metallic') return 'Yes (metal)';
+  if (Eg === 0) return 'Yes';
+  if (Eg < 0.2) return 'Yes (many thermal carriers)';
+  if (Eg < 1.5) return 'A little (semiconductor)';
+  if (Eg < 3.0) return 'Barely (wide-gap semi)';
+  return 'No (insulator)';
+}
+
+const matSelect = document.getElementById('matSelect');
+const customControls = document.getElementById('customControls');
+const elemA = document.getElementById('elemA');
+const elemB = document.getElementById('elemB');
+const bondHint = document.getElementById('bondHint');
+const mClass = document.getElementById('mClass');
+const mEg = document.getElementById('mEg');
+const mBond = document.getElementById('mBond');
+const mConducts = document.getElementById('mConducts');
+const mAbsorb = document.getElementById('mAbsorb');
+const mLook = document.getElementById('mLook');
+const cvMat = document.getElementById('cvMat');
+const cvSpec = document.getElementById('cvSpec');
+const matBlurb = document.getElementById('materialBlurb');
+const specHint = document.getElementById('specHint');
+
+function getCurrentMaterial() {
+  const id = matSelect.value;
+  if (id === 'custom') {
+    const a = elemA.value;
+    const b = elemB.value;
+    let bondtype = document.querySelector('input[name="bondtype"]:checked').value;
+    if (bondtype === 'auto') bondtype = autoBondType(a, b);
+    const Eg = customGap(a, b, bondtype);
+    const formula = b ? `${a}${b}` : a;
+    const name = b ? `${a}${b} (custom)` : `${a} (custom)`;
+    const dchi = b ? Math.abs((eneg[a]||2) - (eneg[b]||2)).toFixed(2) : '—';
+    const blurb = b
+      ? `Custom compound ${formula}. Electronegativity difference Δχ = ${dchi} → ${bondtype} bond. Modeled band gap ≈ ${Eg.toFixed(2)} eV (rough heuristic — real values depend on the crystal structure as well).`
+      : `Custom element ${formula}. Modeled as a ${bondtype} solid with band gap ≈ ${Eg.toFixed(2)} eV.`;
+    return { name, formula, Eg, bond: bondtype, blurb };
+  }
+  return materials[id];
+}
+
+function refreshBondHint() {
+  const a = elemA.value, b = elemB.value;
+  const auto = autoBondType(a, b);
+  if (b) {
+    const dchi = Math.abs((eneg[a]||2) - (eneg[b]||2));
+    bondHint.textContent = `Electronegativity Δχ = ${dchi.toFixed(2)} → auto-classified as ${auto}.`;
+  } else {
+    bondHint.textContent = `Single element ${a} → auto-classified as ${auto}.`;
+  }
+}
+
+function drawMaterial() {
+  const m = getCurrentMaterial();
+
+  // ---- band diagram canvas ----
+  const { ctx, w, h } = setupHiDPI(cvMat);
+  ctx.clearRect(0, 0, w, h);
+
+  const padL = 50, padR = 30, padT = 30, padB = 40;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const Emin = -2, Emax = 12;     // eV (relative to top of valence band)
+  const yOfE = E => padT + (1 - (E - Emin) / (Emax - Emin)) * plotH;
+
+  // y axis
+  ctx.strokeStyle = '#2a2f43';
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+  ctx.lineTo(padL + plotW, padT + plotH);
+  ctx.stroke();
+
+  // tick marks
+  ctx.fillStyle = '#9aa2b6';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.textAlign = 'right';
+  for (let E = 0; E <= 12; E += 2) {
+    const y = yOfE(E);
+    ctx.fillText(E.toFixed(0) + ' eV', padL - 6, y + 3);
+    ctx.strokeStyle = '#1c2031';
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+  }
+  ctx.fillStyle = '#7a8095';
+  ctx.save();
+  ctx.translate(14, padT + plotH/2);
+  ctx.rotate(-Math.PI/2);
+  ctx.textAlign = 'center';
+  ctx.fillText('Energy above valence-band max (eV)', 0, 0);
+  ctx.restore();
+
+  const isMetal = m.bond === 'metallic' || m.Eg === 0;
+  const Eg = m.Eg;
+  // valence band: -2 to 0 eV
+  const yVbTop = yOfE(0);
+  const yVbBot = yOfE(-2);
+
+  // conduction band: from Eg to Eg + 4 eV (or, for metal, from -2 with overlap)
+  let yCbBot, yCbTop;
+  if (isMetal) {
+    // sodium-like: half-filled or overlap
+    yCbBot = yOfE(-2);
+    yCbTop = yOfE(4);
+  } else {
+    yCbBot = yOfE(Eg);
+    yCbTop = yOfE(Eg + 4);
+  }
+
+  // valence band rectangle (filled)
+  ctx.fillStyle = 'rgba(102,217,239,0.55)';
+  ctx.fillRect(padL + 60, yVbTop, plotW - 120, yVbBot - yVbTop);
+  // dashed top edge
+  ctx.strokeStyle = '#aaf0ff';
+  ctx.lineWidth = 1.2;
+  ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(padL + 60, yVbTop); ctx.lineTo(padL + plotW - 60, yVbTop); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#aaf0ff';
+  ctx.font = '12px ui-monospace, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('valence band (filled)', padL + 64, yVbBot - 6);
+
+  // conduction band rectangle
+  ctx.strokeStyle = 'rgba(255,154,77,0.7)';
+  ctx.lineWidth = 1.4;
+  ctx.strokeRect(padL + 60, yCbTop, plotW - 120, yCbBot - yCbTop);
+  // metal: half-filled
+  if (isMetal) {
+    // overlap region (filled half) — light orange
+    const yFermi = yOfE(1.5);
+    ctx.fillStyle = 'rgba(255,154,77,0.45)';
+    ctx.fillRect(padL + 60, yFermi, plotW - 120, yCbBot - yFermi);
+    // electrons sprinkled in
+    ctx.fillStyle = '#a6e22e';
+    for (let i = 0; i < 6; i++) {
+      const x = padL + 80 + i * 26;
+      const y = yFermi + 8 + (i % 2) * 12;
+      ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle = '#ff9a4d';
+    ctx.fillText('conduction band overlaps valence (no gap)', padL + 64, yCbTop + 14);
+  } else {
+    ctx.fillStyle = '#ff9a4d';
+    ctx.fillText('conduction band (empty at T=0)', padL + 64, yCbTop + 14);
+  }
+
+  // electrons in valence band
+  ctx.fillStyle = '#a6e22e';
+  for (let i = 0; i < 8; i++) {
+    const x = padL + 80 + (i % 4) * 36;
+    const y = yVbBot - 8 - Math.floor(i / 4) * 14;
+    ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI*2); ctx.fill();
+  }
+
+  // gap region (shaded red)
+  if (!isMetal) {
+    ctx.fillStyle = 'rgba(255,95,109,0.18)';
+    ctx.fillRect(padL + 60, yCbBot, plotW - 120, yVbTop - yCbBot);
+    // double-arrow showing gap
+    const xArrow = padL + plotW - 50;
+    ctx.strokeStyle = '#ff5f6d';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(xArrow, yVbTop);
+    ctx.lineTo(xArrow, yCbBot);
+    ctx.stroke();
+    // arrow heads
+    ctx.beginPath();
+    ctx.moveTo(xArrow - 4, yVbTop - 4); ctx.lineTo(xArrow, yVbTop); ctx.lineTo(xArrow + 4, yVbTop - 4);
+    ctx.moveTo(xArrow - 4, yCbBot + 4); ctx.lineTo(xArrow, yCbBot); ctx.lineTo(xArrow + 4, yCbBot + 4);
+    ctx.stroke();
+    ctx.fillStyle = '#ff5f6d';
+    ctx.textAlign = 'right';
+    ctx.fillText(`E_g = ${Eg.toFixed(2)} eV`, xArrow - 6, (yVbTop + yCbBot)/2 + 4);
+
+    // thermal scale comparison: draw a kT scale bar on the left
+    ctx.strokeStyle = '#9aa2b6';
+    ctx.lineWidth = 1;
+    const kTbar = padL + 20;
+    const yKT_top = yOfE(KT_300);
+    const yKT_bot = yOfE(0);
+    ctx.beginPath();
+    ctx.moveTo(kTbar, yKT_top);
+    ctx.lineTo(kTbar, yKT_bot);
+    ctx.stroke();
+    ctx.fillStyle = '#9aa2b6';
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('kT', kTbar + 4, yKT_top - 2);
+    ctx.fillText('300 K', kTbar + 4, yKT_top + 10);
+  }
+
+  // visible-light band on the left, vertical strip showing 1.65-3.10 eV range
+  if (!isMetal) {
+    const yVL_bot = yOfE(VIS_MIN);
+    const yVL_top = yOfE(VIS_MAX);
+    const visBar = padL + 36;
+    const grad = ctx.createLinearGradient(0, yVL_top, 0, yVL_bot);
+    grad.addColorStop(0, '#bd57ff'); // violet (top, higher energy)
+    grad.addColorStop(0.25, '#66d9ef');
+    grad.addColorStop(0.5, '#a6e22e');
+    grad.addColorStop(0.75, '#ffd166');
+    grad.addColorStop(1, '#ff5f6d');  // red (bottom, lower energy)
+    ctx.fillStyle = grad;
+    ctx.fillRect(visBar, yVL_top, 8, yVL_bot - yVL_top);
+    ctx.strokeStyle = '#9aa2b6';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(visBar, yVL_top, 8, yVL_bot - yVL_top);
+    ctx.fillStyle = '#9aa2b6';
+    ctx.font = '10px ui-monospace, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('visible', visBar - 8, yVL_top - 4);
+    ctx.fillText('photons', visBar - 8, yVL_top + 9);
+  }
+
+  // ---- visible-light absorption strip canvas ----
+  const ctx2 = setupHiDPI(cvSpec);
+  const c2 = ctx2.ctx, w2 = ctx2.w, h2 = ctx2.h;
+  c2.clearRect(0, 0, w2, h2);
+
+  const padL2 = 50, padR2 = 20, padT2 = 30, padB2 = 36;
+  const pw2 = w2 - padL2 - padR2, ph2 = h2 - padT2 - padB2;
+
+  // x-axis: wavelength 380 (violet) to 780 (red) nm
+  const lamMin = 380, lamMax = 780;
+  const xOfLam = L => padL2 + (L - lamMin) / (lamMax - lamMin) * pw2;
+  // color gradient
+  const grad2 = c2.createLinearGradient(padL2, 0, padL2 + pw2, 0);
+  grad2.addColorStop(0,    '#bd57ff');
+  grad2.addColorStop(0.13, '#6f3bff');
+  grad2.addColorStop(0.30, '#66d9ef');
+  grad2.addColorStop(0.50, '#a6e22e');
+  grad2.addColorStop(0.65, '#ffef6b');
+  grad2.addColorStop(0.80, '#ff9a4d');
+  grad2.addColorStop(1,    '#ff3b2f');
+  c2.fillStyle = grad2;
+  c2.fillRect(padL2, padT2, pw2, ph2);
+
+  // shade the absorbed portion (gray overlay)
+  let absorbedLamMax;
+  if (isMetal) absorbedLamMax = lamMax;     // metals absorb everything
+  else if (Eg <= 0) absorbedLamMax = lamMax;
+  else absorbedLamMax = Math.min(1240 / Eg, lamMax);  // λ ≤ 1240/Eg absorbed
+
+  if (absorbedLamMax > lamMin) {
+    const xR = xOfLam(Math.min(absorbedLamMax, lamMax));
+    c2.fillStyle = 'rgba(0,0,0,0.65)';
+    c2.fillRect(padL2, padT2, xR - padL2, ph2);
+    // hatching lines
+    c2.strokeStyle = 'rgba(255,255,255,0.35)';
+    c2.lineWidth = 1;
+    for (let xL = padL2 - ph2; xL < xR; xL += 8) {
+      c2.beginPath();
+      c2.moveTo(xL, padT2 + ph2);
+      c2.lineTo(xL + ph2, padT2);
+      c2.stroke();
+    }
+    c2.fillStyle = '#ff5f6d';
+    c2.font = '11px ui-monospace, monospace';
+    c2.textAlign = 'left';
+    c2.fillText('absorbed', padL2 + 6, padT2 + 14);
+  }
+
+  // boundary line at Eg
+  if (!isMetal && Eg > 0 && absorbedLamMax >= lamMin && absorbedLamMax <= lamMax) {
+    const xCut = xOfLam(absorbedLamMax);
+    c2.strokeStyle = '#ff5f6d';
+    c2.lineWidth = 2;
+    c2.setLineDash([4,4]);
+    c2.beginPath(); c2.moveTo(xCut, padT2); c2.lineTo(xCut, padT2 + ph2); c2.stroke();
+    c2.setLineDash([]);
+    c2.fillStyle = '#ff5f6d';
+    c2.font = '11px ui-monospace, monospace';
+    c2.textAlign = 'left';
+    c2.fillText(`λ_cut = ${absorbedLamMax.toFixed(0)} nm`, xCut + 6, padT2 - 6);
+  }
+
+  // wavelength ticks
+  c2.fillStyle = '#9aa2b6';
+  c2.font = '11px ui-monospace, monospace';
+  c2.textAlign = 'center';
+  for (let L = 400; L <= 780; L += 100) {
+    const x = xOfLam(L);
+    c2.fillText(L + ' nm', x, padT2 + ph2 + 16);
+  }
+  c2.fillStyle = '#7a8095';
+  c2.font = '11px ui-monospace, monospace';
+  c2.fillText('wavelength →', padL2 + pw2/2, padT2 + ph2 + 32);
+  c2.textAlign = 'left';
+  c2.fillText('violet', padL2, padT2 - 8);
+  c2.textAlign = 'right';
+  c2.fillText('red', padL2 + pw2, padT2 - 8);
+
+  // ---- meters / text ----
+  mClass.textContent = classifyMaterial(Eg, m.bond);
+  mEg.textContent = isMetal ? '— (no gap)' : (Eg.toFixed(2) + ' eV');
+  mBond.textContent = m.bond.charAt(0).toUpperCase() + m.bond.slice(1);
+  mConducts.textContent = conductivityText(Eg, m.bond);
+  mAbsorb.textContent = visibleAbsorptionText(Eg, m.bond);
+  mLook.textContent = appearanceText(Eg, m.bond);
+
+  // color the meters
+  mClass.className = 'meter-val';
+  if (classifyMaterial(Eg, m.bond) === 'Metal') mClass.classList.add('good');
+  else if (classifyMaterial(Eg, m.bond) === 'Insulator') mClass.classList.add('bad');
+  else mClass.classList.add('warn');
+
+  matBlurb.innerHTML = m.blurb;
+
+  // spectrum hint
+  if (isMetal) {
+    specHint.textContent = 'Metal — free electrons absorb at every wavelength → opaque across the entire spectrum.';
+  } else if (Eg <= VIS_MIN) {
+    specHint.textContent = `Every visible photon has more energy than E_g = ${Eg.toFixed(2)} eV → all visible light is absorbed → opaque.`;
+  } else if (Eg >= VIS_MAX) {
+    specHint.textContent = `No visible photon carries E_g = ${Eg.toFixed(2)} eV worth of energy → all visible light passes through → transparent.`;
+  } else {
+    specHint.textContent = `Photons with λ ≤ ${(1240/Eg).toFixed(0)} nm (E ≥ ${Eg.toFixed(2)} eV) are absorbed; longer wavelengths pass through → colored.`;
+  }
+}
+
+matSelect.addEventListener('change', () => {
+  customControls.style.display = matSelect.value === 'custom' ? 'block' : 'none';
+  drawMaterial();
+});
+elemA.addEventListener('change', () => { refreshBondHint(); drawMaterial(); });
+elemB.addEventListener('change', () => { refreshBondHint(); drawMaterial(); });
+document.querySelectorAll('input[name="bondtype"]').forEach(r =>
+  r.addEventListener('change', () => { refreshBondHint(); drawMaterial(); }));
+
+//===========================================================
+// Multiple-choice questions
+//===========================================================
+document.querySelectorAll('.mc-question').forEach(q => {
+  const feedback = q.querySelector('.mc-feedback');
+  feedback.style.display = 'none';
+  q.querySelectorAll('.mc-options button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const correct = btn.dataset.correct === 'true';
+      if (btn.classList.contains('right') || btn.classList.contains('wrong')) {
+        // toggle off
+        btn.classList.remove('right', 'wrong');
+      } else {
+        btn.classList.add(correct ? 'right' : 'wrong');
+      }
+      // any clicked? show feedback
+      const anyClicked = q.querySelectorAll('.mc-options button.right, .mc-options button.wrong').length > 0;
+      feedback.style.display = anyClicked ? 'block' : 'none';
+    });
+  });
+});
+
+//===========================================================
+// Initial render
+//===========================================================
+function redrawAll() {
+  drawHH();
+  drawLattice();
+  drawFan();
+  drawN();
+  drawCategory('cvCatInsulator',     'insulator');
+  drawCategory('cvCatWideGap',       'wideGap');
+  drawCategory('cvCatSemi',          'semiconductor');
+  drawCategory('cvCatMetal',         'metal');
+  refreshBondHint();
+  drawMaterial();
+}
+window.addEventListener('resize', redrawAll);
+redrawAll();
+</script>
+
+</div>
+</body>
+</html>

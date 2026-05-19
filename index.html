@@ -1062,6 +1062,94 @@
     </div>
   </a>
 
+  <a class="card" href="energy_bands.html">
+    <svg class="thumb" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <rect width="320" height="150" fill="#04060d"/>
+      <!-- corner stars -->
+      <g fill="#cfd3df" opacity="0.35">
+        <circle cx="22" cy="18" r="0.7"/>
+        <circle cx="302" cy="14" r="0.8"/>
+        <circle cx="298" cy="132" r="0.6"/>
+        <circle cx="20" cy="135" r="0.8"/>
+      </g>
+      <!-- Left panel: insulator (full valence band + empty conduction with big gap) -->
+      <g transform="translate(38, 28)">
+        <text x="32" y="-4" fill="#9aa2b6" font-family="ui-monospace, monospace" font-size="9" text-anchor="middle">insulator</text>
+        <!-- conduction band -->
+        <rect x="0" y="0" width="64" height="14" fill="none" stroke="rgba(255,154,77,0.7)" stroke-width="1.2"/>
+        <!-- gap region (hatched red) -->
+        <rect x="0" y="14" width="64" height="48" fill="rgba(255,95,109,0.18)"/>
+        <line x1="0" y1="14" x2="64" y2="14" stroke="rgba(255,95,109,0.5)" stroke-dasharray="2 2"/>
+        <line x1="0" y1="62" x2="64" y2="62" stroke="rgba(102,217,239,0.7)" stroke-dasharray="2 2"/>
+        <!-- valence band -->
+        <rect x="0" y="62" width="64" height="32" fill="rgba(102,217,239,0.55)"/>
+        <!-- electrons -->
+        <g fill="#a6e22e">
+          <circle cx="14" cy="74" r="2"/>
+          <circle cx="26" cy="74" r="2"/>
+          <circle cx="38" cy="74" r="2"/>
+          <circle cx="50" cy="74" r="2"/>
+          <circle cx="14" cy="86" r="2"/>
+          <circle cx="26" cy="86" r="2"/>
+          <circle cx="38" cy="86" r="2"/>
+          <circle cx="50" cy="86" r="2"/>
+        </g>
+        <text x="74" y="38" fill="#ff5f6d" font-family="ui-monospace, monospace" font-size="9">E_g</text>
+      </g>
+      <!-- Middle panel: semiconductor (small gap with one electron jumping up) -->
+      <g transform="translate(130, 28)">
+        <text x="32" y="-4" fill="#9aa2b6" font-family="ui-monospace, monospace" font-size="9" text-anchor="middle">semiconductor</text>
+        <rect x="0" y="0" width="64" height="32" fill="none" stroke="rgba(255,154,77,0.7)" stroke-width="1.2"/>
+        <rect x="0" y="32" width="64" height="14" fill="rgba(255,95,109,0.18)"/>
+        <line x1="0" y1="32" x2="64" y2="32" stroke="rgba(255,95,109,0.5)" stroke-dasharray="2 2"/>
+        <line x1="0" y1="46" x2="64" y2="46" stroke="rgba(102,217,239,0.7)" stroke-dasharray="2 2"/>
+        <rect x="0" y="46" width="64" height="48" fill="rgba(102,217,239,0.55)"/>
+        <!-- electron jumping up -->
+        <g fill="#a6e22e">
+          <circle cx="32" cy="60" r="2.5">
+            <animate attributeName="cy" values="60;14;60;60" keyTimes="0;0.35;0.65;1" dur="3s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+        <!-- photon arrow -->
+        <g stroke="#ffd166" stroke-width="1.4" fill="none" opacity="0.9">
+          <path d="M 12 80 q 2 -4 4 0 t 4 0 t 4 0" opacity="0">
+            <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.2;0.4;1" dur="3s" repeatCount="indefinite"/>
+          </path>
+        </g>
+        <!-- electrons in valence band -->
+        <g fill="#a6e22e">
+          <circle cx="14" cy="60" r="2"/>
+          <circle cx="50" cy="60" r="2"/>
+          <circle cx="14" cy="78" r="2"/>
+          <circle cx="32" cy="86" r="2"/>
+          <circle cx="50" cy="78" r="2"/>
+        </g>
+      </g>
+      <!-- Right panel: metal (half-filled overlapping bands) -->
+      <g transform="translate(222, 28)">
+        <text x="32" y="-4" fill="#9aa2b6" font-family="ui-monospace, monospace" font-size="9" text-anchor="middle">metal</text>
+        <!-- overlapping bands: single rectangle, half-filled -->
+        <rect x="0" y="0" width="64" height="94" fill="none" stroke="rgba(255,154,77,0.7)" stroke-width="1.2"/>
+        <rect x="0" y="42" width="64" height="52" fill="rgba(102,217,239,0.45)"/>
+        <line x1="0" y1="42" x2="64" y2="42" stroke="#aaf0ff" stroke-dasharray="2 2"/>
+        <text x="68" y="46" fill="#aaf0ff" font-family="ui-monospace, monospace" font-size="8">E_F</text>
+        <!-- mobile electrons drifting -->
+        <g fill="#a6e22e">
+          <circle cx="14" cy="60" r="2"><animate attributeName="cx" values="14;52;14" dur="2.4s" repeatCount="indefinite"/></circle>
+          <circle cx="32" cy="74" r="2"><animate attributeName="cx" values="32;6;32" dur="2.8s" repeatCount="indefinite"/></circle>
+          <circle cx="50" cy="86" r="2"><animate attributeName="cx" values="50;14;50" dur="2.2s" repeatCount="indefinite"/></circle>
+          <circle cx="24" cy="50" r="2"><animate attributeName="cx" values="24;58;24" dur="3.1s" repeatCount="indefinite"/></circle>
+        </g>
+      </g>
+      <text x="160" y="142" fill="#aaf0ff" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle" font-style="italic">valence · gap · conduction</text>
+    </svg>
+    <div class="card-body">
+      <h2>Energy Bands &amp; Band Gaps</h2>
+      <p>From two H atoms bonding/antibonding to N atoms splitting into continuous bands. Interactively change the material — diamond, silicon, GaAs, copper, or build a custom A–B compound — and watch the band diagram, the visible-light absorption strip, and the classification (insulator/semiconductor/metal) update. Includes the worksheet's three multiple-choice trick questions.</p>
+      <div class="arrow">Open simulation &rarr;</div>
+    </div>
+  </a>
+
 </div>
 
 <h2 class="section-title">Study Resources</h2>
