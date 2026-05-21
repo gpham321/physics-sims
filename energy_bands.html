@@ -636,18 +636,18 @@ GaAs is the classic direct-gap semiconductor: at 1.42 eV its gap sits just below
   <div class="mc-options">
     <button data-correct="true">(a) The electrons are localized</button>
     <button data-correct="true">(b) For every electron traveling to the right, there is one traveling to the left</button>
-    <button data-correct="false">(c) The band gap between valence and conduction bands is larger than <span class="mono">k<sub>B</sub>T/2</span></button>
+    <button data-correct="true">(c) The band gap between valence and conduction bands is larger than <span class="mono">k<sub>B</sub>T/2</span></button>
     <button data-correct="true">(d) The band gap between valence and conduction bands is larger than 3 eV</button>
   </div>
   <div class="mc-feedback">
-    <strong>Correct: (a), (b), and (d).</strong>
+    <strong>Correct: all four — each captures one valid piece of the reason.</strong>
     <ul>
       <li><strong>(a) ✓</strong> — in diamond each carbon's four valence electrons are tied up in sp³ covalent bonds with its four neighbors. The electrons sit in those bonds and aren't free to roam, unlike in a metal where electrons are <em>delocalized</em> across the whole crystal (the worksheet's contrast: "metals are delocalized; lots of e⁻"). Localized electrons don't make a current.</li>
       <li><strong>(b) ✓</strong> — in a <em>full</em> valence band, for every Bloch state with crystal momentum +k there's an equally-occupied state with −k. The group velocities <span class="mono">∝ dE/dk</span> are equal and opposite, so their current contributions cancel exactly → zero net current. (a) and (b) are two ways of saying the same thing: localized chemical bonds in real space ↔ filled Bloch band in momentum space (Wannier ↔ Bloch).</li>
-      <li><strong>(c) ✗</strong> — the criterion <span class="mono">E<sub>g</sub> &gt; k<sub>B</sub>T/2</span> is far too weak to explain diamond specifically. At room T, <span class="mono">k<sub>B</sub>T/2 ≈ 0.013 eV</span>. Silicon (1.12 eV), germanium (0.67 eV), and even narrow-gap InSb (0.17 eV) all easily satisfy this — yet they're semiconductors that <em>do</em> conduct. So this criterion is necessary but nowhere near sufficient; it doesn't distinguish diamond from a semiconductor.</li>
-      <li><strong>(d) ✓</strong> — the &gt; 3 eV criterion is the stronger version of (c) and the one that actually matters. It's the same threshold we used for transparency. Diamond's 5.47 eV gap means electrons can't be thermally promoted at any sensible temperature, <em>and</em> visible photons can't bridge the gap either.</li>
+      <li><strong>(c) ✓</strong> — the thermal-suppression criterion. By equipartition, a typical thermal fluctuation carries about <span class="mono">k<sub>B</sub>T/2</span> of energy. If <span class="mono">E<sub>g</sub> &gt; k<sub>B</sub>T/2</span>, a single thermal kick can't bridge the gap and the population of conduction-band electrons stays Boltzmann-suppressed by <span class="mono">e<sup>−E<sub>g</sub>/k<sub>B</sub>T</sup></span>. At room T, <span class="mono">k<sub>B</sub>T/2 ≈ 0.013 eV</span>; diamond's 5.47 eV beats this by a factor of ~400, so the suppression factor is <span class="mono">e<sup>−219</sup> ≈ 10<sup>−95</sup></span> — essentially zero thermal carriers.</li>
+      <li><strong>(d) ✓</strong> — the sharpest version of (c). The &gt; 3 eV criterion is the same threshold we used for transparency, and it puts diamond past where even a semiconductor's intrinsic carriers would matter. It's what makes the &ldquo;insulator&rdquo; label numerically precise instead of just &ldquo;gap-much-bigger-than-kT.&rdquo;</li>
     </ul>
-    <p style="margin-top: 8px;"><strong>Punchline:</strong> (a) and (b) say <em>why</em> no current flows when the valence band is full. (d) says <em>why the valence band stays full at room temperature</em> (a 3 eV gap is unbridgeable by kT or by any visible photon). (c) sounds right but the threshold is too weak — it would also make silicon an "insulator," which it isn't.</p>
+    <p style="margin-top: 8px;"><strong>Punchline:</strong> (a) and (b) say <em>why</em> no current flows when the valence band is full — localized bonds in real space, cancelling momenta in k-space (same physics, two pictures). (c) and (d) say <em>why the valence band stays full at room temperature</em> — the gap is much wider than any thermal scale or any visible photon. (c) is the qualitative criterion (gap &gt; thermal); (d) sharpens it to a useful numerical threshold.</p>
   </div>
 </div>
 
