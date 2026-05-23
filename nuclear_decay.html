@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nuclear Decay — α, β, γ</title>
+<link rel="icon" type="image/jpeg" href="images/president_giuse.jpg">
+<meta property="og:title" content="Nuclear Decay — α, β, γ">
+<meta property="og:image" content="https://gpham321.github.io/physics-sim/images/president_giuse.jpg">
+<meta property="og:url" content="https://gpham321.github.io/physics-sim/nuclear_decay.html">
+<meta property="og:type" content="website">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  :root {
+    --bg: #0e1016;
+    --panel: #161924;
+    --panel-2: #1d2130;
+    --text: #e6e8ef;
+    --muted: #9aa2b6;
+    --accent: #66d9ef;
+    --good: #a6e22e;
+    --bad: #ff5f6d;
+    --warn: #ffd166;
+    --magenta: #ff4db8;
+    --orange: #ff9a4d;
+    --purple: #bd57ff;
+    --border: #2a2f43;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 24px 80px;
+    background: radial-gradient(1200px 800px at 20% -10%, #1b2030 0%, var(--bg) 60%);
+    color: #e6e8ef;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    position: relative;
+  }
+  .portrait {
+    position: absolute; top: 22px; right: 28px;
+    width: 72px; height: 72px;
+    border-radius: 50%; object-fit: cover;
+    border: 2px solid #66d9ef;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    z-index: 10;
+  }
+  @media (max-width: 760px) {
+    .portrait { width: 52px; height: 52px; top: 12px; right: 14px; }
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { font-weight: 600; letter-spacing: 0.3px; margin-bottom: 8px; }
+  h2 { margin-top: 0; color: #66d9ef; font-weight: 600; }
+  h3 { margin: 0 0 12px; color: #e6e8ef; font-weight: 600; }
+  h4 { margin: 14px 0 6px; color: #66d9ef; font-weight: 600; font-size: 16px; }
+  .lead { color: #9aa2b6; margin-top: 0; max-width: 760px; }
+  .panel {
+    background: #161924; border: 1px solid #2a2f43;
+    border-radius: 12px; padding: 20px 24px;
+    margin: 24px 0; box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+  }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    margin: 24px 0;
+  }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 24px 0; }
+  @media (max-width: 880px) {
+    .grid, .grid-3 { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: #1d2130; border: 1px solid #2a2f43;
+    border-radius: 12px; padding: 16px 18px;
+  }
+  canvas {
+    display: block; width: 100%;
+    background: #04060d;
+    border: 1px solid #2a2f43; border-radius: 8px;
+  }
+  canvas.tall  { height: 460px; }
+  canvas.med   { height: 320px; }
+  canvas.short { height: 220px; }
+  canvas.xshort { height: 160px; }
+  .meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .meters.three { grid-template-columns: 1fr 1fr 1fr; }
+  .meters.four  { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  @media (max-width: 760px) {
+    .meters.four  { grid-template-columns: 1fr 1fr; }
+  }
+  .meter {
+    background: #161924; border: 1px solid #2a2f43;
+    border-radius: 8px; padding: 10px 14px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .meter-label {
+    font-size: 11px; color: #9aa2b6;
+    text-transform: uppercase; letter-spacing: 0.6px;
+  }
+  .meter-val {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 17px; color: #66d9ef;
+  }
+  .meter-val.good { color: #a6e22e; }
+  .meter-val.warn { color: #ffd166; }
+  .meter-val.bad  { color: #ff5f6d; }
+  .slider-grid { display: grid; gap: 18px; }
+  .slider-grid.cols-2 { grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  @media (max-width: 760px) {
+    .slider-grid.cols-2 { grid-template-columns: 1fr; }
+  }
+  .slider-row label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 6px; font-size: 14px;
+  }
+  .slider-row input[type="range"] {
+    width: 100%; accent-color: #66d9ef; cursor: pointer;
+  }
+  .hint { font-size: 13px; color: #9aa2b6; margin-top: 4px; }
+  .mono { font-family: ui-monospace, Menlo, Consolas, monospace; color: #66d9ef; }
+  select {
+    background: #161924; border: 1px solid #2a2f43;
+    color: #e6e8ef; padding: 8px 12px; border-radius: 8px;
+    font-family: inherit; font-size: 14px; cursor: pointer; width: 100%;
+  }
+  select:focus { outline: none; border-color: #66d9ef; }
+  button.btn {
+    background: #161924; border: 1px solid #2a2f43;
+    color: #e6e8ef; padding: 8px 14px; border-radius: 7px;
+    font-family: inherit; font-size: 13px; cursor: pointer;
+    transition: all 0.15s;
+  }
+  button.btn:hover { border-color: #66d9ef; }
+  button.btn.active {
+    background: linear-gradient(180deg, #1b2c4a 0%, #112038 100%);
+    border-color: #66d9ef; color: #66d9ef;
+  }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .formula-box {
+    background: rgba(102, 217, 239, 0.06);
+    border-left: 4px solid #66d9ef;
+    padding: 12px 16px; border-radius: 6px;
+    margin: 12px 0;
+  }
+  .formula-box .eq {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 15px;
+    display: block;
+    margin: 4px 0;
+  }
+  .principle-callout {
+    background: rgba(255, 209, 102, 0.08);
+    border-left: 4px solid #ffd166;
+    padding: 14px 18px; border-radius: 6px;
+    margin: 16px 0;
+  }
+  .principle-callout strong { color: #ffd166; }
+  .good-callout {
+    background: rgba(166, 226, 46, 0.06);
+    border-left: 4px solid #a6e22e;
+    padding: 12px 16px; border-radius: 6px;
+    margin: 12px 0;
+  }
+  .key-takeaway {
+    background: rgba(255, 77, 184, 0.08);
+    border: 1px solid rgba(255, 77, 184, 0.4);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+  }
+  .key-takeaway strong { color: #ff4db8; }
+  ul { margin-top: 6px; }
+  ul li { margin-bottom: 4px; }
+  mjx-container { color: #e6e8ef !important; }
+  table.lvl {
+    width: 100%; border-collapse: collapse;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 13px;
+  }
+  table.lvl th, table.lvl td {
+    padding: 6px 10px; text-align: left;
+    border-bottom: 1px solid #2a2f43;
+    vertical-align: top;
+  }
+  table.lvl th {
+    color: #9aa2b6; font-weight: normal;
+    text-transform: uppercase; letter-spacing: 0.6px; font-size: 11px;
+  }
+  table.lvl tr.alpha td { color: #ffd166; }
+  table.lvl tr.beta td  { color: #66d9ef; }
+  table.lvl tr.gamma td { color: #ff4db8; }
+  table.lvl tr.ec td    { color: #a6e22e; }
+
+  /* Decay-mode tab buttons */
+  .decay-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+  .decay-tabs button {
+    background: #1d2130; border: 1px solid #2a2f43;
+    color: #e6e8ef; padding: 10px 16px; border-radius: 8px;
+    font-family: inherit; font-size: 14px; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .decay-tabs button:hover { border-color: #66d9ef; }
+  .decay-tabs button.active {
+    background: linear-gradient(180deg, #1b2c4a 0%, #112038 100%);
+    border-color: #66d9ef; color: #66d9ef;
+  }
+  .decay-section { display: none; }
+  .decay-section.active { display: block; }
+
+  .legend {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    font-size: 12px; color: #9aa2b6;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    margin-top: 10px;
+  }
+  .legend .swatch {
+    display: inline-block; width: 14px; height: 14px;
+    border-radius: 3px; vertical-align: middle;
+    margin-right: 6px;
+  }
+  .ref-block {
+    background: #1d2130;
+    border-left: 3px solid #66d9ef;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 13.5px;
+  }
+  .ref-block .tag {
+    display: inline-block;
+    background: rgba(102,217,239,0.15);
+    color: #66d9ef;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    margin-right: 6px;
+  }
+
+  /* Particle for half-life simulator */
+  .nucleus-grid {
+    background: #161924;
+    border: 1px solid #2a2f43;
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .quark-eq {
+    background: #1d2130;
+    border: 1px solid #2a2f43;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: ui-monospace, monospace;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 8px 0;
+  }
+  .quark-blob {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 50%;
+    background: rgba(102,217,239,0.10);
+    border: 1px solid #66d9ef;
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+    min-width: 56px;
+    color: #e6e8ef;
+  }
+  .quark-blob.proton  { background: rgba(255,95,109,0.10); border-color: #ff5f6d; }
+  .quark-blob.neutron { background: rgba(102,217,239,0.10); border-color: #66d9ef; }
+</style>
+</head>
+<body>
+<a href="index.html"><img src="images/president_giuse.jpg" alt="President Giuse" class="portrait"></a>
+<div class="wrap">
+
+<h1>Nuclear Decay — α, β, γ</h1>
+<p class="lead">An unstable nucleus has too much energy or too much charge for its size. It dumps the excess by spitting out a particle &mdash; an alpha, a beta, or a gamma &mdash; and turns into something more stable. Each decay mode tells you something different about what's going on inside the nucleus, and each one is governed by a precise set of conservation laws that you can write down on a single line. This page works through all five modes you'll see in PHYS 25, the equations behind them, and the textbook readings that match.</p>
+
+<!-- ============================================================ -->
+<!-- 1. WHY NUCLEI DECAY                                          -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>1. Why nuclei decay — and the four conservation rules</h2>
+<p>The binding-energy-per-nucleon curve peaks near A ≈ 60 (iron). Nuclei far from that peak are <em>energetically unstable</em>: they can lower their total mass-energy by rearranging into smaller pieces. A heavy nucleus like <span class="mono">²³⁸U</span> would <em>prefer</em> to be iron — it just has to find a path. The path is radioactive decay.</p>
+
+<p>Every decay is a tiny &ldquo;reaction&rdquo; with reactants and products. Four quantities are conserved in every nuclear decay:</p>
+
+<div class="grid-3">
+  <div class="card">
+    <h3 style="color: #ffd166;">Electric charge</h3>
+    <p style="font-size:13px;color:#9aa2b6;margin:0;">Total charge before = total charge after. A proton (+1) turning into a neutron (0) plus a positron (+1) and a neutrino (0) balances: +1 = 0 + 1 + 0. ✓</p>
+  </div>
+  <div class="card">
+    <h3 style="color: #66d9ef;">Mass number A</h3>
+    <p style="font-size:13px;color:#9aa2b6;margin:0;">Number of nucleons (protons + neutrons combined) is conserved. An α particle has A = 4, so a parent with mass number A produces a daughter with A − 4.</p>
+  </div>
+  <div class="card">
+    <h3 style="color: #ff4db8;">Energy &amp; momentum</h3>
+    <p style="font-size:13px;color:#9aa2b6;margin:0;">Total energy (rest-mass + kinetic) is conserved. Vector momentum is conserved. The Q-value of the decay = energy released as kinetic energy of the products.</p>
+  </div>
+</div>
+
+<div class="principle-callout">
+<strong>The Q-value &mdash; the single most useful equation in this chapter.</strong><br>
+<span class="mono">Q ≡ (M<sub>parent</sub> − ΣM<sub>products</sub>) c²</span>
+<ul>
+  <li>If <strong>Q &gt; 0</strong> the decay can happen spontaneously; <strong>Q</strong> appears as kinetic energy of the products.</li>
+  <li>If <strong>Q &lt; 0</strong> the decay is energetically forbidden — the parent is stable against that particular channel.</li>
+  <li>Always look up <strong>neutral-atomic masses</strong> (parent atom + all its Z electrons). The electron-mass corrections for each decay mode are spelled out in the sections below.</li>
+  <li>Useful conversion: <span class="mono">1 u = 931.5 MeV/c²</span>.</li>
+</ul>
+</div>
+
+<div class="good-callout">
+<strong>Which force drives which decay?</strong> α decay = strong &amp; electromagnetic (the α tunnels out through the Coulomb barrier). β decay = <em>weak</em> (only the weak interaction can change a quark's flavor). γ decay = electromagnetic (a charged-system rearrangement emits a photon). Gravity doesn't play any role at the nuclear scale.
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 2. ALPHA DECAY                                               -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>2. Alpha decay (α) — a helium nucleus escapes</h2>
+<p>A heavy unstable nucleus ejects a tightly-bound packet of <strong>2 protons + 2 neutrons</strong>, which is just a <span class="mono">⁴_2 He</span> nucleus (no electrons). This packet is the <em>alpha particle</em>. Mass number drops by 4, atomic number drops by 2, and a new element appears.</p>
+
+<div class="formula-box">
+<strong>Alpha decay equation</strong><br>
+<span class="eq">\(^{A}_{Z}\text{X} \;\longrightarrow\; ^{A-4}_{\,Z-2}\text{Y} \;+\; ^{4}_{2}\text{He}\)</span>
+<strong>Q-value</strong>  &nbsp;(using neutral atomic masses)<br>
+<span class="eq">\(Q_\alpha  = [\,M_X - M_Y - M(^{4}\text{He})\,]\,c^{2}\)</span>
+<span class="hint">The electron counts already balance: the parent atom has Z electrons, the daughter atom has Z − 2 electrons, the helium atom has 2 electrons — total Z. So neutral-atomic masses can be used directly with no extra m<sub>e</sub> correction.</span>
+</div>
+
+<h4>Why α decay favors heavy nuclei</h4>
+<p>The ⁴He nucleus is one of the most tightly-bound objects in nature (binding energy 7.07 MeV/nucleon — the famous spike on the BE curve). For heavy nuclei (Z ≳ 82), packing the α as a single unit and ejecting it actually <em>lowers</em> the total energy of the system. Light nuclei almost never α-decay because there's no Coulomb-energy gain from losing two protons when Z is already small.</p>
+
+<h4>How the Q-value is split between α and daughter</h4>
+<p>The parent is essentially at rest. Momentum conservation says the daughter and α fly apart back-to-back with equal-magnitude momenta:</p>
+<div class="formula-box">
+<span class="eq">\(p_\alpha  = p_D \;\;\Longrightarrow\;\; m_\alpha  v_\alpha  = m_D v_D\)</span>
+Using <span class="mono">KE = p²/(2m)</span>:
+<span class="eq">\(\dfrac{KE_\alpha }{KE_D} = \dfrac{m_D}{m_\alpha }\)</span>
+For a heavy parent <span class="mono">m_D ≫ m_α</span>, so the alpha carries almost all the Q-value:
+<span class="eq">\(KE_\alpha  \;\approx\; \dfrac{A - 4}{A}\,Q \quad\quad KE_D \;\approx\; \dfrac{4}{A}\,Q\)</span>
+</div>
+
+<h4>The Q-value calculator</h4>
+<p>Pick a parent isotope; the page computes the daughter, the Q-value (in MeV), and the kinetic-energy split. Masses from standard nuclear-data tables.</p>
+
+<div class="card">
+  <div class="slider-row">
+    <label><span>Alpha-decay parent</span></label>
+    <select id="alphaSelect">
+      <option value="U238">²³⁸U → ²³⁴Th + α</option>
+      <option value="U235">²³⁵U → ²³¹Th + α</option>
+      <option value="Pu239">²³⁹Pu → ²³⁵U + α</option>
+      <option value="Ra226">²²⁶Ra → ²²²Rn + α</option>
+      <option value="Rn222">²²²Rn → ²¹⁸Po + α</option>
+      <option value="Po210">²¹⁰Po → ²⁰⁶Pb + α</option>
+      <option value="Am241">²⁴¹Am → ²³⁷Np + α</option>
+    </select>
+  </div>
+  <div class="meters four" style="margin-top: 14px;">
+    <div class="meter"><div class="meter-label">Q-value</div><div class="meter-val" id="alphaQ">4.27 MeV</div></div>
+    <div class="meter"><div class="meter-label">KE of α particle</div><div class="meter-val" id="alphaKEa">4.20 MeV</div></div>
+    <div class="meter"><div class="meter-label">KE of daughter</div><div class="meter-val" id="alphaKEd">0.07 MeV</div></div>
+    <div class="meter"><div class="meter-label">Half-life</div><div class="meter-val" id="alphaT12">4.47 × 10⁹ yr</div></div>
+  </div>
+  <canvas id="cvAlphaBar" class="short" style="margin-top: 14px;"></canvas>
+  <div class="legend">
+    <span><span class="swatch" style="background:#ffd166;"></span>kinetic energy of α (fast, carries most of Q)</span>
+    <span><span class="swatch" style="background:#66d9ef;"></span>kinetic energy of daughter (recoiling slowly)</span>
+  </div>
+  <div class="hint" id="alphaCalc" style="margin-top:12px;"></div>
+</div>
+
+<div class="key-takeaway">
+<strong>Why are α-decay half-lives so wildly different?</strong> ²³⁸U has t<sub>1/2</sub> = 4.5 × 10⁹ years, but ²¹²Po has t<sub>1/2</sub> = 0.3 microseconds. The Q-values differ by less than a factor of 2. The huge spread comes from <strong>quantum tunneling</strong> through the Coulomb barrier &mdash; the α is trapped inside a potential well, classically can't escape, but tunnels through with a probability that depends <em>exponentially</em> on the barrier's height and width. Small changes in Q produce enormous changes in half-life (Gamow's 1928 result).
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 3. BETA DECAYS — tabbed                                      -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>3. Beta decay — three flavors, all driven by the weak force</h2>
+<p>Beta decay changes the <em>identity</em> of a nucleon: a neutron turns into a proton (β⁻), a proton turns into a neutron (β⁺), or a proton "swallows" an inner-shell electron to become a neutron (electron capture). Mass number A doesn't change &mdash; one nucleon swaps type. The atomic number Z changes by ±1.</p>
+
+<p>All three flavors are driven by the <strong>weak interaction</strong>, which is the only force that can change one quark flavor into another. Click each tab to see the underlying quark-level picture and the Q-value formula.</p>
+
+<div class="decay-tabs" id="betaTabs">
+  <button data-tab="bm" class="active">β⁻ &nbsp; (n → p)</button>
+  <button data-tab="bp">β⁺ &nbsp; (p → n)</button>
+  <button data-tab="ec">Electron capture (EC)</button>
+</div>
+
+<!-- β⁻ -->
+<div class="decay-section active" id="sec-bm">
+<h3 style="color: #66d9ef;">β⁻ decay: a neutron turns into a proton</h3>
+<p>A neutron inside a neutron-rich nucleus converts into a proton, emitting a high-energy electron (the &ldquo;beta particle&rdquo;) and an <strong>antineutrino</strong>. The atomic number goes up by 1; the element changes, but the mass number stays the same. Examples: ¹⁴C → ¹⁴N (carbon dating), ⁹⁰Sr → ⁹⁰Y, ⁶⁰Co → ⁶⁰Ni, ¹³¹I → ¹³¹Xe.</p>
+
+<div class="quark-eq">
+  <span class="quark-blob neutron">n (udd)</span>
+  <span>→</span>
+  <span class="quark-blob proton">p (uud)</span>
+  <span>+</span>
+  <span>e⁻</span>
+  <span>+</span>
+  <span>ν̄<sub>e</sub></span>
+</div>
+<p class="hint" style="text-align: center;">Quark level: one of the neutron's <strong>d</strong>-quarks turns into a <strong>u</strong>-quark, emitting the electron + antineutrino. Charge balance: −⅓ → +⅔ − 1 + 0 ✓.</p>
+
+<div class="formula-box">
+<strong>β⁻ decay equation</strong><br>
+<span class="eq">\(^{A}_{Z}\text{X} \;\longrightarrow\; ^{\;\;A}_{Z+1}\text{Y} \;+\; e^- \;+\; \bar{\nu }_e\)</span>
+<strong>Q-value</strong> &nbsp;(using neutral atomic masses)<br>
+<span class="eq">\(Q_{\beta ^-} = [\,M_X - M_Y\,]\,c^{2}\)</span>
+<span class="hint">No m<sub>e</sub> correction: the daughter atom needs <em>one more electron</em> than the parent (Z+1 vs Z), and the decay emits exactly that one electron. Counts balance.</span>
+</div>
+
+<h4>Why is the β-particle energy a continuous spectrum?</h4>
+<p>For α decay there are only <em>two</em> particles in the final state, so momentum conservation pins the α's energy to a single value (a sharp spectral line). For β decay there are <em>three</em> particles: daughter nucleus + e⁻ + ν̄. The available energy Q can be partitioned between the e⁻ and the ν̄ in any ratio (the daughter takes almost nothing because it's massive). The result is a <strong>continuous</strong> electron energy spectrum from 0 up to a maximum endpoint at <span class="mono">E<sub>max</sub> = Q</span>.</p>
+
+<p>This continuous spectrum is what tipped Pauli off in 1930 to predict the neutrino in the first place: where else could the missing energy be going?</p>
+
+<div class="card">
+  <h4 style="margin-top: 0;">Interactive: β⁻ energy spectrum &amp; Q-value calculator</h4>
+  <div class="slider-row">
+    <label><span>β⁻ parent</span></label>
+    <select id="bmSelect">
+      <option value="H3">³H → ³He + e⁻ + ν̄ &nbsp; (tritium)</option>
+      <option value="C14" selected>¹⁴C → ¹⁴N + e⁻ + ν̄ &nbsp; (carbon dating)</option>
+      <option value="P32">³²P → ³²S + e⁻ + ν̄ &nbsp; (medical)</option>
+      <option value="Co60">⁶⁰Co → ⁶⁰Ni + e⁻ + ν̄ &nbsp; (radiation source)</option>
+      <option value="Sr90">⁹⁰Sr → ⁹⁰Y + e⁻ + ν̄ &nbsp; (fission product)</option>
+      <option value="I131">¹³¹I → ¹³¹Xe + e⁻ + ν̄ &nbsp; (thyroid therapy)</option>
+    </select>
+  </div>
+  <div class="meters three" style="margin-top: 14px;">
+    <div class="meter"><div class="meter-label">Q-value (endpoint)</div><div class="meter-val" id="bmQ">0.156 MeV</div></div>
+    <div class="meter"><div class="meter-label">Half-life</div><div class="meter-val" id="bmT12">5730 yr</div></div>
+    <div class="meter"><div class="meter-label">Average β energy</div><div class="meter-val" id="bmEavg">≈ 0.049 MeV</div></div>
+  </div>
+  <canvas id="cvBmSpec" class="short" style="margin-top: 14px;"></canvas>
+  <div class="legend">
+    <span><span class="swatch" style="background:#66d9ef;"></span>β-electron probability distribution dN/dE</span>
+    <span><span class="swatch" style="background:#ff5f6d;"></span>endpoint = Q-value</span>
+  </div>
+</div>
+</div>
+
+<!-- β⁺ -->
+<div class="decay-section" id="sec-bp">
+<h3 style="color: #66d9ef;">β⁺ decay: a proton turns into a neutron</h3>
+<p>For a <em>proton-rich</em> nucleus, one of the protons converts into a neutron, emitting a <strong>positron</strong> (the antiparticle of the electron) and a <strong>neutrino</strong>. Atomic number drops by 1, mass number stays the same. Examples: ¹¹C, ¹⁵O, ¹⁸F (the workhorse of <strong>PET scans</strong>), ²²Na.</p>
+
+<div class="quark-eq">
+  <span class="quark-blob proton">p (uud)</span>
+  <span>→</span>
+  <span class="quark-blob neutron">n (udd)</span>
+  <span>+</span>
+  <span>e⁺</span>
+  <span>+</span>
+  <span>ν<sub>e</sub></span>
+</div>
+<p class="hint" style="text-align: center;">Quark level: one of the proton's <strong>u</strong>-quarks turns into a <strong>d</strong>-quark, emitting the positron + neutrino. Charge balance: +⅔ → −⅓ + 1 + 0 ✓.</p>
+
+<div class="formula-box">
+<strong>β⁺ decay equation</strong><br>
+<span class="eq">\(^{A}_{Z}\text{X} \;\longrightarrow\; ^{\;\;A}_{Z-1}\text{Y} \;+\; e^+ \;+\; \nu _e\)</span>
+<strong>Q-value</strong> &nbsp;(using neutral atomic masses)<br>
+<span class="eq">\(Q_{\beta ^+} = [\,M_X - M_Y - 2m_e\,]\,c^{2}\)</span>
+<span class="hint">The 2m<sub>e</sub> term has two pieces, both pointing the same way: (a) the positron rest mass is in the final state, and (b) the daughter atom only needs Z − 1 electrons but the parent neutral-atomic mass already accounted for Z, so we have one "extra" electron that has to be subtracted.</span>
+</div>
+
+<h4>Why β⁺ has an energy threshold</h4>
+<p>Because of the 2m<sub>e</sub> term, β⁺ decay can only occur if</p>
+<div class="formula-box">
+<span class="eq">\(M_X - M_Y \;\geq\; 2m_e \;=\; 1.022\ \text{MeV}/c^{2}\)</span>
+</div>
+<p>If the parent–daughter mass difference is positive but less than 1.022 MeV/c², β⁺ is energetically forbidden &mdash; but <em>electron capture</em> can still go ahead. That's the next tab.</p>
+
+<div class="card">
+  <h4 style="margin-top: 0;">Interactive: β⁺ Q-value calculator</h4>
+  <div class="slider-row">
+    <label><span>β⁺ parent</span></label>
+    <select id="bpSelect">
+      <option value="C11">¹¹C → ¹¹B + e⁺ + ν &nbsp; (PET-scan precursor)</option>
+      <option value="N13">¹³N → ¹³C + e⁺ + ν &nbsp; (PET)</option>
+      <option value="O15">¹⁵O → ¹⁵N + e⁺ + ν &nbsp; (PET, blood flow)</option>
+      <option value="F18" selected>¹⁸F → ¹⁸O + e⁺ + ν &nbsp; (PET, FDG)</option>
+      <option value="Na22">²²Na → ²²Ne + e⁺ + ν</option>
+    </select>
+  </div>
+  <div class="meters four" style="margin-top: 14px;">
+    <div class="meter"><div class="meter-label">M_X − M_Y</div><div class="meter-val" id="bpDeltaM">2.76 MeV/c²</div></div>
+    <div class="meter"><div class="meter-label">2m<sub>e</sub>c²</div><div class="meter-val" id="bp2me">1.022 MeV</div></div>
+    <div class="meter"><div class="meter-label">Q = (above) − 2m<sub>e</sub>c²</div><div class="meter-val" id="bpQ">0.634 MeV</div></div>
+    <div class="meter"><div class="meter-label">Half-life</div><div class="meter-val" id="bpT12">109.7 min</div></div>
+  </div>
+  <div class="hint" id="bpCalc" style="margin-top:10px;"></div>
+</div>
+
+<div class="good-callout">
+<strong>PET (Positron Emission Tomography):</strong> a β⁺-emitting isotope (typically ¹⁸F attached to a glucose analog, FDG) is injected into the patient. The emitted positron travels a millimeter or two, slows down, and annihilates with an atomic electron → two back-to-back 511 keV γ rays. A ring of detectors measures the coincident pair, and triangulates where in the body the decay happened. ¹⁸F's 110-minute half-life is exactly right for clinical use.
+</div>
+</div>
+
+<!-- EC -->
+<div class="decay-section" id="sec-ec">
+<h3 style="color: #66d9ef;">Electron capture (EC): a proton swallows an inner electron</h3>
+<p>An inner-shell atomic electron (almost always a 1s "K-shell" electron) gets close enough to the nucleus to be absorbed by a proton, which turns into a neutron. The end result is the same daughter that β⁺ decay would have produced — except no positron is emitted, and the only outgoing particle is a neutrino.</p>
+
+<div class="quark-eq">
+  <span class="quark-blob proton">p (uud)</span>
+  <span>+</span>
+  <span>e⁻</span>
+  <span>→</span>
+  <span class="quark-blob neutron">n (udd)</span>
+  <span>+</span>
+  <span>ν<sub>e</sub></span>
+</div>
+<p class="hint" style="text-align: center;">Quark level: a u → d transition again, but absorbing an e⁻ from the left instead of emitting an e⁺ on the right. Same weak-interaction vertex, just a "crossed" diagram.</p>
+
+<div class="formula-box">
+<strong>Electron capture equation</strong><br>
+<span class="eq">\(^{A}_{Z}\text{X} \;+\; e^- \;\longrightarrow\; ^{\;\;A}_{Z-1}\text{Y} \;+\; \nu _e\)</span>
+<strong>Q-value</strong> &nbsp;(using neutral atomic masses)<br>
+<span class="eq">\(Q_{EC} = [\,M_X - M_Y\,]\,c^{2}\)</span>
+<span class="hint">No 2m<sub>e</sub> correction: the captured electron is one of the parent's own bound electrons, so all the bookkeeping cancels.</span>
+</div>
+
+<h4>EC is the &ldquo;backup&rdquo; for β⁺</h4>
+<p>EC happens whenever <span class="mono">M<sub>X</sub> &gt; M<sub>Y</sub></span>. The threshold for β⁺ is harder &mdash; you need <span class="mono">M<sub>X</sub> − M<sub>Y</sub> &gt; 2m<sub>e</sub> = 1.022 MeV/c²</span>. So if the parent–daughter mass difference is positive but under 1.022 MeV, EC is the <em>only</em> available channel. Examples: ⁷Be → ⁷Li (Q = 0.862 MeV — well below the β⁺ threshold), ⁵⁵Fe, ¹²⁵I, ⁴⁰K (which actually does both β⁻ <em>and</em> EC).</p>
+
+<h4>X-rays as a fingerprint</h4>
+<p>After the K-shell electron is captured, the now-vacant 1s level is refilled by an outer electron dropping down &mdash; emitting a <strong>characteristic X-ray</strong> at an energy equal to the electronic energy gap (keV range for medium-Z atoms). Detecting that X-ray is the easiest way to identify an EC event, since the only escaping nuclear particle is a neutrino, which is essentially undetectable.</p>
+
+<div class="card">
+  <h4 style="margin-top: 0;">Interactive: EC Q-value calculator</h4>
+  <div class="slider-row">
+    <label><span>EC parent</span></label>
+    <select id="ecSelect">
+      <option value="Be7" selected>⁷Be + e⁻ → ⁷Li + ν &nbsp; (solar neutrino source!)</option>
+      <option value="Fe55">⁵⁵Fe + e⁻ → ⁵⁵Mn + ν &nbsp; (X-ray calibration source)</option>
+      <option value="Mn54">⁵⁴Mn + e⁻ → ⁵⁴Cr + ν</option>
+      <option value="Co57">⁵⁷Co + e⁻ → ⁵⁷Fe + ν &nbsp; (Mössbauer source)</option>
+      <option value="I125">¹²⁵I + e⁻ → ¹²⁵Te + ν &nbsp; (medical imaging)</option>
+    </select>
+  </div>
+  <div class="meters three" style="margin-top: 14px;">
+    <div class="meter"><div class="meter-label">Q-value</div><div class="meter-val" id="ecQ">0.862 MeV</div></div>
+    <div class="meter"><div class="meter-label">β⁺ also allowed?</div><div class="meter-val" id="ecBetaPlus">No (Q &lt; 1.022)</div></div>
+    <div class="meter"><div class="meter-label">Half-life</div><div class="meter-val" id="ecT12">53.22 d</div></div>
+  </div>
+  <div class="hint" id="ecCalc" style="margin-top:10px;"></div>
+</div>
+</div>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- 4. GAMMA DECAY                                               -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>4. Gamma decay (γ) — the nucleus de-excites</h2>
+<p>After an α or β decay, the daughter nucleus is usually left in an <em>excited</em> state: nucleons sit in higher energy levels than they would in the ground state. Just like an excited atom drops to its ground state by emitting a photon, an excited nucleus drops to its ground state by emitting a photon — except the energy gaps are millions of times larger.</p>
+
+<div class="formula-box">
+<strong>Gamma decay equation</strong><br>
+<span class="eq">\(^{A}_{Z}\text{X}^* \;\longrightarrow\; ^{A}_{Z}\text{X} \;+\; \gamma \)</span>
+<strong>Energy of the γ-ray photon</strong><br>
+<span class="eq">\(E_\gamma  \;=\; E_{\text{excited}} - E_{\text{ground}}\)</span>
+<span class="hint">Typical nuclear gaps are 0.1 – several MeV. Compare atomic transitions (eV – keV): nuclear photons are 10⁵ – 10⁶ × more energetic.</span>
+</div>
+
+<h4>Z and A don't change</h4>
+<p>γ decay is purely a rearrangement of the nucleus's <em>internal</em> energy. No nucleon turns into anything else; no charge is transferred. The element stays the same, the isotope stays the same, the nucleus just sheds its excitation as a photon. That's why we often write the excited state with an asterisk: <span class="mono">¹⁶⁰Tb*</span>, <span class="mono">⁶⁰Ni*</span>, <span class="mono">⁹⁹ᵐTc</span> (where the "m" stands for metastable — an excited state with an unusually long half-life).</p>
+
+<h4>γ decay almost never happens by itself</h4>
+<p>It's almost always the <em>second step</em> of a two-step decay. Example: ⁶⁰Co (industrial radiation source) does β⁻ first, leaving ⁶⁰Ni in an excited state; that ⁶⁰Ni then cascades down through two γ emissions at 1.17 MeV and 1.33 MeV. The β has the energy spread you'd expect for a continuous spectrum, but the two γ rays are sharp lines at well-defined energies — characteristic of ⁶⁰Ni's internal level structure.</p>
+
+<div class="card">
+<h4 style="margin-top: 0;">Decay sequence diagram: ⁶⁰Co</h4>
+<canvas id="cvCobalt" class="short"></canvas>
+<p class="hint" style="margin-top: 8px;">⁶⁰Co β⁻-decays (t<sub>1/2</sub> = 5.27 yr) to a 2.51-MeV excited state of ⁶⁰Ni, which γ-cascades to ground emitting 1.17 MeV and 1.33 MeV photons. The two-photon coincidence at these energies is a fingerprint used in radiation safety and medical-imaging calibration.</p>
+</div>
+
+<div class="key-takeaway">
+<strong>Internal conversion &mdash; the "secret" decay mode.</strong> Occasionally the excited nucleus dumps its energy directly into an inner-shell atomic electron instead of emitting a photon, ejecting that electron with kinetic energy <span class="mono">KE = E_γ − BE_e</span> (where <span class="mono">BE_e</span> is the binding energy of the ejected electron). Same Z, same A, but you get a fast electron instead of a γ. It's not on the worksheet but worth knowing as a footnote — sometimes accounts for a significant fraction of de-excitation in heavy nuclei.
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 5. DECAY LAW AND HALF-LIFE                                   -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>5. The decay law &amp; half-life</h2>
+<p>An individual radioactive nucleus has a <em>constant</em> probability per unit time of decaying. Crucially, nuclei don't &ldquo;age&rdquo; — a 5,000-year-old ¹⁴C atom is just as likely to decay in the next minute as a freshly-made one. This memorylessness is what makes the decay law clean.</p>
+
+<div class="formula-box">
+<strong>Decay law &amp; half-life</strong>
+<span class="eq">\(N(t) = N_0 \, e^{-\lambda t}\)</span>
+<span class="eq">\(t_{1/2} \;=\; \dfrac{\ln 2}{\lambda } \;=\; \dfrac{0.693}{\lambda }\)</span>
+<span class="eq">\(\text{Activity:} \quad R(t) \;=\; \left|\dfrac{dN}{dt}\right| \;=\; \lambda N(t) \;=\; R_0\, e^{-\lambda t}\)</span>
+<strong>Units</strong><br>
+1 becquerel (Bq) = 1 decay/s &nbsp;&nbsp;·&nbsp;&nbsp; 1 curie (Ci) = 3.7 × 10¹⁰ Bq ≈ activity of 1 g of pure ²²⁶Ra
+</div>
+
+<h4>Half-life simulator</h4>
+<p>Set the half-life, hit play, and watch a sample of unstable nuclei decay in real time. The plot underneath the grid tracks <span class="mono">N(t)</span> against the theoretical exponential curve.</p>
+
+<div class="card">
+  <div class="slider-grid cols-2">
+    <div class="slider-row">
+      <label><span>Isotope preset</span></label>
+      <select id="hlSelect">
+        <option value="custom" selected>Custom (use the slider)</option>
+        <option value="C14">¹⁴C &nbsp; t₁/₂ = 5,730 yr</option>
+        <option value="I131">¹³¹I &nbsp; t₁/₂ = 8.0 days</option>
+        <option value="Co60">⁶⁰Co &nbsp; t₁/₂ = 5.27 yr</option>
+        <option value="U238">²³⁸U &nbsp; t₁/₂ = 4.5 × 10⁹ yr</option>
+        <option value="Po214">²¹⁴Po &nbsp; t₁/₂ = 0.16 ms</option>
+        <option value="H3">³H &nbsp; t₁/₂ = 12.32 yr</option>
+      </select>
+    </div>
+    <div class="slider-row">
+      <label><span>Half-life</span><span id="hlRead" class="mono">10.0 (relative time units)</span></label>
+      <input type="range" id="hlSlider" min="1" max="40" step="0.5" value="10">
+      <div class="hint">Slide to choose how many time-steps it takes for half the nuclei to decay. (Time on the plot is in those same units.)</div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top: 12px;">
+    <button class="btn" id="hlPlay">▶ Play</button>
+    <button class="btn" id="hlReset">↻ Reset</button>
+    <button class="btn" id="hlSpeed">Speed: 1×</button>
+  </div>
+  <canvas id="cvNuclei" class="med" style="margin-top: 14px;"></canvas>
+  <canvas id="cvNvT" class="med" style="margin-top: 10px;"></canvas>
+  <div class="meters four" style="margin-top: 10px;">
+    <div class="meter"><div class="meter-label">Time</div><div class="meter-val" id="hlTime">0.0</div></div>
+    <div class="meter"><div class="meter-label">N(t) / N₀</div><div class="meter-val" id="hlNrem">200 / 200</div></div>
+    <div class="meter"><div class="meter-label">Activity (rel.)</div><div class="meter-val" id="hlAct">—</div></div>
+    <div class="meter"><div class="meter-label">Half-lives elapsed</div><div class="meter-val" id="hlNhl">0.00</div></div>
+  </div>
+</div>
+
+<div class="principle-callout">
+<strong>Reading the curve.</strong> After <em>one</em> half-life, 50% of the sample remains; after <em>two</em>, 25%; after <em>three</em>, 12.5%; after <em>ten</em>, only 0.1%. Each half-life eats half of what's left, never reaching zero exactly. The activity (decays per second) drops on the same exponential — so a 100-year-old radioactive sample produces a much smaller count rate than a fresh sample, with the ratio set by exp(−λt).
+</div>
+
+<h4>Mean lifetime vs. half-life</h4>
+<p>Two different timescales show up. The <em>half-life</em> t<sub>1/2</sub> is the time for half the sample to decay. The <em>mean lifetime</em> (or <em>average lifetime</em>) τ is the average lifespan of a single nucleus:</p>
+<div class="formula-box">
+<span class="eq">\(\tau  \;=\; \dfrac{1}{\lambda } \;=\; \dfrac{t_{1/2}}{\ln 2} \;\approx\; 1.44\, t_{1/2}\)</span>
+</div>
+<p>The mean lifetime is longer than the half-life because a few long-lived nuclei in the tail of the exponential drag the average up.</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- 6. APPLICATIONS — RADIOACTIVE DATING                         -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>6. Application — ¹⁴C radioactive dating</h2>
+<p>Cosmic rays striking the upper atmosphere produce a small but steady supply of ¹⁴C, which spreads through the carbon cycle. As long as something is alive (or in carbon equilibrium with the atmosphere), the ratio</p>
+<div class="formula-box">
+<span class="eq">\(\dfrac{N(^{14}\text{C})}{N(^{12}\text{C})} \;\approx\; 1.3 \times 10^{-12}\)</span>
+</div>
+<p>stays roughly constant — uptake balances decay. Once the organism dies, no more carbon is exchanged, and the ¹⁴C decays away via β⁻ with t<sub>1/2</sub> = 5,730 years. Measuring the surviving fraction tells you how long it's been dead.</p>
+
+<div class="formula-box">
+<strong>Dating equation</strong><br>
+<span class="eq">\(N(t) / N_0 \;=\; e^{-\lambda t} \;\;\Longrightarrow\;\; t \;=\; -\dfrac{1}{\lambda }\ln\!\left(\dfrac{N(t)}{N_0}\right) \;=\; -\dfrac{t_{1/2}}{\ln 2}\,\ln\!\left(\dfrac{N(t)}{N_0}\right)\)</span>
+<span class="hint">Equivalently in terms of activity: t = (5730 yr / ln 2) · ln(R<sub>0</sub> / R(t)), where R<sub>0</sub> ≈ 0.23 Bq per gram of carbon (the activity of "fresh" living carbon).</span>
+</div>
+
+<div class="card">
+  <h4 style="margin-top: 0;">Interactive: how old is the sample?</h4>
+  <div class="slider-row">
+    <label><span>Measured ¹⁴C fraction (relative to atmospheric)</span><span id="c14Read" class="mono">50%</span></label>
+    <input type="range" id="c14Slider" min="0.5" max="100" step="0.5" value="50">
+    <div class="hint">Drag to set the surviving fraction of ¹⁴C. 100% = freshly dead. 50% = exactly one half-life elapsed. Anything below ~0.5% is too old to date with ¹⁴C (you'd switch to K-Ar, U-Pb, or another isotope).</div>
+  </div>
+  <div class="meters three" style="margin-top: 14px;">
+    <div class="meter"><div class="meter-label">N(t) / N₀</div><div class="meter-val" id="c14Ratio">0.500</div></div>
+    <div class="meter"><div class="meter-label">Half-lives elapsed</div><div class="meter-val" id="c14HLs">1.00</div></div>
+    <div class="meter"><div class="meter-label">Age of sample</div><div class="meter-val" id="c14Age">5,730 years</div></div>
+  </div>
+  <canvas id="cvC14" class="short" style="margin-top: 14px;"></canvas>
+  <div class="hint" id="c14Calc" style="margin-top:8px;"></div>
+</div>
+
+<div class="good-callout">
+<strong>Why ¹⁴C is so well-suited for archaeology.</strong> Its half-life (5,730 yr) is just right for dating organic material from the past ~50,000 years — long enough to span the bronze age, short enough that 5–10 half-lives gives an exponentially-decreasing signal you can measure with current sensitivity. For older samples you switch to ⁴⁰K → ⁴⁰Ar (1.25 × 10⁹ yr, dates rocks and lava flows) or ²³⁸U → ²⁰⁶Pb (4.5 × 10⁹ yr, dates the age of Earth itself).
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 7. SUMMARY TABLE                                             -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>7. All five modes at a glance</h2>
+<table class="lvl">
+<thead>
+<tr><th>Mode</th><th>What changes</th><th>Generic equation</th><th>Q-value (atomic masses)</th><th>Notes / examples</th></tr>
+</thead>
+<tbody>
+<tr class="alpha">
+<td><strong>α</strong></td>
+<td>A → A − 4, Z → Z − 2</td>
+<td><span class="mono">^A_Z X → ^{A−4}_{Z−2} Y + ^4_2 He</span></td>
+<td><span class="mono">(M_X − M_Y − M(⁴He)) c²</span></td>
+<td>Heavy nuclei (Z ≳ 82). KE_α ≈ (A−4)/A · Q. Long t<sub>1/2</sub> from Coulomb tunneling. <em>e.g.</em> ²³⁸U, ²²⁶Ra.</td>
+</tr>
+<tr class="beta">
+<td><strong>β⁻</strong></td>
+<td>A same, Z → Z + 1</td>
+<td><span class="mono">^A_Z X → ^A_{Z+1} Y + e⁻ + ν̄</span></td>
+<td><span class="mono">(M_X − M_Y) c²</span></td>
+<td>Neutron-rich nuclei. Continuous e⁻ spectrum (3-body). <em>e.g.</em> ¹⁴C, ⁹⁰Sr, ¹³¹I.</td>
+</tr>
+<tr class="beta">
+<td><strong>β⁺</strong></td>
+<td>A same, Z → Z − 1</td>
+<td><span class="mono">^A_Z X → ^A_{Z−1} Y + e⁺ + ν</span></td>
+<td><span class="mono">(M_X − M_Y − 2m_e) c²</span></td>
+<td>Proton-rich nuclei. Needs <span class="mono">M_X − M_Y &gt; 1.022 MeV/c²</span>. <em>e.g.</em> ¹⁸F (PET).</td>
+</tr>
+<tr class="ec">
+<td><strong>EC</strong></td>
+<td>A same, Z → Z − 1</td>
+<td><span class="mono">^A_Z X + e⁻ → ^A_{Z−1} Y + ν</span></td>
+<td><span class="mono">(M_X − M_Y) c²</span></td>
+<td>Alternative to β⁺ when energy budget &lt; 1.022 MeV. Daughter X-ray fingerprint. <em>e.g.</em> ⁷Be, ⁵⁵Fe.</td>
+</tr>
+<tr class="gamma">
+<td><strong>γ</strong></td>
+<td>A same, Z same (just energy)</td>
+<td><span class="mono">^A_Z X* → ^A_Z X + γ</span></td>
+<td><span class="mono">E_γ = E_excited − E_ground</span></td>
+<td>Follows α or β almost always. MeV-scale photons. Sharp lines. <em>e.g.</em> ⁶⁰Ni* at 1.17 + 1.33 MeV.</td>
+</tr>
+</tbody>
+</table>
+
+<div class="principle-callout" style="margin-top: 16px;">
+<strong>Three sanity checks every time you write a nuclear decay:</strong> (1) charge balanced on both sides; (2) mass number balanced; (3) Q-value positive (otherwise the decay just doesn't happen). If the worksheet asks "what decay mode is this?", checking whether Z went up, down, or stayed the same is usually the fastest way to tell — and the 2m<sub>e</sub> question separates β⁺ from EC.
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 8. TEXTBOOK REFERENCES                                       -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>8. Where to read about all this</h2>
+<p>Pulled from the post-5/11 reference document. The Burchat lecture notes (course folder) are the most concise treatment at exactly this class's level; OpenStax UPv3 and CP2e are the textbook backups.</p>
+
+<div class="ref-block">
+  <span class="tag">Burchat §17</span> <strong>Model of the Nucleus; α and β± Decay.</strong>
+  Liquid-drop model, the quark-level explanation of β decay (d → u + e⁻ + ν̄ and u → d + e⁺ + ν), why a free neutron decays but a bound one might not.
+</div>
+
+<div class="ref-block">
+  <span class="tag">Burchat §18</span> <strong>Q-value, Electron Capture, γ Decay, Exponential Decay, Mean Lifetime, Half-life.</strong>
+  The central reading for this page. All the Q-value bookkeeping is here — including the 2m<sub>e</sub> correction for β⁺ and the derivation of the decay law from "constant probability per unit time".
+</div>
+
+<div class="ref-block">
+  <span class="tag">Burchat §19</span> <strong>Kinetic Energy of Daughters; Decay Series; Tunneling; Radioactive Dating; Detection.</strong>
+  Why the α carries off most of the kinetic energy (momentum conservation). Why heavy α emitters have such long half-lives (Coulomb tunneling). The ¹⁴C dating walkthrough.
+</div>
+
+<div class="ref-block">
+  <span class="tag">UPv3 §10.3</span> <strong>Radioactive Decay.</strong>
+  Calculus-based textbook treatment of all four decay types, with the exponential law derived rather than postulated. Sets up the becquerel and curie.
+</div>
+
+<div class="ref-block">
+  <span class="tag">UPv3 §10.4</span> <strong>Nuclear Reactions.</strong>
+  Conservation laws (charge, A, energy), Q-values for general reactions a + X → Y + b.
+</div>
+
+<div class="ref-block">
+  <span class="tag">CP2e §31.1</span> <strong>Nuclear Radioactivity.</strong>
+  Algebra-based overview of the three radiation types (α, β, γ) and their penetrating power.
+</div>
+
+<div class="ref-block">
+  <span class="tag">CP2e §31.4</span> <strong>Nuclear Decay and Conservation Laws.</strong>
+  Algebra-based parallel of Burchat §17–18. Conservation rules and Q-value examples.
+</div>
+
+<div class="ref-block">
+  <span class="tag">CP2e §31.5</span> <strong>Half-Life and Activity.</strong>
+  The workhorse equations: N(t) = N₀ e^(−λt), t<sub>1/2</sub> = ln 2/λ, R = λN. Lots of practice problems at the right level.
+</div>
+
+<div class="ref-block">
+  <span class="tag">CP2e §31.6</span> <strong>Binding Energy.</strong>
+  How the BE curve drives every decay mode — a refresher on why nuclei away from iron want to rearrange themselves.
+</div>
+
+<h3 style="margin-top: 20px;">Key formulas (one-line cheat sheet)</h3>
+<table class="lvl">
+<thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>Q-value (general)</td><td><span class="mono">Q = (M_parent − ΣM_products) c²</span></td></tr>
+<tr><td>1 u in MeV/c²</td><td><span class="mono">1 u = 931.5 MeV/c²</span></td></tr>
+<tr><td>2 m<sub>e</sub> c² (β⁺ correction)</td><td><span class="mono">2 m_e c² = 1.022 MeV</span></td></tr>
+<tr><td>α decay KE split</td><td><span class="mono">KE_α / KE_D = m_D / m_α ≈ (A−4)/4</span></td></tr>
+<tr><td>Decay law</td><td><span class="mono">N(t) = N₀ e^(−λt)</span></td></tr>
+<tr><td>Half-life ↔ decay constant</td><td><span class="mono">t₁/₂ = ln 2 / λ ≈ 0.693 / λ</span></td></tr>
+<tr><td>Activity</td><td><span class="mono">R = λN = R₀ e^(−λt)</span> &nbsp; (1 Bq = 1/s, 1 Ci = 3.7×10¹⁰ Bq)</td></tr>
+<tr><td>Mean lifetime</td><td><span class="mono">τ = 1/λ = t₁/₂ / ln 2 ≈ 1.44 t₁/₂</span></td></tr>
+<tr><td>Radioactive dating</td><td><span class="mono">t = −(t₁/₂/ln 2) ln(N/N₀)</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCRIPT                                                       -->
+<!-- ============================================================ -->
+<script>
+//===========================================================
+// Common helpers
+//===========================================================
+function setupHiDPI(canvas) {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width  = Math.round(rect.width  * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: rect.width, h: rect.height };
+}
+
+const U_TO_MEV = 931.494;
+const M_E = 0.0005485799;    // electron rest mass in u
+const M_E_MEV = M_E * U_TO_MEV;
+
+//===========================================================
+// Isotope mass data (atomic masses in u)
+//===========================================================
+const isotopes = {
+  'n':     { Z: 0,  A: 1,   M: 1.008665, name: 'neutron' },
+  'H1':    { Z: 1,  A: 1,   M: 1.007825 },
+  'H2':    { Z: 1,  A: 2,   M: 2.014102 },
+  'H3':    { Z: 1,  A: 3,   M: 3.016049, t12: '12.32 yr' },
+  'He3':   { Z: 2,  A: 3,   M: 3.016029 },
+  'He4':   { Z: 2,  A: 4,   M: 4.002602 },
+  'Li7':   { Z: 3,  A: 7,   M: 7.016003 },
+  'Be7':   { Z: 4,  A: 7,   M: 7.016929, t12: '53.22 d' },
+  'B11':   { Z: 5,  A: 11,  M: 11.009305 },
+  'C11':   { Z: 6,  A: 11,  M: 11.011434, t12: '20.36 min' },
+  'C12':   { Z: 6,  A: 12,  M: 12.000000 },
+  'C13':   { Z: 6,  A: 13,  M: 13.003355 },
+  'C14':   { Z: 6,  A: 14,  M: 14.003242, t12: '5,730 yr' },
+  'N13':   { Z: 7,  A: 13,  M: 13.005739, t12: '9.97 min' },
+  'N14':   { Z: 7,  A: 14,  M: 14.003074 },
+  'O15':   { Z: 8,  A: 15,  M: 15.003066, t12: '122.2 s' },
+  'O18':   { Z: 8,  A: 18,  M: 17.999159 },
+  'F18':   { Z: 9,  A: 18,  M: 18.000938, t12: '109.7 min' },
+  'Ne22':  { Z: 10, A: 22,  M: 21.991385 },
+  'Na22':  { Z: 11, A: 22,  M: 21.994437, t12: '2.602 yr' },
+  'P32':   { Z: 15, A: 32,  M: 31.973907, t12: '14.28 d' },
+  'S32':   { Z: 16, A: 32,  M: 31.972071 },
+  'Cr54':  { Z: 24, A: 54,  M: 53.938880 },
+  'Mn54':  { Z: 25, A: 54,  M: 53.940358, t12: '312.2 d' },
+  'Mn55':  { Z: 25, A: 55,  M: 54.938045 },
+  'Fe55':  { Z: 26, A: 55,  M: 54.938293, t12: '2.737 yr' },
+  'Fe57':  { Z: 26, A: 57,  M: 56.935394 },
+  'Co57':  { Z: 27, A: 57,  M: 56.936290, t12: '271.7 d' },
+  'Co60':  { Z: 27, A: 60,  M: 59.933820, t12: '5.27 yr' },
+  'Ni60':  { Z: 28, A: 60,  M: 59.930786 },
+  'Sr90':  { Z: 38, A: 90,  M: 89.907738, t12: '28.79 yr' },
+  'Y90':   { Z: 39, A: 90,  M: 89.907144 },
+  'I125':  { Z: 53, A: 125, M: 124.904630, t12: '59.4 d' },
+  'I131':  { Z: 53, A: 131, M: 130.906124, t12: '8.025 d' },
+  'Te125': { Z: 52, A: 125, M: 124.904431 },
+  'Xe131': { Z: 54, A: 131, M: 130.905082 },
+  'Po210': { Z: 84, A: 210, M: 209.982874, t12: '138.4 d' },
+  'Pb206': { Z: 82, A: 206, M: 205.974465 },
+  'Po218': { Z: 84, A: 218, M: 218.008973 },
+  'Rn222': { Z: 86, A: 222, M: 222.017576, t12: '3.82 d' },
+  'Ra226': { Z: 88, A: 226, M: 226.025410, t12: '1,600 yr' },
+  'Th231': { Z: 90, A: 231, M: 231.036304 },
+  'Th234': { Z: 90, A: 234, M: 234.043601 },
+  'U235':  { Z: 92, A: 235, M: 235.043930, t12: '7.04 × 10⁸ yr' },
+  'U238':  { Z: 92, A: 238, M: 238.050788, t12: '4.47 × 10⁹ yr' },
+  'Np237': { Z: 93, A: 237, M: 237.048172 },
+  'Pu239': { Z: 94, A: 239, M: 239.052163, t12: '24,110 yr' },
+  'Am241': { Z: 95, A: 241, M: 241.056829, t12: '432.6 yr' },
+};
+
+function isoLabel(key) {
+  const iso = isotopes[key];
+  return `${iso.A}${key.replace(/[0-9]/g,'')}`;
+}
+
+//===========================================================
+// 2. Alpha decay calculator
+//===========================================================
+const alphaPairs = {
+  U238:  { parent: 'U238',  daughter: 'Th234',  symbol: 'U-238 → Th-234 + α' },
+  U235:  { parent: 'U235',  daughter: 'Th231',  symbol: 'U-235 → Th-231 + α' },
+  Pu239: { parent: 'Pu239', daughter: 'U235',   symbol: 'Pu-239 → U-235 + α' },
+  Ra226: { parent: 'Ra226', daughter: 'Rn222',  symbol: 'Ra-226 → Rn-222 + α' },
+  Rn222: { parent: 'Rn222', daughter: 'Po218',  symbol: 'Rn-222 → Po-218 + α' },
+  Po210: { parent: 'Po210', daughter: 'Pb206',  symbol: 'Po-210 → Pb-206 + α' },
+  Am241: { parent: 'Am241', daughter: 'Np237',  symbol: 'Am-241 → Np-237 + α' },
+};
+
+const alphaSelect = document.getElementById('alphaSelect');
+const alphaQ = document.getElementById('alphaQ');
+const alphaKEa = document.getElementById('alphaKEa');
+const alphaKEd = document.getElementById('alphaKEd');
+const alphaT12 = document.getElementById('alphaT12');
+const cvAlphaBar = document.getElementById('cvAlphaBar');
+const alphaCalc = document.getElementById('alphaCalc');
+
+function updateAlpha() {
+  const pair = alphaPairs[alphaSelect.value];
+  const Mp = isotopes[pair.parent].M;
+  const Md = isotopes[pair.daughter].M;
+  const Ma = isotopes['He4'].M;
+  const dM = Mp - Md - Ma;             // in u
+  const Q = dM * U_TO_MEV;             // MeV
+  const A = isotopes[pair.parent].A;
+  const KEa = Q * (A - 4) / A;
+  const KEd = Q * 4 / A;
+  alphaQ.textContent = Q.toFixed(2) + ' MeV';
+  alphaKEa.textContent = KEa.toFixed(2) + ' MeV';
+  alphaKEd.textContent = KEd.toFixed(3) + ' MeV';
+  alphaT12.textContent = isotopes[pair.parent].t12 || '—';
+  alphaCalc.innerHTML = `Q = (${Mp.toFixed(6)} − ${Md.toFixed(6)} − ${Ma.toFixed(6)}) u × 931.5 MeV/u = <span class="mono">${Q.toFixed(2)} MeV</span><br>KE_α = ${A-4}/${A} × Q = <span class="mono">${KEa.toFixed(2)} MeV</span> &nbsp;&nbsp; KE_daughter = 4/${A} × Q = <span class="mono">${KEd.toFixed(3)} MeV</span>`;
+  drawAlphaBars(KEa, KEd, Q);
+}
+
+function drawAlphaBars(KEa, KEd, Q) {
+  const { ctx, w, h } = setupHiDPI(cvAlphaBar);
+  ctx.clearRect(0, 0, w, h);
+  const padL = 80, padR = 30, padT = 20, padB = 30;
+  const plotW = w - padL - padR;
+  const barH = (h - padT - padB - 18) / 2;
+  // KE_α bar
+  const totalE = Math.max(Q, 0.0001);
+  const wa = plotW * KEa / totalE;
+  const wd = plotW * KEd / totalE;
+  ctx.fillStyle = 'rgba(255,209,102,0.5)';
+  ctx.fillRect(padL, padT, wa, barH);
+  ctx.strokeStyle = '#ffd166';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(padL, padT, wa, barH);
+  ctx.fillStyle = '#ffd166';
+  ctx.font = '12px ui-monospace, monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText('KE_α', padL - 8, padT + barH/2 + 4);
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'left';
+  ctx.fillText(`${KEa.toFixed(2)} MeV`, padL + wa + 8, padT + barH/2 + 4);
+  // KE_daughter bar
+  const y2 = padT + barH + 12;
+  ctx.fillStyle = 'rgba(102,217,239,0.5)';
+  ctx.fillRect(padL, y2, wd, barH);
+  ctx.strokeStyle = '#66d9ef';
+  ctx.strokeRect(padL, y2, wd, barH);
+  ctx.fillStyle = '#66d9ef';
+  ctx.textAlign = 'right';
+  ctx.fillText('KE_D', padL - 8, y2 + barH/2 + 4);
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'left';
+  ctx.fillText(`${KEd.toFixed(3)} MeV`, padL + wd + 8, y2 + barH/2 + 4);
+  // total
+  ctx.fillStyle = '#7a8095';
+  ctx.textAlign = 'center';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.fillText(`(total bar width = Q = ${Q.toFixed(2)} MeV)`, padL + plotW/2, h - 8);
+}
+alphaSelect.addEventListener('change', updateAlpha);
+updateAlpha();
+
+//===========================================================
+// 3. Beta tabs
+//===========================================================
+document.getElementById('betaTabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-tab]');
+  if (!btn) return;
+  document.querySelectorAll('#betaTabs button').forEach(b => b.classList.toggle('active', b === btn));
+  const tab = btn.dataset.tab;
+  document.querySelectorAll('.decay-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + tab).classList.add('active');
+  // force a redraw if we just revealed the β⁻ spectrum
+  setTimeout(() => { if (tab === 'bm') drawBmSpec(); }, 30);
+});
+
+// β⁻
+const bmPairs = {
+  H3:   { parent: 'H3',   daughter: 'He3'  },
+  C14:  { parent: 'C14',  daughter: 'N14'  },
+  P32:  { parent: 'P32',  daughter: 'S32'  },
+  Co60: { parent: 'Co60', daughter: 'Ni60' },
+  Sr90: { parent: 'Sr90', daughter: 'Y90'  },
+  I131: { parent: 'I131', daughter: 'Xe131'},
+};
+const bmSelect = document.getElementById('bmSelect');
+const bmQ = document.getElementById('bmQ');
+const bmT12 = document.getElementById('bmT12');
+const bmEavg = document.getElementById('bmEavg');
+const cvBmSpec = document.getElementById('cvBmSpec');
+
+function updateBm() {
+  const pair = bmPairs[bmSelect.value];
+  const Mp = isotopes[pair.parent].M;
+  const Md = isotopes[pair.daughter].M;
+  const Q = (Mp - Md) * U_TO_MEV;
+  bmQ.textContent = (Q >= 1 ? Q.toFixed(2) : (Q*1000).toFixed(1) + ' keV =') + (Q >= 1 ? ' MeV' : ' ' + Q.toFixed(4) + ' MeV');
+  // simplify
+  if (Q >= 1) bmQ.textContent = Q.toFixed(3) + ' MeV';
+  else bmQ.textContent = (Q*1000).toFixed(1) + ' keV (' + Q.toFixed(4) + ' MeV)';
+  bmT12.textContent = isotopes[pair.parent].t12 || '—';
+  // average β energy ≈ 0.31·Q is a rough rule of thumb (it depends on Coulomb factor)
+  const Eavg = 0.31 * Q;
+  bmEavg.textContent = (Eavg >= 0.1 ? Eavg.toFixed(3) + ' MeV' : (Eavg*1000).toFixed(1) + ' keV');
+  drawBmSpec();
+}
+
+function drawBmSpec() {
+  const { ctx, w, h } = setupHiDPI(cvBmSpec);
+  ctx.clearRect(0, 0, w, h);
+  const pair = bmPairs[bmSelect.value];
+  const Q = (isotopes[pair.parent].M - isotopes[pair.daughter].M) * U_TO_MEV;
+  const padL = 50, padR = 24, padT = 24, padB = 36;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  // axes
+  ctx.strokeStyle = '#2a2f43';
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+  ctx.lineTo(padL + plotW, padT + plotH);
+  ctx.stroke();
+  ctx.fillStyle = '#9aa2b6';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.textAlign = 'center';
+  for (let i = 0; i <= 5; i++) {
+    const E = i * Q / 5;
+    const x = padL + plotW * i / 5;
+    ctx.fillText((E >= 1 ? E.toFixed(2) : (E*1000).toFixed(0) + 'k'), x, padT + plotH + 14);
+  }
+  ctx.fillStyle = '#7a8095';
+  ctx.fillText(`β kinetic energy (MeV, endpoint = ${Q.toFixed(3)} MeV)`, padL + plotW/2, padT + plotH + 30);
+  ctx.save();
+  ctx.translate(14, padT + plotH/2);
+  ctx.rotate(-Math.PI/2);
+  ctx.fillText('dN/dE (probability)', 0, 0);
+  ctx.restore();
+  // spectrum shape: dN/dE ∝ √E (Q − E)² (non-relativistic approx)
+  // normalize so peak fits the box
+  const N = 200;
+  const spec = [];
+  let maxV = 0;
+  for (let i = 0; i <= N; i++) {
+    const E = Q * i / N;
+    const v = Math.sqrt(E + 0.001) * (Q - E) * (Q - E);
+    spec.push({E, v});
+    if (v > maxV) maxV = v;
+  }
+  ctx.strokeStyle = '#66d9ef';
+  ctx.lineWidth = 2;
+  ctx.fillStyle = 'rgba(102,217,239,0.18)';
+  ctx.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const x = padL + plotW * spec[i].E / Q;
+    const y = padT + plotH - (plotH - 6) * spec[i].v / maxV;
+    if (i === 0) ctx.moveTo(x, padT + plotH);
+    ctx.lineTo(x, y);
+  }
+  ctx.lineTo(padL + plotW, padT + plotH);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const x = padL + plotW * spec[i].E / Q;
+    const y = padT + plotH - (plotH - 6) * spec[i].v / maxV;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  // endpoint marker
+  ctx.strokeStyle = '#ff5f6d';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  ctx.moveTo(padL + plotW, padT);
+  ctx.lineTo(padL + plotW, padT + plotH);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#ff5f6d';
+  ctx.textAlign = 'right';
+  ctx.fillText('endpoint = Q', padL + plotW - 6, padT + 12);
+}
+bmSelect.addEventListener('change', updateBm);
+updateBm();
+
+// β⁺
+const bpPairs = {
+  C11: { parent: 'C11', daughter: 'B11'  },
+  N13: { parent: 'N13', daughter: 'C13'  },
+  O15: { parent: 'O15', daughter: 'N14'  },     // ¹⁵O → ¹⁵N actually, fix
+  F18: { parent: 'F18', daughter: 'O18'  },
+  Na22:{ parent: 'Na22',daughter: 'Ne22' },
+};
+// fix O15: daughter ¹⁵N (no entry above) — add an N15 entry
+isotopes['N15'] = { Z: 7, A: 15, M: 15.000109 };
+bpPairs.O15.daughter = 'N15';
+const bpSelect = document.getElementById('bpSelect');
+const bpDeltaM = document.getElementById('bpDeltaM');
+const bp2me = document.getElementById('bp2me');
+const bpQ = document.getElementById('bpQ');
+const bpT12 = document.getElementById('bpT12');
+const bpCalc = document.getElementById('bpCalc');
+
+function updateBp() {
+  const pair = bpPairs[bpSelect.value];
+  const Mp = isotopes[pair.parent].M;
+  const Md = isotopes[pair.daughter].M;
+  const dM = (Mp - Md) * U_TO_MEV;        // MeV
+  const Q = dM - 2 * M_E_MEV;
+  bpDeltaM.textContent = dM.toFixed(3) + ' MeV/c²';
+  bp2me.textContent = '1.022 MeV';
+  bpQ.textContent = (Q > 0 ? Q.toFixed(3) : 'forbidden') + (Q > 0 ? ' MeV' : '');
+  if (Q <= 0) {
+    bpQ.parentElement.querySelector('.meter-val').className = 'meter-val bad';
+  } else {
+    bpQ.parentElement.querySelector('.meter-val').className = 'meter-val';
+  }
+  bpT12.textContent = isotopes[pair.parent].t12 || '—';
+  bpCalc.innerHTML = `Q = (${Mp.toFixed(6)} − ${Md.toFixed(6)}) u × 931.5 MeV/u − 2 × 0.511 MeV<br>&nbsp;&nbsp;&nbsp;= ${dM.toFixed(3)} − 1.022 = <span class="mono">${Q.toFixed(3)} MeV</span> ${Q > 0 ? '✓ allowed' : '✗ not allowed'}`;
+}
+bpSelect.addEventListener('change', updateBp);
+updateBp();
+
+// EC
+const ecPairs = {
+  Be7:  { parent: 'Be7',  daughter: 'Li7'  },
+  Fe55: { parent: 'Fe55', daughter: 'Mn55' },
+  Mn54: { parent: 'Mn54', daughter: 'Cr54' },
+  Co57: { parent: 'Co57', daughter: 'Fe57' },
+  I125: { parent: 'I125', daughter: 'Te125'},
+};
+const ecSelect = document.getElementById('ecSelect');
+const ecQ = document.getElementById('ecQ');
+const ecBetaPlus = document.getElementById('ecBetaPlus');
+const ecT12 = document.getElementById('ecT12');
+const ecCalc = document.getElementById('ecCalc');
+
+function updateEc() {
+  const pair = ecPairs[ecSelect.value];
+  const Mp = isotopes[pair.parent].M;
+  const Md = isotopes[pair.daughter].M;
+  const Q = (Mp - Md) * U_TO_MEV;
+  ecQ.textContent = Q.toFixed(3) + ' MeV';
+  const bpAllowed = Q > 2 * M_E_MEV;
+  ecBetaPlus.textContent = bpAllowed
+    ? `Yes (Q = ${(Q - 2*M_E_MEV).toFixed(3)} for β⁺)`
+    : `No (Q = ${Q.toFixed(3)} < 1.022)`;
+  ecBetaPlus.className = 'meter-val ' + (bpAllowed ? 'good' : 'warn');
+  ecT12.textContent = isotopes[pair.parent].t12 || '—';
+  ecCalc.innerHTML = `Q_EC = (${Mp.toFixed(6)} − ${Md.toFixed(6)}) u × 931.5 MeV/u = <span class="mono">${Q.toFixed(3)} MeV</span><br>For β⁺ to also be allowed we'd need Q ≥ 2m<sub>e</sub>c² = 1.022 MeV. Here Q ${bpAllowed ? '≥' : '&lt;'} 1.022, so β⁺ is ${bpAllowed ? 'also' : 'not'} possible.`;
+}
+ecSelect.addEventListener('change', updateEc);
+updateEc();
+
+//===========================================================
+// 4. ⁶⁰Co decay diagram
+//===========================================================
+function drawCobalt() {
+  const cv = document.getElementById('cvCobalt');
+  const { ctx, w, h } = setupHiDPI(cv);
+  ctx.clearRect(0, 0, w, h);
+  // ⁶⁰Co at top-left, ⁶⁰Ni* states cascade down to ⁶⁰Ni ground at bottom-right
+  // x-axis: just two columns (Z=27 → Z=28)
+  // y-axis: energy
+  const padL = 50, padR = 50, padT = 26, padB = 26;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  // states (E_above_Ni_ground in MeV):
+  // ⁶⁰Co: ~2.82 MeV above Ni-60 ground (Q for β⁻)
+  // ⁶⁰Ni* 2.51 MeV (β⁻ end-point), then γ 1.17 → 1.33-MeV state, then γ 1.33 → ground
+  const E_Co  = 2.82;
+  const E_n2  = 2.51;
+  const E_n1  = 1.33;
+  const E_g   = 0.0;
+  const xCo = padL + 30;
+  const xNi = padL + plotW - 60;
+  const yOfE = E => padT + plotH - plotH * E / E_Co;
+  // Co level (left)
+  ctx.strokeStyle = '#ff5f6d';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(xCo - 35, yOfE(E_Co)); ctx.lineTo(xCo + 35, yOfE(E_Co)); ctx.stroke();
+  ctx.fillStyle = '#ff5f6d';
+  ctx.font = '12px ui-monospace, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('⁶⁰Co', xCo - 35, yOfE(E_Co) - 8);
+  ctx.fillStyle = '#9aa2b6';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.fillText('parent', xCo - 35, yOfE(E_Co) + 16);
+  // Ni levels (right)
+  for (const [E, label] of [[E_n2, '⁶⁰Ni* (2.51 MeV)'], [E_n1, '⁶⁰Ni* (1.33 MeV)'], [E_g, '⁶⁰Ni ground']]) {
+    ctx.strokeStyle = (E === 0) ? '#a6e22e' : '#66d9ef';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(xNi - 50, yOfE(E)); ctx.lineTo(xNi + 50, yOfE(E)); ctx.stroke();
+    ctx.fillStyle = (E === 0) ? '#a6e22e' : '#66d9ef';
+    ctx.textAlign = 'left';
+    ctx.font = '12px ui-monospace, monospace';
+    ctx.fillText(label, xNi - 50, yOfE(E) - 8);
+  }
+  // β⁻ arrow from ⁶⁰Co to ⁶⁰Ni* (2.51)
+  ctx.strokeStyle = '#ff4db8';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(xCo, yOfE(E_Co));
+  ctx.lineTo(xNi - 50, yOfE(E_n2));
+  ctx.stroke();
+  // arrowhead
+  drawArrowHead(ctx, xNi - 50, yOfE(E_n2), Math.atan2(yOfE(E_n2) - yOfE(E_Co), (xNi - 50) - xCo));
+  ctx.fillStyle = '#ff4db8';
+  ctx.textAlign = 'left';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.fillText('β⁻ + ν̄', (xCo + xNi)/2 - 30, (yOfE(E_Co) + yOfE(E_n2))/2 - 6);
+  // γ₁ arrow (E_n2 → E_n1)
+  ctx.strokeStyle = '#ffd166';
+  ctx.beginPath();
+  ctx.moveTo(xNi, yOfE(E_n2));
+  ctx.lineTo(xNi, yOfE(E_n1));
+  ctx.stroke();
+  drawArrowHead(ctx, xNi, yOfE(E_n1), Math.PI/2);
+  ctx.fillStyle = '#ffd166';
+  ctx.textAlign = 'left';
+  ctx.fillText('γ  1.17 MeV', xNi + 6, (yOfE(E_n2) + yOfE(E_n1))/2 + 4);
+  // γ₂ arrow (E_n1 → 0)
+  ctx.strokeStyle = '#ffd166';
+  ctx.beginPath();
+  ctx.moveTo(xNi, yOfE(E_n1));
+  ctx.lineTo(xNi, yOfE(0));
+  ctx.stroke();
+  drawArrowHead(ctx, xNi, yOfE(0), Math.PI/2);
+  ctx.fillStyle = '#ffd166';
+  ctx.fillText('γ  1.33 MeV', xNi + 6, (yOfE(E_n1) + yOfE(0))/2 + 4);
+  // energy axis label
+  ctx.fillStyle = '#7a8095';
+  ctx.save();
+  ctx.translate(14, padT + plotH/2);
+  ctx.rotate(-Math.PI/2);
+  ctx.textAlign = 'center';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.fillText('Energy', 0, 0);
+  ctx.restore();
+}
+function drawArrowHead(ctx, x, y, angle) {
+  const L = 8;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(-L, -L/2);
+  ctx.lineTo(-L, L/2);
+  ctx.closePath();
+  ctx.fillStyle = ctx.strokeStyle;
+  ctx.fill();
+  ctx.restore();
+}
+drawCobalt();
+
+//===========================================================
+// 5. Half-life simulator
+//===========================================================
+const hlSelect = document.getElementById('hlSelect');
+const hlSlider = document.getElementById('hlSlider');
+const hlRead   = document.getElementById('hlRead');
+const hlPlay   = document.getElementById('hlPlay');
+const hlReset  = document.getElementById('hlReset');
+const hlSpeed  = document.getElementById('hlSpeed');
+const hlTime   = document.getElementById('hlTime');
+const hlNrem   = document.getElementById('hlNrem');
+const hlAct    = document.getElementById('hlAct');
+const hlNhl    = document.getElementById('hlNhl');
+const cvNuclei = document.getElementById('cvNuclei');
+const cvNvT    = document.getElementById('cvNvT');
+
+const HL_N0 = 200;
+const HL_COLS = 20, HL_ROWS = 10;
+let hl_state = { alive: [], time: 0, history: [], playing: false, speedMul: 1 };
+let hl_lastT = 0;
+let hl_anim = null;
+
+function hlGetHalfLife() {
+  return parseFloat(hlSlider.value);
+}
+
+function hlInit() {
+  hl_state.alive = new Array(HL_N0).fill(true);
+  hl_state.time = 0;
+  hl_state.history = [{t: 0, N: HL_N0}];
+  hlUpdateMeters();
+  hlDrawNuclei();
+  hlDrawCurve();
+}
+
+function hlUpdateMeters() {
+  const alive = hl_state.alive.filter(x => x).length;
+  const t = hl_state.time;
+  const t12 = hlGetHalfLife();
+  const lam = Math.log(2) / t12;
+  hlTime.textContent = t.toFixed(1);
+  hlNrem.textContent = `${alive} / ${HL_N0}`;
+  hlAct.textContent = `${(lam * alive).toFixed(2)} / time`;
+  hlNhl.textContent = (t / t12).toFixed(2);
+}
+
+function hlDrawNuclei() {
+  const { ctx, w, h } = setupHiDPI(cvNuclei);
+  ctx.clearRect(0, 0, w, h);
+  const padX = 14, padY = 14;
+  const cellW = (w - 2*padX) / HL_COLS;
+  const cellH = (h - 2*padY) / HL_ROWS;
+  const r = Math.min(cellW, cellH) * 0.32;
+  for (let i = 0; i < HL_N0; i++) {
+    const row = Math.floor(i / HL_COLS), col = i % HL_COLS;
+    const x = padX + (col + 0.5) * cellW;
+    const y = padY + (row + 0.5) * cellH;
+    if (hl_state.alive[i]) {
+      const grad = ctx.createRadialGradient(x, y, 0, x, y, r*1.6);
+      grad.addColorStop(0, 'rgba(170, 240, 255, 0.9)');
+      grad.addColorStop(1, 'rgba(102, 217, 239, 0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(x, y, r*1.6, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#aaf0ff';
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2); ctx.fill();
+    } else {
+      ctx.strokeStyle = 'rgba(255,95,109,0.45)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(x, y, r*0.6, 0, Math.PI*2); ctx.stroke();
+    }
+  }
+}
+
+function hlDrawCurve() {
+  const { ctx, w, h } = setupHiDPI(cvNvT);
+  ctx.clearRect(0, 0, w, h);
+  const padL = 50, padR = 24, padT = 22, padB = 32;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const t12 = hlGetHalfLife();
+  const tMax = Math.max(4 * t12, hl_state.time + 0.5);
+  const xOfT = t => padL + plotW * t / tMax;
+  const yOfN = N => padT + plotH - plotH * N / HL_N0;
+  // axes
+  ctx.strokeStyle = '#2a2f43';
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+  ctx.lineTo(padL + plotW, padT + plotH);
+  ctx.stroke();
+  // half-life vertical markers
+  ctx.fillStyle = '#9aa2b6';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.textAlign = 'center';
+  for (let k = 0; k <= 4; k++) {
+    const tk = k * t12;
+    if (tk > tMax) break;
+    const x = xOfT(tk);
+    ctx.strokeStyle = '#1c2031';
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+    ctx.fillStyle = '#9aa2b6';
+    ctx.fillText(k === 0 ? '0' : `${k} t₁/₂`, x, padT + plotH + 14);
+  }
+  ctx.fillStyle = '#9aa2b6';
+  ctx.textAlign = 'right';
+  for (let k = 0; k <= 4; k++) {
+    const N = HL_N0 / Math.pow(2, k);
+    const y = yOfN(N);
+    ctx.fillText(N.toFixed(0), padL - 6, y + 4);
+  }
+  ctx.fillStyle = '#7a8095';
+  ctx.textAlign = 'center';
+  ctx.fillText('time', padL + plotW/2, padT + plotH + 26);
+  ctx.save();
+  ctx.translate(14, padT + plotH/2);
+  ctx.rotate(-Math.PI/2);
+  ctx.fillText('N(t)', 0, 0);
+  ctx.restore();
+  // theoretical exponential
+  const lam = Math.log(2) / t12;
+  ctx.strokeStyle = '#5a6276';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  for (let i = 0; i <= 200; i++) {
+    const t = tMax * i / 200;
+    const N = HL_N0 * Math.exp(-lam * t);
+    const x = xOfT(t), y = yOfN(N);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.setLineDash([]);
+  // measured history
+  ctx.strokeStyle = '#66d9ef';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i < hl_state.history.length; i++) {
+    const p = hl_state.history[i];
+    const x = xOfT(p.t), y = yOfN(p.N);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  // current point
+  const alive = hl_state.alive.filter(x => x).length;
+  ctx.fillStyle = '#66d9ef';
+  ctx.beginPath(); ctx.arc(xOfT(hl_state.time), yOfN(alive), 4, 0, Math.PI*2); ctx.fill();
+}
+
+function hlStep(dt) {
+  const t12 = hlGetHalfLife();
+  const lam = Math.log(2) / t12;
+  for (let i = 0; i < HL_N0; i++) {
+    if (hl_state.alive[i]) {
+      if (Math.random() < lam * dt) {
+        hl_state.alive[i] = false;
+      }
+    }
+  }
+  hl_state.time += dt;
+  hl_state.history.push({t: hl_state.time, N: hl_state.alive.filter(x => x).length});
+  if (hl_state.history.length > 1000) hl_state.history.shift();
+}
+
+function hlTick(timestamp) {
+  if (!hl_state.playing) return;
+  const t12 = hlGetHalfLife();
+  const dt = (timestamp - hl_lastT) * 0.001 * hl_state.speedMul;
+  hl_lastT = timestamp;
+  // step in small increments to keep stochasticity meaningful
+  const subSteps = 4;
+  const stepDt = (t12 * 0.05 * hl_state.speedMul);   // ~5% of half-life per visual step
+  // We'll use stepDt directly each frame instead of real time, for predictability
+  hlStep(stepDt);
+  hlUpdateMeters();
+  hlDrawNuclei();
+  hlDrawCurve();
+  // stop when nearly empty
+  if (hl_state.alive.filter(x => x).length === 0 || hl_state.time > 8 * t12) {
+    hl_state.playing = false;
+    hlPlay.textContent = '▶ Play';
+    return;
+  }
+  hl_anim = requestAnimationFrame(hlTick);
+}
+
+hlPlay.addEventListener('click', () => {
+  hl_state.playing = !hl_state.playing;
+  hlPlay.textContent = hl_state.playing ? '❚❚ Pause' : '▶ Play';
+  if (hl_state.playing) {
+    hl_lastT = performance.now();
+    hl_anim = requestAnimationFrame(hlTick);
+  } else if (hl_anim) {
+    cancelAnimationFrame(hl_anim);
+  }
+});
+hlReset.addEventListener('click', () => {
+  hl_state.playing = false;
+  hlPlay.textContent = '▶ Play';
+  if (hl_anim) cancelAnimationFrame(hl_anim);
+  hlInit();
+});
+hlSpeed.addEventListener('click', () => {
+  const speeds = [1, 2, 4, 0.5];
+  const idx = speeds.indexOf(hl_state.speedMul);
+  hl_state.speedMul = speeds[(idx + 1) % speeds.length];
+  hlSpeed.textContent = `Speed: ${hl_state.speedMul}×`;
+});
+
+hlSlider.addEventListener('input', () => {
+  hlRead.textContent = parseFloat(hlSlider.value).toFixed(1) + ' (relative time units)';
+  hlSelect.value = 'custom';
+  hlDrawCurve();
+  hlUpdateMeters();
+});
+hlSelect.addEventListener('change', () => {
+  if (hlSelect.value === 'custom') return;
+  // leave the slider where it is — only the label changes meaning
+  const labels = {
+    C14:   '5730 (yr)',
+    I131:  '8.025 (days)',
+    Co60:  '5.27 (yr)',
+    U238:  '4.47 × 10⁹ (yr)',
+    Po214: '0.000164 (s)',
+    H3:    '12.32 (yr)',
+  };
+  hlRead.textContent = labels[hlSelect.value];
+  hlDrawCurve();
+});
+hlInit();
+
+//===========================================================
+// 6. ¹⁴C dating calculator
+//===========================================================
+const C14_T12 = 5730;
+const c14Slider = document.getElementById('c14Slider');
+const c14Read   = document.getElementById('c14Read');
+const c14Ratio  = document.getElementById('c14Ratio');
+const c14HLs    = document.getElementById('c14HLs');
+const c14Age    = document.getElementById('c14Age');
+const c14Calc   = document.getElementById('c14Calc');
+const cvC14     = document.getElementById('cvC14');
+
+function updateC14() {
+  const pct = parseFloat(c14Slider.value);     // 0.5..100 %
+  const r = pct / 100;
+  const ratio = r;
+  const nHL = -Math.log2(ratio);
+  const age = nHL * C14_T12;
+  c14Read.textContent = pct.toFixed(1) + '%';
+  c14Ratio.textContent = ratio.toFixed(3);
+  c14HLs.textContent = nHL.toFixed(2);
+  c14Age.textContent = age.toLocaleString(undefined, {maximumFractionDigits: 0}) + ' years';
+  c14Calc.innerHTML = `t = −(t₁/₂ / ln 2) × ln(N/N₀) = −(5730 / 0.693) × ln(${ratio.toFixed(3)}) ≈ <span class="mono">${age.toFixed(0)} years</span>`;
+  drawC14(r);
+}
+
+function drawC14(r) {
+  const { ctx, w, h } = setupHiDPI(cvC14);
+  ctx.clearRect(0, 0, w, h);
+  const padL = 50, padR = 24, padT = 22, padB = 30;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const tMaxHL = 8;   // plot up to 8 half-lives
+  const xOfNHL = n => padL + plotW * n / tMaxHL;
+  const yOfR = R => padT + plotH - plotH * R;
+  // axes
+  ctx.strokeStyle = '#2a2f43';
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+  ctx.lineTo(padL + plotW, padT + plotH);
+  ctx.stroke();
+  // ticks
+  ctx.fillStyle = '#9aa2b6';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.textAlign = 'center';
+  for (let k = 0; k <= tMaxHL; k += 2) {
+    const x = xOfNHL(k);
+    const yr = (k * C14_T12).toLocaleString();
+    ctx.fillText(`${yr}y`, x, padT + plotH + 14);
+    ctx.strokeStyle = '#1c2031';
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+  }
+  ctx.fillStyle = '#9aa2b6';
+  ctx.textAlign = 'right';
+  for (const R of [1.0, 0.5, 0.25, 0.125]) {
+    const y = yOfR(R);
+    ctx.fillText((R*100).toFixed(1) + '%', padL - 6, y + 4);
+  }
+  // curve
+  ctx.strokeStyle = '#66d9ef';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i <= 200; i++) {
+    const n = tMaxHL * i / 200;
+    const R = Math.pow(2, -n);
+    const x = xOfNHL(n), y = yOfR(R);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  // current point
+  const nHL = r > 0 ? -Math.log2(r) : tMaxHL;
+  const xM = xOfNHL(Math.min(nHL, tMaxHL));
+  const yM = yOfR(r);
+  ctx.strokeStyle = '#ff5f6d';
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  ctx.moveTo(xM, padT); ctx.lineTo(xM, padT + plotH);
+  ctx.moveTo(padL, yM); ctx.lineTo(padL + plotW, yM);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#ff5f6d';
+  ctx.beginPath(); ctx.arc(xM, yM, 5, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#7a8095';
+  ctx.textAlign = 'center';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.fillText('age of sample', padL + plotW/2, padT + plotH + 26);
+}
+c14Slider.addEventListener('input', updateC14);
+updateC14();
+
+//===========================================================
+// Resize handling
+//===========================================================
+function redrawAll() {
+  updateAlpha();
+  updateBm();
+  drawBmSpec();
+  drawCobalt();
+  hlDrawNuclei();
+  hlDrawCurve();
+  updateC14();
+}
+window.addEventListener('resize', redrawAll);
+</script>
+
+</div>
+</body>
+</html>
