@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fission &amp; Fusion</title>
+<link rel="icon" type="image/jpeg" href="images/president_giuse.jpg">
+<meta property="og:title" content="Fission & Fusion">
+<meta property="og:image" content="https://gpham321.github.io/physics-sim/images/president_giuse.jpg">
+<meta property="og:url" content="https://gpham321.github.io/physics-sim/fission_fusion.html">
+<meta property="og:type" content="website">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  :root {
+    --bg: #0e1016; --panel: #161924; --panel-2: #1d2130;
+    --text: #e6e8ef; --muted: #9aa2b6;
+    --accent: #66d9ef; --good: #a6e22e; --bad: #ff5f6d;
+    --warn: #ffd166; --magenta: #ff4db8; --orange: #ff9a4d; --purple: #bd57ff;
+    --border: #2a2f43;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 24px 80px;
+    background: radial-gradient(1200px 800px at 20% -10%, #1b2030 0%, #0e1016 60%);
+    color: #e6e8ef;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55; position: relative;
+  }
+  .portrait {
+    position: absolute; top: 22px; right: 28px;
+    width: 72px; height: 72px;
+    border-radius: 50%; object-fit: cover;
+    border: 2px solid #66d9ef;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    z-index: 10;
+  }
+  @media (max-width: 760px) {
+    .portrait { width: 52px; height: 52px; top: 12px; right: 14px; }
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { font-weight: 600; letter-spacing: 0.3px; margin-bottom: 8px; }
+  h2 { margin-top: 0; color: #66d9ef; font-weight: 600; }
+  h3 { margin: 0 0 12px; color: #e6e8ef; font-weight: 600; }
+  h4 { margin: 14px 0 6px; color: #66d9ef; font-weight: 600; font-size: 16px; }
+  .lead { color: #9aa2b6; margin-top: 0; max-width: 760px; }
+  .panel {
+    background: #161924; border: 1px solid #2a2f43;
+    border-radius: 12px; padding: 20px 24px;
+    margin: 24px 0; box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+  }
+  .grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    margin: 24px 0;
+  }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 24px 0; }
+  @media (max-width: 880px) {
+    .grid, .grid-3 { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: #1d2130; border: 1px solid #2a2f43;
+    border-radius: 12px; padding: 16px 18px;
+  }
+  canvas {
+    display: block; width: 100%;
+    background: #04060d;
+    border: 1px solid #2a2f43; border-radius: 8px;
+  }
+  canvas.tall  { height: 460px; }
+  canvas.med   { height: 320px; }
+  canvas.short { height: 220px; }
+  .meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .meters.three { grid-template-columns: 1fr 1fr 1fr; }
+  .meters.four  { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  @media (max-width: 760px) {
+    .meters.four  { grid-template-columns: 1fr 1fr; }
+  }
+  .meter {
+    background: #161924; border: 1px solid #2a2f43;
+    border-radius: 8px; padding: 10px 14px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .meter-label {
+    font-size: 11px; color: #9aa2b6;
+    text-transform: uppercase; letter-spacing: 0.6px;
+  }
+  .meter-val {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 17px; color: #66d9ef;
+  }
+  .meter-val.good { color: #a6e22e; }
+  .meter-val.warn { color: #ffd166; }
+  .meter-val.bad  { color: #ff5f6d; }
+  .slider-grid { display: grid; gap: 18px; }
+  .slider-grid.cols-2 { grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+  @media (max-width: 760px) {
+    .slider-grid.cols-2 { grid-template-columns: 1fr; }
+  }
+  .slider-row label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 6px; font-size: 14px;
+  }
+  .slider-row input[type="range"] {
+    width: 100%; accent-color: #66d9ef; cursor: pointer;
+  }
+  .hint { font-size: 13px; color: #9aa2b6; margin-top: 4px; }
+  .mono { font-family: ui-monospace, Menlo, Consolas, monospace; color: #66d9ef; }
+  select {
+    background: #161924; border: 1px solid #2a2f43;
+    color: #e6e8ef; padding: 8px 12px; border-radius: 8px;
+    font-family: inherit; font-size: 14px; cursor: pointer; width: 100%;
+  }
+  select:focus { outline: none; border-color: #66d9ef; }
+  button.btn {
+    background: #161924; border: 1px solid #2a2f43;
+    color: #e6e8ef; padding: 8px 14px; border-radius: 7px;
+    font-family: inherit; font-size: 13px; cursor: pointer;
+    transition: all 0.15s;
+  }
+  button.btn:hover { border-color: #66d9ef; }
+  button.btn.active {
+    background: linear-gradient(180deg, #1b2c4a 0%, #112038 100%);
+    border-color: #66d9ef; color: #66d9ef;
+  }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .formula-box {
+    background: rgba(102, 217, 239, 0.06);
+    border-left: 4px solid #66d9ef;
+    padding: 12px 16px; border-radius: 6px;
+    margin: 12px 0;
+  }
+  .formula-box .eq {
+    font-family: ui-monospace, monospace;
+    font-size: 15px; display: block; margin: 4px 0;
+  }
+  .principle-callout {
+    background: rgba(255, 209, 102, 0.08);
+    border-left: 4px solid #ffd166;
+    padding: 14px 18px; border-radius: 6px;
+    margin: 16px 0;
+  }
+  .principle-callout strong { color: #ffd166; }
+  .good-callout {
+    background: rgba(166, 226, 46, 0.06);
+    border-left: 4px solid #a6e22e;
+    padding: 12px 16px; border-radius: 6px;
+    margin: 12px 0;
+  }
+  .key-takeaway {
+    background: rgba(255, 77, 184, 0.08);
+    border: 1px solid rgba(255, 77, 184, 0.4);
+    border-radius: 8px;
+    padding: 14px 18px; margin: 16px 0;
+  }
+  .key-takeaway strong { color: #ff4db8; }
+  .warning-callout {
+    background: rgba(255, 95, 109, 0.08);
+    border-left: 4px solid #ff5f6d;
+    padding: 12px 16px; border-radius: 6px;
+    margin: 12px 0;
+  }
+  .warning-callout strong { color: #ff5f6d; }
+  ul { margin-top: 6px; }
+  ul li { margin-bottom: 4px; }
+  mjx-container { color: #e6e8ef !important; }
+  table.lvl {
+    width: 100%; border-collapse: collapse;
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+  }
+  table.lvl th, table.lvl td {
+    padding: 6px 10px; text-align: left;
+    border-bottom: 1px solid #2a2f43; vertical-align: top;
+  }
+  table.lvl th {
+    color: #9aa2b6; font-weight: normal;
+    text-transform: uppercase; letter-spacing: 0.6px; font-size: 11px;
+  }
+  .ref-block {
+    background: #1d2130; border-left: 3px solid #66d9ef;
+    padding: 10px 14px; margin: 8px 0; font-size: 13.5px;
+  }
+  .ref-block .tag {
+    display: inline-block;
+    background: rgba(102,217,239,0.15);
+    color: #66d9ef;
+    padding: 1px 8px; border-radius: 4px;
+    font-family: ui-monospace, monospace;
+    font-size: 11px; margin-right: 6px;
+  }
+  .decay-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+  .decay-tabs button {
+    background: #1d2130; border: 1px solid #2a2f43;
+    color: #e6e8ef; padding: 10px 16px; border-radius: 8px;
+    font-family: inherit; font-size: 14px; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .decay-tabs button:hover { border-color: #66d9ef; }
+  .decay-tabs button.active {
+    background: linear-gradient(180deg, #1b2c4a 0%, #112038 100%);
+    border-color: #66d9ef; color: #66d9ef;
+  }
+  .decay-section { display: none; }
+  .decay-section.active { display: block; }
+  .legend {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    font-size: 12px; color: #9aa2b6;
+    font-family: ui-monospace, monospace;
+    margin-top: 10px;
+  }
+  .legend .swatch {
+    display: inline-block; width: 14px; height: 14px;
+    border-radius: 3px; vertical-align: middle;
+    margin-right: 6px;
+  }
+  .be-wrap { position: relative; }
+  #beTip {
+    position: absolute; pointer-events: none; display: none;
+    background: #04060d; border: 1px solid #66d9ef; border-radius: 6px;
+    padding: 8px 12px; font-family: ui-monospace, monospace; font-size: 12px;
+    color: #e6e8ef; z-index: 20; min-width: 160px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+  }
+  #beTip .iso-sym { font-size: 14px; color: #66d9ef; font-weight: 600; }
+  #beTip .iso-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 2px; }
+</style>
+</head>
+<body>
+<a href="index.html"><img src="images/president_giuse.jpg" alt="President Giuse" class="portrait"></a>
+<div class="wrap">
+
+<h1>Fission &amp; Fusion</h1>
+<p class="lead">The binding-energy-per-nucleon curve peaks near iron (A ≈ 56). Anything heavier than iron can release energy by <em>splitting</em>; anything lighter than iron can release energy by <em>fusing</em>. The whole sun runs on the second one. Reactors and weapons run on the first. Same curve, two opposite directions. This page works through the formulas and the engineering at PHYS 25's algebra level.</p>
+
+<!-- ============================================================ -->
+<!-- 1. THE BE CURVE — WHY BOTH PROCESSES RELEASE ENERGY          -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>1. Why both fission and fusion release energy</h2>
+<p>Every nucleus has a binding energy — the amount of energy you'd need to pull every nucleon apart from every other one. Divide by A and you get the <strong>binding energy per nucleon</strong>, plotted below. It peaks at about 8.79 MeV/nucleon at <span class="mono">⁵⁶Fe</span> and falls off on both sides.</p>
+
+<div class="card">
+  <div class="be-wrap">
+    <canvas id="cvBE" class="med"></canvas>
+    <div id="beTip"></div>
+  </div>
+  <div class="legend">
+    <span><span class="swatch" style="background:#66d9ef;"></span>BE / nucleon (MeV)</span>
+    <span><span class="swatch" style="background:#aaf0ff;"></span>marker isotope (hover for details)</span>
+    <span><span class="swatch" style="background:#a6e22e;"></span>fusion direction (light → heavier, releases energy)</span>
+    <span><span class="swatch" style="background:#ffd166;"></span>fission direction (heavy → lighter, releases energy)</span>
+  </div>
+  <p class="hint" style="margin-top: 8px;">Hover any cyan dot to see the corresponding isotope. ⁵⁶Fe (peak of the curve, ~8.79 MeV/nucleon) is highlighted in pink. Numbers below come from publicly-available BE measurements (AME 2020).</p>
+</div>
+
+<div class="formula-box">
+<strong>Energy released = increase in total binding energy.</strong>
+<span class="eq">\(Q \;=\; (\text{BE}_\text{products} - \text{BE}_\text{reactants})\)</span>
+For a fusion reaction (light → heavier), the per-nucleon BE goes up by ~6 MeV (going from D/T at ~1 MeV/n up to ⁴He at 7 MeV/n) → roughly <span class="mono">6 × 4 ≈ 24 MeV</span> per ⁴He formed.<br>
+For fission of <span class="mono">²³⁵U</span> (BE/n ≈ 7.6 MeV) into A ≈ 100 fragments (BE/n ≈ 8.5 MeV), the per-nucleon BE goes up by ~0.9 MeV → roughly <span class="mono">0.9 × 235 ≈ 200 MeV</span> per fission.
+</div>
+
+<div class="key-takeaway">
+<strong>The single most important picture in nuclear engineering.</strong> Pick any point on this curve. If you can rearrange nucleons so the new arrangement sits <em>higher</em> on the curve (more tightly bound per nucleon), the difference comes out as energy. Iron is the &ldquo;floor&rdquo; — you can't go any further with either fission or fusion.
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 2. FISSION                                                   -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>2. Fission — splitting a heavy nucleus</h2>
+<p>A slow (&ldquo;thermal&rdquo;) neutron strikes <span class="mono">²³⁵U</span> and is absorbed. The combined <span class="mono">²³⁶U</span> is created in an excited state and immediately starts wobbling like a liquid drop. Some of these wobbles stretch the nucleus enough that the Coulomb repulsion between the two halves wins over the strong force holding them together — the drop pinches off into two fragments plus 2–3 free neutrons.</p>
+
+<div class="formula-box">
+<strong>Typical fission equation</strong>
+<span class="eq">\(n + {}^{235}_{\;\;92}\text{U} \;\longrightarrow\; {}^{236}_{\;\;92}\text{U}^* \;\longrightarrow\; \text{X} + \text{Y} + (2\text{–}3)\,n + \sim 200\,\text{MeV}\)</span>
+A common pair: <span class="mono">n + ²³⁵U → ¹⁴¹Ba + ⁹²Kr + 3n</span>, with the 200 MeV partitioned roughly:
+<ul style="margin: 6px 0;">
+  <li>~165 MeV: KE of the two fission fragments (they recoil violently apart)</li>
+  <li>~5 MeV: KE of the prompt neutrons</li>
+  <li>~5 MeV: prompt γ rays</li>
+  <li>~25 MeV: later β⁻ and γ decays of the (very neutron-rich) fragments</li>
+</ul>
+</div>
+
+<h4>Why does it only work on <span class="mono">²³⁵U</span>, not <span class="mono">²³⁸U</span>?</h4>
+<p>Both U isotopes have 92 protons but ²³⁵U has 143 neutrons (odd) while ²³⁸U has 146 (even). An odd-N nucleus has an unpaired neutron whose pairing energy is &ldquo;owed back&rdquo; when one more neutron joins (closing the pair). That extra binding energy gives the resulting <span class="mono">²³⁶U*</span> enough excitation to deform into a fissionable shape <em>even</em> if the incident neutron is slow. ²³⁸U lacks this bonus and needs a high-energy (&gt; 1 MeV) neutron to fission — far less common in a reactor.</p>
+
+<p>The other useful &ldquo;fissile&rdquo; isotopes — <span class="mono">²³³U</span>, <span class="mono">²³⁹Pu</span> — all share this odd-N feature.</p>
+
+<h4>Fission Q-value calculator</h4>
+<div class="card">
+  <div class="slider-row">
+    <label><span>Fission reaction</span></label>
+    <select id="fisSelect">
+      <option value="U235_Ba_Kr">n + ²³⁵U → ¹⁴¹Ba + ⁹²Kr + 3n</option>
+      <option value="U235_Xe_Sr">n + ²³⁵U → ¹⁴⁰Xe + ⁹⁴Sr + 2n</option>
+      <option value="Pu239_Ba_Sr">n + ²³⁹Pu → ¹³⁴Ba + ¹⁰³Sr + 3n</option>
+      <option value="U235_I_Y">n + ²³⁵U → ¹³⁹I + ⁹⁵Y + 2n</option>
+    </select>
+  </div>
+  <div class="meters three" style="margin-top: 14px;">
+    <div class="meter"><div class="meter-label">Q-value</div><div class="meter-val" id="fisQ">173 MeV</div></div>
+    <div class="meter"><div class="meter-label">Mass defect Δm</div><div class="meter-val" id="fisDm">0.186 u</div></div>
+    <div class="meter"><div class="meter-label">% of fuel mass → energy</div><div class="meter-val" id="fisFrac">0.079%</div></div>
+  </div>
+  <div class="hint" id="fisCalc" style="margin-top:10px;"></div>
+</div>
+
+<div class="good-callout">
+<strong>Energy density.</strong> ~200 MeV per fission means 1 gram of pure <span class="mono">²³⁵U</span> (≈ 2.6 × 10²¹ atoms) releases about 8 × 10¹⁰ J ≈ <strong>1 ton of TNT-equivalent</strong>. By comparison, burning 1 g of gasoline releases about 4.4 × 10⁴ J. Nuclear is ~10⁶× denser than chemical.
+</div>
+
+<h3 style="margin-top: 24px;">2b. Chain reactions — where the &ldquo;multiplication&rdquo; really comes from</h3>
+<p>Here's where your intuition about an exothermic reaction making more reactions happen comes from, but the mechanism is specifically about <strong>neutrons</strong>, not heat.</p>
+
+<div class="warning-callout">
+<strong>Common misconception.</strong> Spontaneous α/β/γ decay isn't a chain reaction. An exothermic decay (Q &gt; 0) means each nucleus can decay <em>at all</em>, but every remaining nucleus still has the same constant decay probability per unit time — the heat released doesn't &ldquo;speed up&rdquo; neighboring nuclei. <em>That's why N(t) = N₀ e<sup>−λt</sup> is a fixed exponential, not a runaway.</em> Chain reactions are specific to <em>induced</em> reactions where products of one event trigger more events. Fission is the canonical example.
+</div>
+
+<p>Each fission event releases on average <span class="mono">ν ≈ 2.4</span> prompt neutrons (for ²³⁵U). If each of those neutrons goes on to cause another fission, you get an exponential explosion of fissions. In practice, only some fraction <span class="mono">k</span> of the neutrons survive to cause a new fission — the rest leak out of the fuel, get absorbed by the moderator, or are eaten by ²³⁸U or impurities.</p>
+
+<div class="formula-box">
+<strong>Neutron multiplication factor</strong>
+<span class="eq">\(k \;\equiv\; \dfrac{\text{neutrons from this generation}}{\text{neutrons from previous generation}}\)</span>
+<ul style="margin: 8px 0;">
+  <li><strong>k &lt; 1</strong> — <em>subcritical</em>. Reaction dies out exponentially.</li>
+  <li><strong>k = 1</strong> — <em>critical</em>. Reaction sustains at steady state. <em>This is what a working reactor does.</em></li>
+  <li><strong>k &gt; 1</strong> — <em>supercritical</em>. Reaction grows exponentially. Brief supercriticality is how you ramp up a reactor; uncontrolled supercriticality is a bomb.</li>
+</ul>
+After <em>g</em> generations, neutron count is multiplied by <span class="mono">k<sup>g</sup></span>. For k = 1.01, after 100 generations: <span class="mono">1.01¹⁰⁰ ≈ 2.7×</span>. For k = 2 (essentially every neutron causes new fission), after just 80 generations: <span class="mono">2⁸⁰ ≈ 10²⁴ </span> fissions ≈ all of a kilogram of fuel — in microseconds. That's a nuclear weapon.
+</div>
+
+<h4>Critical mass</h4>
+<p>Neutrons escape through the surface; they cause fission when they hit a uranium nucleus, which depends on the volume. Surface scales as R², volume as R³, so <span class="mono">surface/volume ∝ 1/R</span>. Make your lump of fuel large enough and most neutrons get absorbed before they escape — that's the critical mass. For pure ²³⁵U (a bare sphere, no reflector), critical mass is about <strong>52 kg</strong>. For ²³⁹Pu (better fission cross-section) it's about 10 kg. A neutron reflector can reduce these substantially.</p>
+
+<div class="card">
+  <h4 style="margin-top: 0;">Chain-reaction simulator</h4>
+  <p style="font-size: 13px; color: #9aa2b6;">Set the neutron multiplication factor <span class="mono">k</span> and watch the chain grow, hold steady, or die. Each generation, every &ldquo;live&rdquo; fission releases k new fissions on average.</p>
+  <div class="slider-row">
+    <label><span>Multiplication factor <span class="mono">k</span></span><span id="kRead" class="mono">1.02</span></label>
+    <input type="range" id="kSlider" min="0.7" max="1.6" step="0.01" value="1.02">
+    <div class="hint">k &lt; 1 dies (subcritical) · k = 1 is steady (critical) · k &gt; 1 grows (supercritical).</div>
+  </div>
+  <canvas id="cvChain" class="med" style="margin-top: 14px;"></canvas>
+  <div class="meters three" style="margin-top: 10px;">
+    <div class="meter"><div class="meter-label">Regime</div><div class="meter-val" id="chainRegime">supercritical</div></div>
+    <div class="meter"><div class="meter-label">Fissions after 50 gen</div><div class="meter-val" id="chain50">2.7</div></div>
+    <div class="meter"><div class="meter-label">Fissions after 200 gen</div><div class="meter-val" id="chain200">53</div></div>
+  </div>
+</div>
+
+<h4>Reactor vs. bomb — same physics, opposite engineering</h4>
+<div class="grid">
+  <div class="card">
+    <h3 style="color: #a6e22e;">Reactor (controlled, k = 1)</h3>
+    <ul style="font-size: 13.5px; color: #9aa2b6;">
+      <li><strong>Fuel:</strong> <span class="mono">²³⁵U</span> enriched to 3–5% (rest ²³⁸U). Just enough fissile material to sustain k = 1 with a moderator.</li>
+      <li><strong>Moderator:</strong> H₂O, D₂O, or graphite. Slows fission neutrons down to thermal energies (~0.025 eV) so they're 100× more likely to fission another ²³⁵U.</li>
+      <li><strong>Control rods:</strong> Cd or B, both strong neutron absorbers. Pushed in → k drops; pulled out → k rises. Operators trim them to keep k = 1.</li>
+      <li><strong>Cooling:</strong> The 200 MeV per fission heats water → steam → turbines.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 style="color: #ff5f6d;">Bomb (uncontrolled, k ≫ 1)</h3>
+    <ul style="font-size: 13.5px; color: #9aa2b6;">
+      <li><strong>Fuel:</strong> Highly-enriched ²³⁵U (&gt; 90%) or weapons-grade ²³⁹Pu. Pure enough that fast (un-moderated) neutrons keep the chain going.</li>
+      <li><strong>Geometry:</strong> Conventional explosives slam two subcritical pieces together (gun-type) or compress one piece (implosion) into supercritical configuration. Compression also drives k higher by increasing density.</li>
+      <li><strong>No moderator.</strong> Thermal neutrons are too slow to keep up with the chain — you need fast neutrons so each generation fits in nanoseconds.</li>
+      <li><strong>Lifetime:</strong> Microseconds. Then the assembly blows itself apart and goes subcritical.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="warning-callout">
+<strong>Reactors cannot become bombs.</strong> Even at 5% ²³⁵U enrichment, you can't reach the fast-neutron geometry a bomb needs. The worst-case reactor accident is a meltdown (the fuel overheats and damages its containment), not a nuclear explosion. The Chernobyl and Fukushima failures were both chemical/steam events with radioactive release, not fission detonations.
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 3. FUSION                                                    -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>3. Fusion — joining light nuclei</h2>
+<p>Two light nuclei come together close enough that the strong force kicks in, and they combine into a heavier nucleus. The product sits higher on the BE/nucleon curve, and the difference is released as kinetic energy and γ rays.</p>
+
+<h3>3a. Fusion in the Sun: the proton–proton chain</h3>
+<p>The Sun's core (~1.5 × 10⁷ K) runs primarily on the <strong>p-p chain</strong>, which converts four protons into one ⁴He via three steps:</p>
+<div class="formula-box">
+<strong>Step 1</strong> (twice): two protons fuse to deuterium, emitting a positron and a neutrino:
+<span class="eq">\(p + p \;\longrightarrow\; {}^{2}\text{H} + e^{+} + \nu_e \quad (Q = 0.42\,\text{MeV})\)</span>
+<strong>Step 2</strong> (twice): deuterium fuses with a proton to ³He, emitting a γ:
+<span class="eq">\({}^{2}\text{H} + p \;\longrightarrow\; {}^{3}\text{He} + \gamma \quad (Q = 5.49\,\text{MeV})\)</span>
+<strong>Step 3</strong>: two ³He nuclei fuse to ⁴He plus 2 protons (recycled):
+<span class="eq">\({}^{3}\text{He} + {}^{3}\text{He} \;\longrightarrow\; {}^{4}\text{He} + 2p \quad (Q = 12.86\,\text{MeV})\)</span>
+<strong>Net</strong> (after positron annihilation):
+<span class="eq">\(4p \;\longrightarrow\; {}^{4}\text{He} + 2e^{+} + 2\nu_e + \gamma\text{'s} \quad (\textbf{Q = 26.7 MeV per ⁴He})\)</span>
+</div>
+
+<p>That 26.7 MeV per helium nucleus, multiplied by ~10³⁸ fusions per second in the Sun's core, gives the Sun's 3.8 × 10²⁶ W luminosity. The Sun has been doing this for 4.6 billion years and has fuel for another ~5 billion. The slow step — Step 1, where two protons have to fuse via the weak interaction (one of them turning into a neutron) — is what sets the timescale, and is why the Sun isn't a million-year flash.</p>
+
+<h3>3b. The Coulomb barrier: why fusion needs millions of kelvin</h3>
+<p>Two protons (both +e) repel each other electrically. For them to get close enough that the short-range strong force can grab them, they need enough kinetic energy to climb over (or tunnel through) the Coulomb barrier.</p>
+
+<div class="formula-box">
+<strong>Coulomb barrier height</strong> at touching distance (sum of radii):
+<span class="eq">\(U_C \;=\; \dfrac{k\,Z_1 Z_2\,e^2}{r_1 + r_2}\)</span>
+<strong>Equipartition: average thermal KE per particle = </strong>(3/2) <em>k<sub>B</sub>T</em>, so setting that equal to U<sub>C</sub> gives the required temperature.
+</div>
+
+<div class="card">
+  <h4 style="margin-top: 0;">Fusion threshold calculator (D-T reaction)</h4>
+  <p style="font-size: 13.5px; color: #9aa2b6;">The most reachable fusion reaction in a reactor is deuterium + tritium → helium + neutron + 17.6 MeV. Set the temperature and see if you've crossed the threshold.</p>
+  <div class="slider-row">
+    <label><span>Plasma temperature T</span><span id="fusTRead" class="mono">1.0 × 10⁸ K</span></label>
+    <input type="range" id="fusT" min="1" max="100" step="0.5" value="10">
+    <div class="hint">Drag (in units of 10⁷ K). Sun's core ≈ 1.5 × 10⁷ K. Practical reactor target ≥ 10⁸ K.</div>
+  </div>
+  <div class="meters four" style="margin-top: 14px;">
+    <div class="meter"><div class="meter-label">Average KE per ion</div><div class="meter-val" id="fusKE">12.9 keV</div></div>
+    <div class="meter"><div class="meter-label">Coulomb barrier (D + T)</div><div class="meter-val" id="fusBar">450 keV</div></div>
+    <div class="meter"><div class="meter-label">Avg KE / barrier ratio</div><div class="meter-val" id="fusRatio">2.9%</div></div>
+    <div class="meter"><div class="meter-label">Fusion happens?</div><div class="meter-val" id="fusGo">Tail only</div></div>
+  </div>
+  <div class="hint" id="fusCalc" style="margin-top: 10px;"></div>
+</div>
+
+<div class="principle-callout">
+<strong>You don't need the <em>average</em> particle to clear the barrier.</strong> A Maxwell-Boltzmann distribution has an exponential tail — even at "low" T, a tiny fraction of nuclei have KE far above the average. Plus, quantum tunneling lets nuclei a bit below the barrier still fuse. The product of these two effects (Maxwell-Boltzmann × tunneling) gives the famous &ldquo;Gamow window&rdquo; — the energy range where most fusion actually occurs. For D-T, practical reactors target T ≥ 1–4 × 10⁸ K, even though the bare-barrier picture says ~5 × 10⁹ K.
+</div>
+
+<h3 style="margin-top: 24px;">3c. Fusion on Earth — the candidate reactions</h3>
+<div class="card">
+  <table class="lvl">
+  <thead><tr><th>Reaction</th><th>Q-value</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td><span class="mono">D + D → ³He + n</span></td><td>3.27 MeV</td><td>Both fuels abundant (deuterium is 1 in 6500 hydrogen atoms in seawater). Lower cross-section than D-T.</td></tr>
+  <tr><td><span class="mono">D + D → T + p</span></td><td>4.03 MeV</td><td>Other branch of D-D. Roughly 50/50 with the above.</td></tr>
+  <tr><td><span class="mono">D + T → ⁴He + n</span></td><td><strong>17.6 MeV</strong></td><td><strong>Practical target.</strong> Highest cross-section of any candidate. Tritium is radioactive (β⁻, t₁/₂ = 12.3 yr) and has to be bred from lithium (n + ⁶Li → T + ⁴He).</td></tr>
+  <tr><td><span class="mono">D + ³He → ⁴He + p</span></td><td>18.3 MeV</td><td>Aneutronic (no fast neutron) → less material damage. But ³He is exceedingly rare on Earth.</td></tr>
+  </tbody>
+  </table>
+</div>
+
+<h3 style="margin-top: 24px;">3d. Confinement schemes</h3>
+<div class="grid">
+  <div class="card">
+    <h3 style="color: #66d9ef;">Magnetic confinement (tokamak)</h3>
+    <p style="font-size: 13.5px; color: #9aa2b6;">A toroidal magnetic field traps a hot ionized plasma. The largest devices: JET (UK), JT-60 (Japan), ITER (France, under construction → first plasma planned ~2034). Achieved net energy gain for the first time at NIF in 2022 (inertial confinement, see next card), but tokamaks remain the leading candidate for a power-producing reactor.</p>
+  </div>
+  <div class="card">
+    <h3 style="color: #66d9ef;">Inertial confinement (laser fusion)</h3>
+    <p style="font-size: 13.5px; color: #9aa2b6;">Tiny D-T pellet hit simultaneously from many directions by intense laser beams. The outer layer vaporizes, the inner core implodes by Newton's third law to fusion temperatures and densities for nanoseconds. National Ignition Facility (LLNL) achieved Q &gt; 1 (more fusion energy out than laser energy in) in Dec 2022 — a milestone result.</p>
+  </div>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 4. SUMMARY                                                   -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>4. Side-by-side comparison</h2>
+<table class="lvl">
+<thead>
+<tr><th>Quantity</th><th>Fission (²³⁵U)</th><th>Fusion (D-T)</th></tr>
+</thead>
+<tbody>
+<tr><td>Direction on BE curve</td><td>Heavy → medium (downhill from Z ≈ 92 to Z ≈ 40–60)</td><td>Light → medium (uphill from Z = 1 to Z = 2)</td></tr>
+<tr><td>Energy per event</td><td>~200 MeV</td><td>17.6 MeV</td></tr>
+<tr><td>Energy per nucleon</td><td>~0.85 MeV</td><td>~3.5 MeV</td></tr>
+<tr><td>Trigger</td><td>Slow (thermal) neutron</td><td>High temperature (T ~ 10⁸ K)</td></tr>
+<tr><td>Chain reaction?</td><td><strong>Yes</strong>, via prompt neutrons</td><td>No (no self-propagating particle)</td></tr>
+<tr><td>Long-lived radioactive waste</td><td>Major (fission fragments, actinides)</td><td>Minimal (mostly tritium and activated structural metals)</td></tr>
+<tr><td>Operational status</td><td>Mature (commercial since 1950s)</td><td>Demo plants (ITER ~2030s; commercial 2050+)</td></tr>
+</tbody>
+</table>
+
+<h3 style="margin-top: 24px;">Useful constants &amp; conversions</h3>
+<div class="formula-box">
+<span class="eq">\(1\,\text{u} \;=\; 931.494\,\text{MeV}/c^2\)</span>
+<span class="eq">\(k_B T \;=\; 8.617 \times 10^{-5}\,\text{eV/K} \cdot T\;\;\;\Longrightarrow\;\;\; T = 1.16 \times 10^4\,\text{K per 1 eV}\)</span>
+<span class="eq">\(1\,\text{MeV} \;=\; 1.602 \times 10^{-13}\,\text{J}\)</span>
+<span class="eq">\(N_A = 6.022 \times 10^{23} \text{ per mole}\)</span>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 5. REFERENCES                                                -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>5. Textbook references</h2>
+
+<div class="ref-block">
+  <span class="tag">Burchat §20</span> <strong>Nuclear Reactors, Fission, Atomic Bomb, Stellar &ldquo;Burning,&rdquo; Hydrogen Bomb, Fusion Reactors.</strong>
+  The single most direct match for this page. Covers fission reactor design (moderators, control rods, enrichment), the runaway chain reaction in a bomb, the proton–proton chain with all four step energies, and the Coulomb-barrier temperature estimate for D-T fusion.
+</div>
+
+<div class="ref-block">
+  <span class="tag">Burchat §16</span> <strong>Nuclear Radii, Atomic Mass Units, Nuclear Binding Energy, Isotopic Abundances.</strong>
+  Background reading. Walks through how to compute binding energies from atomic masses — the foundation under every Q-value on this page.
+</div>
+
+<div class="ref-block">
+  <span class="tag">UPv3 §10.5</span> <strong>Fission.</strong>
+  Calculus-based textbook treatment. Critical mass, chain reactions, fission products, and reactor schematics. The classic ²³⁵U fission picture.
+</div>
+
+<div class="ref-block">
+  <span class="tag">UPv3 §10.6</span> <strong>Nuclear Fusion.</strong>
+  Proton-proton chain, CNO cycle, fusion bombs, tokamak and inertial-confinement reactor concepts.
+</div>
+
+<div class="ref-block">
+  <span class="tag">CP2e §32.5</span> <strong>Fusion.</strong>
+  Algebra-based parallel with the p-p chain spelled out at the level of this class.
+</div>
+
+<div class="ref-block">
+  <span class="tag">CP2e §32.6</span> <strong>Fission.</strong>
+  Algebra-based fission, chain reactions, and critical-mass arguments.
+</div>
+
+<div class="ref-block">
+  <span class="tag">CP2e §32.7</span> <strong>Nuclear Weapons.</strong>
+  Algebra-based history and physics of gun-type vs implosion designs.
+</div>
+
+<div class="ref-block">
+  <span class="tag">PHYS 23 Ch. 14</span> <strong>Waves on a string and sound (background).</strong>
+  Not directly fission/fusion, but if you need a refresher on energy conservation in mechanical systems before tackling Q-values, this is where you saw it last.
+</div>
+
+<h3 style="margin-top: 18px;">Companion pages</h3>
+<ul>
+  <li><a href="nuclear_decay.html" style="color: #66d9ef;">Nuclear Decay — α, β, γ</a> — the decay modes that produce isotopes and clean up after fission fragments.</li>
+  <li><a href="energy_bands.html" style="color: #66d9ef;">Energy Bands &amp; Band Gaps</a> — atomic-scale analog of the &ldquo;states above and below a gap&rdquo; concept.</li>
+</ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCRIPT                                                       -->
+<!-- ============================================================ -->
+<script>
+function setupHiDPI(canvas) {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width  = Math.round(rect.width  * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: rect.width, h: rect.height };
+}
+
+const U_TO_MEV = 931.494;
+
+//===========================================================
+// 1. BE per nucleon curve
+//===========================================================
+// Selected nuclides for the curve.
+// Each: {A, BE/A in MeV, isotope symbol, common element name}
+// BE/A values from AME 2020 (publicly-available nuclear-data reference).
+const beData = [
+  { A:2,   BEA:1.112, sym:'²H',    name:'Deuterium' },
+  { A:3,   BEA:2.827, sym:'³H',    name:'Tritium' },
+  { A:4,   BEA:7.074, sym:'⁴He',   name:'Helium-4' },
+  { A:6,   BEA:5.332, sym:'⁶Li',   name:'Lithium-6' },
+  { A:7,   BEA:5.606, sym:'⁷Li',   name:'Lithium-7' },
+  { A:9,   BEA:6.463, sym:'⁹Be',   name:'Beryllium-9' },
+  { A:11,  BEA:6.928, sym:'¹¹B',   name:'Boron-11' },
+  { A:12,  BEA:7.680, sym:'¹²C',   name:'Carbon-12' },
+  { A:14,  BEA:7.476, sym:'¹⁴N',   name:'Nitrogen-14' },
+  { A:16,  BEA:7.976, sym:'¹⁶O',   name:'Oxygen-16' },
+  { A:20,  BEA:8.032, sym:'²⁰Ne',  name:'Neon-20' },
+  { A:24,  BEA:8.261, sym:'²⁴Mg',  name:'Magnesium-24' },
+  { A:28,  BEA:8.448, sym:'²⁸Si',  name:'Silicon-28' },
+  { A:32,  BEA:8.493, sym:'³²S',   name:'Sulfur-32' },
+  { A:40,  BEA:8.551, sym:'⁴⁰Ca',  name:'Calcium-40' },
+  { A:48,  BEA:8.666, sym:'⁴⁸Ti',  name:'Titanium-48' },
+  { A:52,  BEA:8.776, sym:'⁵²Cr',  name:'Chromium-52' },
+  { A:56,  BEA:8.790, sym:'⁵⁶Fe',  name:'Iron-56 (BE peak)' },
+  { A:62,  BEA:8.795, sym:'⁶²Ni',  name:'Nickel-62 (true BE max)' },
+  { A:70,  BEA:8.710, sym:'⁷⁰Zn',  name:'Zinc-70' },
+  { A:84,  BEA:8.717, sym:'⁸⁴Kr',  name:'Krypton-84' },
+  { A:100, BEA:8.595, sym:'¹⁰⁰Mo', name:'Molybdenum-100' },
+  { A:120, BEA:8.504, sym:'¹²⁰Sn', name:'Tin-120' },
+  { A:140, BEA:8.337, sym:'¹⁴⁰Ce', name:'Cerium-140' },
+  { A:160, BEA:8.205, sym:'¹⁶⁰Gd', name:'Gadolinium-160' },
+  { A:180, BEA:8.025, sym:'¹⁸⁰Hf', name:'Hafnium-180' },
+  { A:200, BEA:7.868, sym:'²⁰⁰Hg', name:'Mercury-200' },
+  { A:220, BEA:7.660, sym:'²²⁰Rn', name:'Radon-220' },
+  { A:238, BEA:7.570, sym:'²³⁸U',  name:'Uranium-238' },
+];
+
+const beCanvas = document.getElementById('cvBE');
+const beTip = document.getElementById('beTip');
+let beHover = null;
+let beHitTargets = [];   // populated by drawBE; each entry: {cx, cy, r, d}
+
+function drawBE() {
+  const cv = beCanvas;
+  const { ctx, w, h } = setupHiDPI(cv);
+  ctx.clearRect(0, 0, w, h);
+  const padL = 60, padR = 30, padT = 26, padB = 36;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const Amax = 250, Emax = 10;
+  const xOfA = A => padL + plotW * A / Amax;
+  const yOfE = E => padT + plotH - plotH * E / Emax;
+  // Axes
+  ctx.strokeStyle = '#2a2f43';
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+  ctx.lineTo(padL + plotW, padT + plotH);
+  ctx.stroke();
+  ctx.fillStyle = '#9aa2b6';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.textAlign = 'right';
+  for (let E = 0; E <= 10; E += 2) {
+    const y = yOfE(E);
+    ctx.fillText(E.toFixed(0), padL - 6, y + 4);
+    ctx.strokeStyle = '#1c2031';
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+  }
+  ctx.textAlign = 'center';
+  for (let A = 0; A <= 250; A += 50) {
+    const x = xOfA(A);
+    ctx.fillText(A.toString(), x, padT + plotH + 14);
+    ctx.strokeStyle = '#1c2031';
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+  }
+  ctx.fillStyle = '#7a8095';
+  ctx.fillText('Mass number A', padL + plotW/2, padT + plotH + 30);
+  ctx.save();
+  ctx.translate(14, padT + plotH/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText('BE / nucleon (MeV)', 0, 0);
+  ctx.restore();
+  // Curve
+  ctx.strokeStyle = '#66d9ef';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  beData.forEach((d, i) => {
+    const x = xOfA(d.A), y = yOfE(d.BEA);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  // Isotope dots (hover targets)
+  beHitTargets = [];
+  for (const d of beData) {
+    const cx = xOfA(d.A), cy = yOfE(d.BEA);
+    const isFe = (d.sym === '⁵⁶Fe');
+    const isHover = beHover && beHover.A === d.A;
+    const r = isHover ? 5.5 : (isFe ? 5 : 3.5);
+    ctx.fillStyle = isFe ? '#ff4db8' : (isHover ? '#ffd166' : '#aaf0ff');
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI*2);
+    ctx.fill();
+    if (isHover) {
+      ctx.strokeStyle = '#ffd166';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 3, 0, Math.PI*2);
+      ctx.stroke();
+    }
+    beHitTargets.push({cx, cy, r: Math.max(r + 4, 8), d});
+  }
+  // Always label ⁵⁶Fe (the peak) inline
+  const fe = beData.find(d => d.sym === '⁵⁶Fe');
+  if (fe) {
+    ctx.fillStyle = '#ff4db8';
+    ctx.font = '11px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('⁵⁶Fe (8.79)', xOfA(fe.A), yOfE(fe.BEA) - 12);
+  }
+  // Arrows: fusion direction (left side, up) and fission direction (right side, left)
+  // Fusion arrow: from (15, 6) → toward Fe
+  const drawArrow = (x1, y1, x2, y2, color, label) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+    ctx.stroke();
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    const aL = 8;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - aL*Math.cos(ang - 0.4), y2 - aL*Math.sin(ang - 0.4));
+    ctx.lineTo(x2 - aL*Math.cos(ang + 0.4), y2 - aL*Math.sin(ang + 0.4));
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+    if (label) {
+      ctx.fillStyle = color;
+      ctx.font = '12px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 8;
+      ctx.fillText(label, mx, my);
+    }
+  };
+  drawArrow(xOfA(15), yOfE(7.0), xOfA(48), yOfE(8.4), '#a6e22e', 'fusion');
+  drawArrow(xOfA(230), yOfE(7.7), xOfA(110), yOfE(8.5), '#ffd166', 'fission');
+}
+drawBE();
+
+// Hover detection for BE isotope dots
+beCanvas.addEventListener('mousemove', (e) => {
+  const rect = beCanvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+  let nearest = null, nearestDist = Infinity;
+  for (const t of beHitTargets) {
+    const dx = mx - t.cx, dy = my - t.cy;
+    const d2 = dx*dx + dy*dy;
+    if (d2 < t.r * t.r && d2 < nearestDist) {
+      nearestDist = d2;
+      nearest = t.d;
+    }
+  }
+  if (nearest && (!beHover || beHover.A !== nearest.A)) {
+    beHover = nearest;
+    drawBE();
+  } else if (!nearest && beHover) {
+    beHover = null;
+    drawBE();
+  }
+  if (nearest) {
+    beTip.style.display = 'block';
+    beTip.style.left = (mx + 14) + 'px';
+    beTip.style.top  = (my + 8)  + 'px';
+    beTip.innerHTML =
+      '<div class="iso-sym">' + nearest.sym + '</div>'
+      + '<div style="color:#9aa2b6; font-size:11px; margin-bottom:4px;">' + nearest.name + '</div>'
+      + '<div class="iso-row"><span>A:</span><span>' + nearest.A + '</span></div>'
+      + '<div class="iso-row"><span>BE/nucleon:</span><span>' + nearest.BEA.toFixed(3) + ' MeV</span></div>'
+      + '<div class="iso-row"><span>Total BE:</span><span>' + (nearest.A * nearest.BEA).toFixed(1) + ' MeV</span></div>';
+  } else {
+    beTip.style.display = 'none';
+  }
+});
+beCanvas.addEventListener('mouseleave', () => {
+  beHover = null;
+  beTip.style.display = 'none';
+  drawBE();
+});
+
+//===========================================================
+// 2. Fission Q-value calculator
+//===========================================================
+const fisIsos = {
+  n:    { M: 1.008665 },
+  U235: { M: 235.043930 },
+  Pu239:{ M: 239.052163 },
+  Ba141:{ M: 140.914411 },
+  Kr92: { M: 91.926156  },
+  Xe140:{ M: 139.921645 },
+  Sr94: { M: 93.915361  },
+  Ba134:{ M: 133.904508 },
+  Sr103:{ M: 102.926109 },   // approximate
+  I139: { M: 138.926117 },
+  Y95:  { M: 94.912820  },
+};
+const fisReactions = {
+  U235_Ba_Kr: {parent: 'U235', products: ['Ba141','Kr92'], nNeutrons: 3, label: 'n + ²³⁵U → ¹⁴¹Ba + ⁹²Kr + 3n'},
+  U235_Xe_Sr: {parent: 'U235', products: ['Xe140','Sr94'], nNeutrons: 2, label: 'n + ²³⁵U → ¹⁴⁰Xe + ⁹⁴Sr + 2n'},
+  Pu239_Ba_Sr:{parent: 'Pu239',products: ['Ba134','Sr103'], nNeutrons: 3, label: 'n + ²³⁹Pu → ¹³⁴Ba + ¹⁰³Sr + 3n'},
+  U235_I_Y:   {parent: 'U235', products: ['I139','Y95'],   nNeutrons: 2, label: 'n + ²³⁵U → ¹³⁹I + ⁹⁵Y + 2n'},
+};
+function updateFission() {
+  const sel = document.getElementById('fisSelect').value;
+  const r = fisReactions[sel];
+  const Mi = fisIsos['n'].M + fisIsos[r.parent].M;
+  const Mf = r.products.reduce((s,k) => s + fisIsos[k].M, 0) + r.nNeutrons * fisIsos['n'].M;
+  const dM = Mi - Mf;
+  const Q = dM * U_TO_MEV;
+  const fracFuel = dM / fisIsos[r.parent].M * 100;
+  document.getElementById('fisQ').textContent = Q.toFixed(1) + ' MeV';
+  document.getElementById('fisDm').textContent = dM.toFixed(4) + ' u';
+  document.getElementById('fisFrac').textContent = fracFuel.toFixed(3) + '%';
+  document.getElementById('fisCalc').innerHTML =
+    'Δm = M(n) + M(' + r.parent + ') − Σ products = '
+    + Mi.toFixed(4) + ' − ' + Mf.toFixed(4) + ' = <span class="mono">' + dM.toFixed(4) + ' u</span><br>'
+    + 'Q = Δm × 931.494 MeV/u = <span class="mono">' + Q.toFixed(1) + ' MeV</span> per fission event.';
+}
+document.getElementById('fisSelect').addEventListener('change', updateFission);
+updateFission();
+
+//===========================================================
+// 3. Chain reaction simulator
+//===========================================================
+const kSlider = document.getElementById('kSlider');
+const kRead = document.getElementById('kRead');
+const chainRegime = document.getElementById('chainRegime');
+const chain50 = document.getElementById('chain50');
+const chain200 = document.getElementById('chain200');
+function updateChain() {
+  const k = parseFloat(kSlider.value);
+  kRead.textContent = k.toFixed(2);
+  let regime, regClass;
+  if (k < 0.99) { regime = 'subcritical (k < 1)'; regClass = 'meter-val warn'; }
+  else if (k <= 1.01) { regime = 'critical (k ≈ 1)'; regClass = 'meter-val good'; }
+  else { regime = 'supercritical (k > 1)'; regClass = 'meter-val bad'; }
+  chainRegime.textContent = regime;
+  chainRegime.className = regClass;
+  const f50 = Math.pow(k, 50), f200 = Math.pow(k, 200);
+  const fmt = x => (x < 0.001) ? '< 0.001' : (x < 1e6 ? x.toFixed(2) : x.toExponential(2));
+  chain50.textContent = fmt(f50);
+  chain200.textContent = fmt(f200);
+  drawChain(k);
+}
+function drawChain(k) {
+  const cv = document.getElementById('cvChain');
+  const { ctx, w, h } = setupHiDPI(cv);
+  ctx.clearRect(0, 0, w, h);
+  const padL = 60, padR = 30, padT = 22, padB = 36;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const gMax = 100;
+  // Use log-scale on y to show subcritical and supercritical both nicely
+  const logMin = -3, logMax = 4;   // 10^logMin .. 10^logMax
+  const xOfG = g => padL + plotW * g / gMax;
+  const yOfV = v => padT + plotH * (1 - (Math.log10(Math.max(v, 1e-12)) - logMin)/(logMax - logMin));
+  ctx.strokeStyle = '#2a2f43';
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+  ctx.lineTo(padL + plotW, padT + plotH);
+  ctx.stroke();
+  ctx.fillStyle = '#9aa2b6';
+  ctx.font = '11px ui-monospace, monospace';
+  // Y-axis log ticks
+  ctx.textAlign = 'right';
+  for (let p = logMin; p <= logMax; p++) {
+    const y = yOfV(Math.pow(10, p));
+    const lbl = (p === 0) ? '1' : '10' + (p > 0 ? '^' + p : '⁻' + (-p));
+    ctx.fillText(lbl, padL - 6, y + 4);
+    ctx.strokeStyle = '#1c2031';
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+  }
+  ctx.textAlign = 'center';
+  for (let g = 0; g <= gMax; g += 20) {
+    const x = xOfG(g);
+    ctx.fillText(g.toString(), x, padT + plotH + 14);
+  }
+  ctx.fillStyle = '#7a8095';
+  ctx.fillText('generation g', padL + plotW/2, padT + plotH + 30);
+  ctx.save();
+  ctx.translate(14, padT + plotH/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText('N = k^g (log scale)', 0, 0);
+  ctx.restore();
+  // Steady-state line at N=1
+  ctx.strokeStyle = '#5a6276';
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  ctx.moveTo(padL, yOfV(1));
+  ctx.lineTo(padL + plotW, yOfV(1));
+  ctx.stroke();
+  ctx.setLineDash([]);
+  // Curve N(g) = k^g
+  const color = k < 0.99 ? '#ffd166' : k > 1.01 ? '#ff5f6d' : '#a6e22e';
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let g = 0; g <= gMax; g++) {
+    const v = Math.pow(k, g);
+    const x = xOfG(g), y = yOfV(v);
+    if (g === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+}
+kSlider.addEventListener('input', updateChain);
+updateChain();
+
+//===========================================================
+// 4. Fusion threshold
+//===========================================================
+const fusT = document.getElementById('fusT');
+const fusTRead = document.getElementById('fusTRead');
+function updateFusion() {
+  const TinUnits = parseFloat(fusT.value);  // in units of 10^7 K
+  const T = TinUnits * 1e7;
+  // average KE per ion = (3/2) k_B T, in keV
+  const kB = 1.380649e-23, eV_J = 1.602e-19;
+  const KE_J = 1.5 * kB * T;
+  const KE_keV = KE_J / eV_J / 1000;
+  // D-T Coulomb barrier at touching distance.
+  // r ≈ 1.2 fm × A^(1/3), so r_D = 1.51 fm, r_T = 1.73 fm
+  const r_D = 1.2 * Math.pow(2, 1/3) * 1e-15;
+  const r_T = 1.2 * Math.pow(3, 1/3) * 1e-15;
+  const k_C = 8.987e9, e = 1.602e-19;
+  const U_C_J = k_C * e * e / (r_D + r_T);
+  const U_C_keV = U_C_J / eV_J / 1000;
+  const ratio = KE_keV / U_C_keV * 100;
+  fusTRead.textContent = TinUnits.toFixed(1) + ' × 10⁷ K';
+  document.getElementById('fusKE').textContent = KE_keV.toFixed(2) + ' keV';
+  document.getElementById('fusBar').textContent = U_C_keV.toFixed(0) + ' keV';
+  document.getElementById('fusRatio').textContent = ratio.toFixed(2) + '%';
+  let go, goClass;
+  if (TinUnits < 1) { go = 'no'; goClass = 'meter-val bad'; }
+  else if (TinUnits < 10) { go = 'tail only'; goClass = 'meter-val warn'; }
+  else { go = 'yes (Gamow window)'; goClass = 'meter-val good'; }
+  const goEl = document.getElementById('fusGo');
+  goEl.textContent = go;
+  goEl.className = goClass;
+  document.getElementById('fusCalc').innerHTML =
+    'Average ion KE = (3/2) k<sub>B</sub>T = ' + KE_keV.toFixed(2) + ' keV at T = ' + T.toExponential(2) + ' K<br>'
+    + 'Even at T = 10⁸ K (average KE ≈ 12.9 keV), only a small high-energy tail of the Maxwell distribution clears the ~450 keV barrier directly. The bulk of fusions come from this tail combined with quantum tunneling.';
+}
+fusT.addEventListener('input', updateFusion);
+updateFusion();
+
+//===========================================================
+// Resize handling
+//===========================================================
+window.addEventListener('resize', () => {
+  drawBE();
+  drawChain(parseFloat(kSlider.value));
+});
+</script>
+
+</div>
+</body>
+</html>

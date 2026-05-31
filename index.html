@@ -1216,7 +1216,178 @@
     </svg>
     <div class="card-body">
       <h2>Nuclear Decay &mdash; α, β, γ</h2>
-      <p>Walks through all five decay modes (alpha, beta-minus, beta-plus, electron capture, gamma) at algebra-based level, with the Q-value bookkeeping for each (including the tricky 2m<sub>e</sub> correction for β⁺). Interactive Q-value calculators for every mode, a continuous β-spectrum plot, a live half-life simulator, the ⁶⁰Co decay-cascade diagram, and a ¹⁴C dating calculator. References Burchat §17–19 and UPv3 §10.3–10.4.</p>
+      <p>Walks through all five decay modes (alpha, beta-minus, beta-plus, electron capture, gamma) at algebra-based level, with the Q-value bookkeeping for each (including the tricky 2m<sub>e</sub> correction for β⁺). Interactive Q-value calculators for every mode, a continuous β-spectrum plot, a live half-life simulator, the ⁶⁰Co decay-cascade diagram, a ¹⁴C dating calculator, a filterable isotope-reference table tab, and worked endothermic-vs-exothermic examples. References Burchat §17–19 and UPv3 §10.3–10.4.</p>
+      <div class="arrow">Open simulation &rarr;</div>
+    </div>
+  </a>
+
+  <a class="card" href="fission_fusion.html">
+    <svg class="thumb" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="ff-fuel" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffd166" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#ff5f6d" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="320" height="150" fill="#04060d"/>
+      <g fill="#cfd3df" opacity="0.35">
+        <circle cx="22" cy="18" r="0.7"/><circle cx="298" cy="14" r="0.8"/>
+        <circle cx="302" cy="132" r="0.6"/><circle cx="20" cy="135" r="0.8"/>
+      </g>
+      <!-- left: fission of central nucleus -->
+      <g transform="translate(95,75)">
+        <circle cx="0" cy="0" r="22" fill="url(#ff-fuel)">
+          <animate attributeName="r" values="20;26;20" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <text x="0" y="44" fill="#ffd166" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">²³⁵U + n</text>
+        <g>
+          <circle cx="0" cy="0" r="8" fill="#a6e22e">
+            <animate attributeName="cx" values="0;-32;0" keyTimes="0;0.5;1" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+        <g>
+          <circle cx="0" cy="0" r="8" fill="#66d9ef">
+            <animate attributeName="cx" values="0;32;0" keyTimes="0;0.5;1" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+        <g fill="#aaf0ff">
+          <circle cx="0" cy="0" r="2">
+            <animate attributeName="cx" values="0;-26;-50" keyTimes="0;0.5;1" dur="2.5s" repeatCount="indefinite"/>
+            <animate attributeName="cy" values="0;-12;-22" keyTimes="0;0.5;1" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="0" cy="0" r="2">
+            <animate attributeName="cx" values="0;24;46" keyTimes="0;0.5;1" dur="2.5s" repeatCount="indefinite"/>
+            <animate attributeName="cy" values="0;-14;-24" keyTimes="0;0.5;1" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="0" cy="0" r="2">
+            <animate attributeName="cx" values="0;-10;-22" keyTimes="0;0.5;1" dur="2.5s" repeatCount="indefinite"/>
+            <animate attributeName="cy" values="0;20;36" keyTimes="0;0.5;1" dur="2.5s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+      </g>
+      <line x1="160" y1="22" x2="160" y2="128" stroke="#2a2f43" stroke-width="1" stroke-dasharray="3 3"/>
+      <!-- right: fusion converging -->
+      <g transform="translate(225,75)">
+        <circle cx="0" cy="0" r="6" fill="#ff5f6d">
+          <animate attributeName="cx" values="-40;-4;-40" keyTimes="0;0.5;1" dur="2.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="7" fill="#66d9ef">
+          <animate attributeName="cx" values="40;4;40" keyTimes="0;0.5;1" dur="2.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="0" cy="0" r="0" fill="#a6e22e" opacity="0">
+          <animate attributeName="r" values="0;0;14;0" keyTimes="0;0.45;0.5;0.55" dur="2.5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0;0.85;0" keyTimes="0;0.45;0.5;0.55" dur="2.5s" repeatCount="indefinite"/>
+        </circle>
+        <text x="0" y="44" fill="#a6e22e" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">D + T → ⁴He + n</text>
+      </g>
+      <text x="80" y="138" fill="#ffd166" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle" font-style="italic">FISSION</text>
+      <text x="240" y="138" fill="#a6e22e" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle" font-style="italic">FUSION</text>
+    </svg>
+    <div class="card-body">
+      <h2>Fission &amp; Fusion</h2>
+      <p>Splitting heavy nuclei vs. joining light ones — same BE/nucleon curve, opposite directions. Interactive Q-value calculator for fission reactions (²³⁵U → Ba + Kr + 3n), a chain-reaction simulator that walks through subcritical, critical, and supercritical regimes with the multiplication factor <span style="font-family: ui-monospace, monospace;">k</span>, the full p-p chain with all step energies, and a D-T fusion threshold calculator showing why fusion needs T ≥ 10⁸ K. Includes a clear distinction between decay (no chain) and fission (real chain via neutrons). References Burchat §20 and UPv3 §10.5–10.6.</p>
+      <div class="arrow">Open simulation &rarr;</div>
+    </div>
+  </a>
+
+  <a class="card" href="half_life_reactor.html">
+    <svg class="thumb" viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <rect width="320" height="150" fill="#04060d"/>
+      <g fill="#cfd3df" opacity="0.35">
+        <circle cx="22" cy="18" r="0.7"/><circle cx="298" cy="14" r="0.8"/>
+        <circle cx="302" cy="132" r="0.6"/><circle cx="20" cy="135" r="0.8"/>
+      </g>
+      <!-- N=Z diagonal -->
+      <line x1="40" y1="120" x2="200" y2="20" stroke="#5a6276" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="206" y="28" fill="#7a8095" font-family="ui-monospace, monospace" font-size="9">N=Z</text>
+      <!-- Valley-of-stability curve -->
+      <path d="M 40 120 Q 90 90 130 60 T 250 30" stroke="#a6e22e" stroke-width="1.6" fill="none"/>
+      <!-- Stable isotopes -->
+      <g fill="#e6e8ef">
+        <rect x="45" y="118" width="3" height="3"/><rect x="55" y="113" width="3" height="3"/>
+        <rect x="65" y="106" width="3" height="3"/><rect x="75" y="98" width="3" height="3"/>
+        <rect x="88" y="89" width="3" height="3"/><rect x="100" y="78" width="3" height="3"/>
+        <rect x="115" y="68" width="3" height="3"/><rect x="132" y="58" width="3" height="3"/>
+        <rect x="150" y="50" width="3" height="3"/><rect x="170" y="44" width="3" height="3"/>
+        <rect x="190" y="38" width="3" height="3"/><rect x="210" y="34" width="3" height="3"/>
+      </g>
+      <!-- β⁻ (neutron-rich) -->
+      <g fill="#66d9ef">
+        <rect x="55" y="120" width="3" height="3"/><rect x="70" y="113" width="3" height="3"/>
+        <rect x="92" y="98" width="3" height="3"/><rect x="120" y="78" width="3" height="3"/>
+        <rect x="148" y="60" width="3" height="3"/><rect x="180" y="48" width="3" height="3"/>
+      </g>
+      <!-- β⁺ (proton-rich) -->
+      <g fill="#ff9a4d">
+        <rect x="40" y="108" width="3" height="3"/><rect x="58" y="100" width="3" height="3"/>
+        <rect x="80" y="85" width="3" height="3"/><rect x="106" y="72" width="3" height="3"/>
+        <rect x="140" y="54" width="3" height="3"/>
+      </g>
+      <!-- α (heavy) -->
+      <g fill="#ffd166">
+        <rect x="220" y="38" width="4" height="4"/><rect x="232" y="34" width="4" height="4"/>
+        <rect x="242" y="30" width="4" height="4"/><rect x="250" y="26" width="4" height="4"/>
+      </g>
+      <!-- Animated highlight that jumps between four isotope squares (one per decay mode) -->
+      <rect x="0" y="0" width="7" height="7" fill="none" stroke="#ff4db8" stroke-width="1.5" rx="1">
+        <animate attributeName="x"
+          values="68; 78; 113; 248; 68"
+          keyTimes="0; 0.25; 0.5; 0.75; 1"
+          calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+        <animate attributeName="y"
+          values="111; 83; 66; 24; 111"
+          keyTimes="0; 0.25; 0.5; 0.75; 1"
+          calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+      </rect>
+      <!-- Tooltip frame (static) with cycling text content -->
+      <g transform="translate(245,90)">
+        <rect x="0" y="0" width="64" height="38" fill="#04060d" stroke="#66d9ef" stroke-width="1" rx="3"/>
+        <!-- ¹⁴C (β⁻) — visible 0–2s -->
+        <g>
+          <text x="32" y="14" fill="#66d9ef" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">¹⁴C</text>
+          <text x="32" y="25" fill="#9aa2b6" font-family="ui-monospace, monospace" font-size="8" text-anchor="middle">5730 yr</text>
+          <text x="32" y="34" fill="#9aa2b6" font-family="ui-monospace, monospace" font-size="8" text-anchor="middle">β⁻</text>
+          <animate attributeName="opacity"
+            values="1; 1; 0; 0"
+            keyTimes="0; 0.21; 0.25; 1"
+            dur="8s" repeatCount="indefinite"/>
+        </g>
+        <!-- ¹⁸F (β⁺) — visible 2–4s -->
+        <g>
+          <text x="32" y="14" fill="#ff9a4d" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">¹⁸F</text>
+          <text x="32" y="25" fill="#9aa2b6" font-family="ui-monospace, monospace" font-size="8" text-anchor="middle">110 min</text>
+          <text x="32" y="34" fill="#9aa2b6" font-family="ui-monospace, monospace" font-size="8" text-anchor="middle">β⁺</text>
+          <animate attributeName="opacity"
+            values="0; 0; 1; 1; 0; 0"
+            keyTimes="0; 0.25; 0.27; 0.46; 0.5; 1"
+            dur="8s" repeatCount="indefinite"/>
+        </g>
+        <!-- ⁵⁶Fe (stable) — visible 4–6s -->
+        <g>
+          <text x="32" y="14" fill="#e6e8ef" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">⁵⁶Fe</text>
+          <text x="32" y="25" fill="#a6e22e" font-family="ui-monospace, monospace" font-size="8" text-anchor="middle">stable</text>
+          <text x="32" y="34" fill="#9aa2b6" font-family="ui-monospace, monospace" font-size="8" text-anchor="middle">BE peak</text>
+          <animate attributeName="opacity"
+            values="0; 0; 1; 1; 0; 0"
+            keyTimes="0; 0.5; 0.52; 0.71; 0.75; 1"
+            dur="8s" repeatCount="indefinite"/>
+        </g>
+        <!-- ²³⁸U (α) — visible 6–8s -->
+        <g>
+          <text x="32" y="14" fill="#ffd166" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">²³⁸U</text>
+          <text x="32" y="25" fill="#9aa2b6" font-family="ui-monospace, monospace" font-size="8" text-anchor="middle">4.5·10⁹ yr</text>
+          <text x="32" y="34" fill="#9aa2b6" font-family="ui-monospace, monospace" font-size="8" text-anchor="middle">α</text>
+          <animate attributeName="opacity"
+            values="0; 0; 1; 1"
+            keyTimes="0; 0.75; 0.77; 1"
+            dur="8s" repeatCount="indefinite"/>
+        </g>
+      </g>
+      <text x="160" y="146" fill="#aaf0ff" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle" font-style="italic">valley of stability · N vs Z</text>
+    </svg>
+    <div class="card-body">
+      <h2>Half-Life, Reactors &amp; the Valley of Stability</h2>
+      <p>Decay vs. production — exponential die-off vs. exponential rise to saturation. Interactive reactor isotope-production simulator (⁹⁹ᵐTc, ¹³¹I, ⁶⁰Co, ²³⁹Pu) showing the buildup curve <span style="font-family: ui-monospace, monospace;">N(t) = (R/λ)(1 − e<sup>−λt</sup>)</span>. The centerpiece is a hover-able chart of the nuclides: every isotope as a square, color-coded by decay mode (stable / β⁻ / β⁺ / α), with the N=Z diagonal and the valley-of-stability ridge overlaid. Explains why the valley curves upward for heavy nuclei.</p>
       <div class="arrow">Open simulation &rarr;</div>
     </div>
   </a>

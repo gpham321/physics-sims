@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Half-Life, Reactors &amp; the Valley of Stability</title>
+<link rel="icon" type="image/jpeg" href="images/president_giuse.jpg">
+<meta property="og:title" content="Half-Life, Reactors & the Valley of Stability">
+<meta property="og:image" content="https://gpham321.github.io/physics-sim/images/president_giuse.jpg">
+<meta property="og:url" content="https://gpham321.github.io/physics-sim/half_life_reactor.html">
+<meta property="og:type" content="website">
+<script>
+MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 24px 80px;
+    background: radial-gradient(1200px 800px at 20% -10%, #1b2030 0%, #0e1016 60%);
+    color: #e6e8ef;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55; position: relative;
+  }
+  .portrait {
+    position: absolute; top: 22px; right: 28px; width: 72px; height: 72px;
+    border-radius: 50%; object-fit: cover; border: 2px solid #66d9ef;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.45); z-index: 10;
+  }
+  @media (max-width: 760px) { .portrait { width: 52px; height: 52px; top: 12px; right: 14px; } }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { font-weight: 600; letter-spacing: 0.3px; margin-bottom: 8px; }
+  h2 { margin-top: 0; color: #66d9ef; font-weight: 600; }
+  h3 { margin: 0 0 12px; color: #e6e8ef; font-weight: 600; }
+  h4 { margin: 14px 0 6px; color: #66d9ef; font-weight: 600; font-size: 16px; }
+  .lead { color: #9aa2b6; margin-top: 0; max-width: 760px; }
+  .panel {
+    background: #161924; border: 1px solid #2a2f43; border-radius: 12px;
+    padding: 20px 24px; margin: 24px 0; box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #1d2130; border: 1px solid #2a2f43; border-radius: 12px; padding: 16px 18px; }
+  canvas {
+    display: block; width: 100%;
+    background: #04060d; border: 1px solid #2a2f43; border-radius: 8px;
+  }
+  canvas.tall { height: 520px; } canvas.med { height: 320px; } canvas.short { height: 220px; }
+  .meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .meters.three { grid-template-columns: 1fr 1fr 1fr; }
+  .meters.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  @media (max-width: 760px) { .meters.four { grid-template-columns: 1fr 1fr; } }
+  .meter {
+    background: #161924; border: 1px solid #2a2f43; border-radius: 8px;
+    padding: 10px 14px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .meter-label { font-size: 11px; color: #9aa2b6; text-transform: uppercase; letter-spacing: 0.6px; }
+  .meter-val { font-family: ui-monospace, monospace; font-size: 17px; color: #66d9ef; }
+  .meter-val.good { color: #a6e22e; } .meter-val.warn { color: #ffd166; } .meter-val.bad { color: #ff5f6d; }
+  .slider-row label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-size: 14px; }
+  .slider-row input[type="range"] { width: 100%; accent-color: #66d9ef; cursor: pointer; }
+  .hint { font-size: 13px; color: #9aa2b6; margin-top: 4px; }
+  .mono { font-family: ui-monospace, monospace; color: #66d9ef; }
+  select {
+    background: #161924; border: 1px solid #2a2f43; color: #e6e8ef;
+    padding: 8px 12px; border-radius: 8px; font-family: inherit; font-size: 14px;
+    cursor: pointer; width: 100%;
+  }
+  select:focus { outline: none; border-color: #66d9ef; }
+  button.btn {
+    background: #161924; border: 1px solid #2a2f43; color: #e6e8ef;
+    padding: 8px 14px; border-radius: 7px; font-family: inherit; font-size: 13px;
+    cursor: pointer; transition: all 0.15s;
+  }
+  button.btn:hover { border-color: #66d9ef; }
+  button.btn.active { background: linear-gradient(180deg, #1b2c4a 0%, #112038 100%); border-color: #66d9ef; color: #66d9ef; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .formula-box {
+    background: rgba(102,217,239,0.06); border-left: 4px solid #66d9ef;
+    padding: 12px 16px; border-radius: 6px; margin: 12px 0;
+  }
+  .formula-box .eq { font-family: ui-monospace, monospace; font-size: 15px; display: block; margin: 4px 0; }
+  .principle-callout {
+    background: rgba(255,209,102,0.08); border-left: 4px solid #ffd166;
+    padding: 14px 18px; border-radius: 6px; margin: 16px 0;
+  }
+  .principle-callout strong { color: #ffd166; }
+  .good-callout {
+    background: rgba(166,226,46,0.06); border-left: 4px solid #a6e22e;
+    padding: 12px 16px; border-radius: 6px; margin: 12px 0;
+  }
+  .key-takeaway {
+    background: rgba(255,77,184,0.08); border: 1px solid rgba(255,77,184,0.4);
+    border-radius: 8px; padding: 14px 18px; margin: 16px 0;
+  }
+  .key-takeaway strong { color: #ff4db8; }
+  ul { margin-top: 6px; } ul li { margin-bottom: 4px; }
+  mjx-container { color: #e6e8ef !important; }
+  .legend {
+    display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: #9aa2b6;
+    font-family: ui-monospace, monospace; margin-top: 10px;
+  }
+  .legend .swatch {
+    display: inline-block; width: 14px; height: 14px; border-radius: 3px;
+    vertical-align: middle; margin-right: 6px;
+  }
+  /* Stability chart tooltip */
+  .stab-wrap { position: relative; }
+  #stabTip {
+    position: absolute; pointer-events: none; display: none;
+    background: #04060d; border: 1px solid #66d9ef; border-radius: 6px;
+    padding: 8px 12px; font-family: ui-monospace, monospace; font-size: 12px;
+    color: #e6e8ef; z-index: 20; min-width: 180px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+  }
+  #stabTip .iso-sym { font-size: 14px; color: #66d9ef; font-weight: 600; }
+  #stabTip .iso-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 2px; }
+  .ref-block {
+    background: #1d2130; border-left: 3px solid #66d9ef;
+    padding: 10px 14px; margin: 8px 0; font-size: 13.5px;
+  }
+  .ref-block .tag {
+    display: inline-block; background: rgba(102,217,239,0.15); color: #66d9ef;
+    padding: 1px 8px; border-radius: 4px; font-family: ui-monospace, monospace;
+    font-size: 11px; margin-right: 6px;
+  }
+</style>
+</head>
+<body>
+<a href="index.html"><img src="images/president_giuse.jpg" alt="President Giuse" class="portrait"></a>
+<div class="wrap">
+
+<h1>Half-Life, Reactors &amp; the Valley of Stability</h1>
+<p class="lead">Two opposite stories. <strong>Decay</strong>: a sample of unstable nuclei shrinks exponentially as they convert to something more stable — characterized by the half-life. <strong>Production</strong>: in a reactor, neutrons hammer stable nuclei into <em>un</em>stable ones, and the supply <em>grows</em> until decay catches up with production. Both stories are governed by the same exponential machinery, and both happen on the <strong>valley of stability</strong> — the curved ridge of stable isotopes that decay funnels everything toward.</p>
+
+<!-- ============================================================ -->
+<!-- 1. HALF-LIFE — the decay story                               -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>1. The decay story — half-life, mean lifetime, activity</h2>
+<p>A single unstable nucleus has a constant probability per unit time of decaying. It doesn't &ldquo;age&rdquo; — a 10,000-year-old <span class="mono">¹⁴C</span> atom is just as likely to decay in the next second as a freshly-made one. Average over a sample and you get the decay law:</p>
+
+<div class="formula-box">
+<span class="eq">\(N(t) \;=\; N_0\, e^{-\lambda t}\)</span>
+<span class="eq">\(\lambda \;=\; \dfrac{\ln 2}{t_{1/2}} \;\approx\; \dfrac{0.693}{t_{1/2}}\)</span>
+<span class="eq">\(R(t) \;\equiv\; \left|\tfrac{dN}{dt}\right| \;=\; \lambda N(t) \;=\; R_0\, e^{-\lambda t}\)</span>
+<strong>Mean lifetime</strong>: <span class="eq">\(\tau \;=\; 1/\lambda \;=\; t_{1/2}/\ln 2 \;\approx\; 1.44\, t_{1/2}\)</span>
+</div>
+
+<h4>Reading half-lives</h4>
+<ul style="font-size: 13.5px;">
+  <li>After <strong>1 half-life</strong>: 50% remains</li>
+  <li>After <strong>2 half-lives</strong>: 25% remains</li>
+  <li>After <strong>3 half-lives</strong>: 12.5%</li>
+  <li>After <strong>n half-lives</strong>: <span class="mono">N/N₀ = (½)ⁿ = 2⁻ⁿ</span></li>
+  <li>After <strong>~10 half-lives</strong>: about 0.1% — the sample is effectively gone for most practical purposes</li>
+</ul>
+
+<h4>Worked numbers — three very different isotopes</h4>
+<div class="card">
+  <table style="width: 100%; border-collapse: collapse; font-family: ui-monospace, monospace; font-size: 13px;">
+    <thead>
+      <tr style="border-bottom: 1px solid #2a2f43;">
+        <th style="text-align:left; padding: 6px 10px; color: #9aa2b6;">Isotope</th>
+        <th style="text-align:right; padding: 6px 10px; color: #9aa2b6;">t<sub>1/2</sub></th>
+        <th style="text-align:right; padding: 6px 10px; color: #9aa2b6;">λ (s⁻¹)</th>
+        <th style="text-align:right; padding: 6px 10px; color: #9aa2b6;">Activity per mole</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding: 6px 10px;">²³⁸U</td><td style="text-align:right; padding: 6px 10px;">4.47 × 10⁹ yr</td><td style="text-align:right; padding: 6px 10px;">4.92 × 10⁻¹⁸</td><td style="text-align:right; padding: 6px 10px;">3.0 × 10⁶ Bq</td></tr>
+      <tr><td style="padding: 6px 10px;">¹⁴C</td><td style="text-align:right; padding: 6px 10px;">5,730 yr</td><td style="text-align:right; padding: 6px 10px;">3.84 × 10⁻¹²</td><td style="text-align:right; padding: 6px 10px;">2.3 × 10¹² Bq</td></tr>
+      <tr><td style="padding: 6px 10px;">²¹⁴Po</td><td style="text-align:right; padding: 6px 10px;">164 µs</td><td style="text-align:right; padding: 6px 10px;">4.23 × 10³</td><td style="text-align:right; padding: 6px 10px;">2.5 × 10²⁷ Bq</td></tr>
+    </tbody>
+  </table>
+  <p class="hint" style="margin-top: 8px;">Activity per mole = λ × N<sub>A</sub>. Same number of nuclei, but the polonium is decaying ~10²¹ times faster than the uranium — short half-life, ferocious activity. Long half-life, gentle but persistent.</p>
+</div>
+
+<div class="principle-callout">
+<strong>The point your textbook keeps making.</strong> Half-life and activity are inversely related. A sample of long-half-life material (²³⁸U) is dangerous only because there's a <em>lot</em> of it and it's been around for billions of years. A sample of short-half-life material (²¹⁴Po) is dangerous because almost every atom decays right now. Same exponential math.
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 2. REACTOR PRODUCTION — the opposite story                  -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>2. The production story — building unstable isotopes in a reactor</h2>
+<p>Now flip the problem. Park a target inside a nuclear reactor's intense neutron flux. Neutrons bombard the target nuclei and convert some of them into a radioactive species via <strong>neutron capture</strong>:</p>
+
+<div class="formula-box">
+<span class="eq">\(n + {}^{A}X \;\longrightarrow\; {}^{A+1}X^* \;\longrightarrow\; {}^{A+1}X + \gamma\)</span>
+&nbsp;&nbsp;or, for some targets, the resulting nucleus is unstable and β-decays:
+<span class="eq">\(n + {}^{A}X \;\longrightarrow\; {}^{A+1}X \;\xrightarrow{\beta^-}\; {}^{\;\;\;A+1}Y\)</span>
+</div>
+
+<p>The radioactive species you're making isn't a permanent build-up — it's also decaying with its own λ. So the rate of change of the radioactive population is &ldquo;production minus decay&rdquo;:</p>
+
+<div class="formula-box">
+<strong>Buildup equation</strong>:
+<span class="eq">\(\dfrac{dN}{dt} \;=\; R \;-\; \lambda N\)</span>
+where R is the production rate (atoms/s; depends on neutron flux φ, target nuclei, and capture cross-section σ via R = N<sub>target</sub> · σ · φ).<br><br>
+<strong>Solution</strong> (starting from zero):
+<span class="eq">\(N(t) \;=\; \dfrac{R}{\lambda}\left(1 - e^{-\lambda t}\right)\)</span>
+<strong>Saturation</strong>: as <span class="mono">t → ∞</span>, decay catches up with production at <span class="mono">N_sat = R/λ</span>. The corresponding activity saturates at <span class="mono">R_sat = R</span> — exactly the production rate.
+</div>
+
+<div class="key-takeaway">
+<strong>The half-life sets your patience.</strong> Production reaches half its saturation value after one half-life, 75% after two, 87.5% after three. Leaving a target in the reactor much longer than ~5 half-lives gains you almost nothing — diminishing returns set in. <em>If you need a lot of a short-lived isotope, you can't &ldquo;stockpile&rdquo; it in a reactor; you have to use it immediately after extraction.</em>
+</div>
+
+<h4>Interactive reactor production</h4>
+<p>Set the half-life of the isotope being produced and the production rate (in &ldquo;atoms per second&rdquo;, dimensionless units), then watch the population climb to saturation. The slider for production rate is also a stand-in for neutron flux — doubling φ doubles R.</p>
+
+<div class="card">
+  <div class="slider-row">
+    <label><span>Isotope being produced</span></label>
+    <select id="rxSelect">
+      <option value="Tc99m">⁹⁹ᵐTc · t₁/₂ = 6.0 h · (PET imaging tracer)</option>
+      <option value="I131">¹³¹I · t₁/₂ = 8.0 d · (thyroid therapy)</option>
+      <option value="Mo99">⁹⁹Mo · t₁/₂ = 66 h · (parent of ⁹⁹ᵐTc)</option>
+      <option value="Co60" selected>⁶⁰Co · t₁/₂ = 5.27 yr · (industrial γ source)</option>
+      <option value="Pu239">²³⁹Pu · t₁/₂ = 24,110 yr · (bred from ²³⁸U)</option>
+      <option value="P32">³²P · t₁/₂ = 14.3 d · (medical / research)</option>
+    </select>
+  </div>
+  <div class="slider-row" style="margin-top: 12px;">
+    <label><span>Production rate R (relative units)</span><span id="rxRRead" class="mono">1.0</span></label>
+    <input type="range" id="rxR" min="0.1" max="5" step="0.05" value="1.0">
+    <div class="hint">Doubling R doubles N<sub>sat</sub>. In a real reactor, R = N<sub>target</sub> · σ · φ.</div>
+  </div>
+  <canvas id="cvReactor" class="med" style="margin-top: 14px;"></canvas>
+  <div class="meters four" style="margin-top: 10px;">
+    <div class="meter"><div class="meter-label">Saturation N<sub>sat</sub></div><div class="meter-val" id="rxNsat">— </div></div>
+    <div class="meter"><div class="meter-label">% saturated at t shown</div><div class="meter-val" id="rxPct">— </div></div>
+    <div class="meter"><div class="meter-label">Mean lifetime τ</div><div class="meter-val" id="rxTau">— </div></div>
+    <div class="meter"><div class="meter-label">Activity at saturation</div><div class="meter-val" id="rxA">— </div></div>
+  </div>
+</div>
+
+<h4>Two real examples</h4>
+<div class="grid">
+  <div class="card">
+    <h3>⁹⁹Mo → ⁹⁹ᵐTc (medical imaging)</h3>
+    <p style="font-size: 13.5px; color: #9aa2b6;">⁹⁹Mo is produced by fission of <span class="mono">²³⁵U</span> in research reactors (its parent ⁹⁹Mo half-life: 66 hr). It β-decays to <span class="mono">⁹⁹ᵐTc</span> (6.0 hr half-life), which emits a 140-keV γ used in medical imaging (SPECT scans). Because both half-lives are short, the supply chain is "milk" generators — hospitals receive a ⁹⁹Mo "cow" and extract fresh ⁹⁹ᵐTc daily as it grows in.</p>
+  </div>
+  <div class="card">
+    <h3>²³⁸U → ²³⁹Pu (breeder reactor)</h3>
+    <p style="font-size: 13.5px; color: #9aa2b6;">²³⁸U absorbs a neutron to become ²³⁹U, which quickly β-decays (23 min) to ²³⁹Np, which β-decays (2.4 days) to <span class="mono">²³⁹Pu</span>. ²³⁹Pu is fissile (like ²³⁵U), so you've effectively converted a non-fuel into a fuel. Breeder reactors are designed to produce more fissile fuel than they consume — the principle behind the once-debated &ldquo;closed&rdquo; nuclear fuel cycle.</p>
+  </div>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 3. VALLEY OF STABILITY chart                                -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>3. The valley of stability — chart of the nuclides</h2>
+<p>Plot every isotope on a grid: proton number <span class="mono">Z</span> horizontal, neutron number <span class="mono">N</span> vertical (the convention used in your Burchat notes). The white squares are <em>stable</em> isotopes — they form a curved band rising from the lower-left to the upper-right. That band is the <strong>valley of stability</strong>: the set of (Z, N) combinations where the strong force, Pauli exclusion, Coulomb repulsion, and pairing energy all balance just right.</p>
+
+<div class="card">
+  <div class="stab-wrap">
+    <canvas id="cvStab" class="tall"></canvas>
+    <div id="stabTip"></div>
+  </div>
+  <div class="legend">
+    <span><span class="swatch" style="background:#e6e8ef;"></span>stable</span>
+    <span><span class="swatch" style="background:#66d9ef;"></span>β⁻ emitter (too many neutrons)</span>
+    <span><span class="swatch" style="background:#ff9a4d;"></span>β⁺ / EC emitter (too many protons)</span>
+    <span><span class="swatch" style="background:#ffd166;"></span>α emitter (too heavy)</span>
+    <span><span class="swatch" style="background:#5a6276;"></span>N = Z line</span>
+    <span><span class="swatch" style="background:#a6e22e;"></span>valley-of-stability ridge</span>
+  </div>
+  <p class="hint" style="margin-top: 8px;">Hover any square to see the isotope's identity, decay mode, and half-life. The chart shows ~250 of the most-referenced nuclides — a curated cross-section, not every one of the ~3,300 known isotopes.</p>
+</div>
+
+<h4>Why the valley deviates from <span class="mono">N = Z</span> at high A</h4>
+<p>For light nuclei (A ≲ 40), the valley sits right on top of the diagonal — stable nuclei have N ≈ Z. <span class="mono">¹²C</span>, <span class="mono">¹⁶O</span>, <span class="mono">⁴⁰Ca</span> all have equal numbers of protons and neutrons. But starting around <span class="mono">⁴⁰Ca</span> the valley curves <em>upward</em>: it always sits above the N = Z line, and the gap grows with A. Uranium-238 has 92 protons but 146 neutrons — N/Z ≈ 1.59.</p>
+
+<div class="formula-box">
+<strong>Why?</strong> Compare two forces:
+<ul style="margin: 8px 0;">
+  <li><strong>Strong force</strong> is short-range and saturates — each nucleon only bonds to its nearest neighbors. Total strong-force binding ≈ A · 8 MeV (roughly constant per nucleon).</li>
+  <li><strong>Coulomb repulsion</strong> is long-range — every proton repels every other proton. Total Coulomb energy ~ Z(Z−1) / A<sup>1/3</sup>, growing fast with Z.</li>
+</ul>
+For heavy nuclei the Coulomb repulsion would dominate if you kept N = Z. Adding <em>extra neutrons</em> dilutes the Coulomb cost (more strong force, no extra electrical repulsion) and pushes the valley above the N = Z line. The cost of those extra neutrons is the <em>asymmetry energy</em> (from Pauli exclusion: you have to put extra n's in higher levels). The valley sits where the asymmetry cost balances the Coulomb relief — that's its curvature.
+</div>
+
+<div class="principle-callout">
+<strong>How decays funnel toward the valley.</strong>
+<ul>
+  <li>Above the valley (too few neutrons, &ldquo;proton-rich&rdquo;) → <strong>β⁺</strong> or <strong>EC</strong> turns a p into an n, dropping Z by 1 and rising N by 1. Moves down-and-right on the chart, toward the valley.</li>
+  <li>Below the valley (too many neutrons, &ldquo;neutron-rich&rdquo;) → <strong>β⁻</strong> turns an n into a p, raising Z by 1 and dropping N by 1. Moves up-and-left, toward the valley.</li>
+  <li>Above Z ≈ 82 (no stable isotopes exist) → mostly <strong>α</strong> decay, knocking off (2p, 2n) at once. Decay chains zigzag through β decays as the daughter falls back toward the valley.</li>
+</ul>
+That's why this is a <em>valley</em>: every direction in (Z, N) leads back toward the bottom.
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 4. REFERENCES                                                -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>4. References</h2>
+
+<div class="ref-block">
+  <span class="tag">Burchat §18</span> <strong>Q-value, EC, γ, Exponential Decay, Mean Lifetime, Half-life.</strong>
+  Where the decay law is derived. The activity-vs-half-life numerical examples come straight out of these notes.
+</div>
+<div class="ref-block">
+  <span class="tag">Burchat §20</span> <strong>Nuclear Reactors.</strong>
+  Where neutron-capture production is set up. The breeder reactor section is the direct match for the ²³⁸U → ²³⁹Pu pathway.
+</div>
+<div class="ref-block">
+  <span class="tag">UPv3 §10.3</span> <strong>Radioactive Decay.</strong>
+  Calculus-based derivation of N(t) = N₀ e<sup>−λt</sup> and the half-life relation.
+</div>
+<div class="ref-block">
+  <span class="tag">CP2e §31.5</span> <strong>Half-Life and Activity.</strong>
+  The workhorse algebra-level treatment with lots of dating and dosimetry examples.
+</div>
+<div class="ref-block">
+  <span class="tag">UPv3 Fig 10.4</span> <strong>Chart of the nuclides.</strong>
+  The textbook version of the valley-of-stability chart above. Less interactive but covers more nuclides.
+</div>
+
+<h3 style="margin-top: 18px;">Data sources for the chart</h3>
+<p style="font-size: 13.5px; color: #9aa2b6;">The isotope dataset (masses, half-lives, decay modes) is drawn from publicly available nuclear-data references — the IAEA's NUBASE 2020 evaluation, the AME 2020 atomic mass evaluation, and CIAAW abundance tables. These are the same primary sources that every textbook appendix is built from.</p>
+
+<h3 style="margin-top: 18px;">Companion pages</h3>
+<ul>
+  <li><a href="nuclear_decay.html" style="color: #66d9ef;">Nuclear Decay — α, β, γ</a> — the decay modes whose Q-values you can read off the chart.</li>
+  <li><a href="fission_fusion.html" style="color: #66d9ef;">Fission &amp; Fusion</a> — where the chain reaction concept lives. Includes the BE/nucleon curve and the chain reaction simulator.</li>
+</ul>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCRIPT                                                       -->
+<!-- ============================================================ -->
+<script>
+function setupHiDPI(canvas) {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width  = Math.round(rect.width  * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: rect.width, h: rect.height };
+}
+
+//===========================================================
+// 2. Reactor production simulator
+//===========================================================
+const rxIsos = {
+  Tc99m:{ name: '⁹⁹ᵐTc', t12: 6.0/24, unit: 'days', t12h: 6.0 },
+  I131: { name: '¹³¹I',  t12: 8.025, unit: 'days', t12h: 192.6 },
+  Mo99: { name: '⁹⁹Mo',  t12: 66/24, unit: 'days', t12h: 66 },
+  Co60: { name: '⁶⁰Co',  t12: 5.27 * 365.25, unit: 'days', t12h: 5.27*365.25*24 },
+  Pu239:{ name: '²³⁹Pu', t12: 24110 * 365.25, unit: 'days', t12h: 24110*365.25*24 },
+  P32:  { name: '³²P',   t12: 14.28, unit: 'days', t12h: 14.28*24 },
+};
+const rxR = document.getElementById('rxR');
+const rxRRead = document.getElementById('rxRRead');
+const rxSelect = document.getElementById('rxSelect');
+function updateReactor() {
+  const iso = rxIsos[rxSelect.value];
+  const R = parseFloat(rxR.value);
+  rxRRead.textContent = R.toFixed(2);
+  const lam = Math.log(2) / iso.t12;
+  const Nsat = R / lam;
+  // Show fraction at 3 half-lives for the "% saturated" meter
+  const tShown = 3 * iso.t12;
+  const pct = (1 - Math.exp(-lam * tShown)) * 100;
+  document.getElementById('rxNsat').textContent = Nsat.toExponential(2);
+  document.getElementById('rxPct').textContent = pct.toFixed(1) + '% (at 3 t₁/₂)';
+  document.getElementById('rxTau').textContent = (iso.t12 / Math.log(2)).toFixed(2) + ' ' + iso.unit;
+  document.getElementById('rxA').textContent = R.toFixed(2) + ' (R itself)';
+  drawReactor(iso, R);
+}
+function drawReactor(iso, R) {
+  const cv = document.getElementById('cvReactor');
+  const { ctx, w, h } = setupHiDPI(cv);
+  ctx.clearRect(0, 0, w, h);
+  const padL = 64, padR = 30, padT = 22, padB = 38;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const lam = Math.log(2) / iso.t12;
+  const Nsat = R / lam;
+  const tMax = 6 * iso.t12;
+  // Fixed y-axis: scale to R = 5 (the slider max) so changing R visibly
+  // shifts both the saturation line and the curve.
+  const Rmax = 5.0;
+  const Nmax = Rmax / lam;
+  const yMax = Nmax * 1.10;
+  const xOfT = t => padL + plotW * t / tMax;
+  const yOfN = N => padT + plotH - plotH * N / yMax;
+  ctx.strokeStyle = '#2a2f43';
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+  ctx.lineTo(padL + plotW, padT + plotH);
+  ctx.stroke();
+  // y ticks: 5 evenly-spaced gridlines as fractions of N_sat at R = R_max
+  ctx.fillStyle = '#9aa2b6';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.textAlign = 'right';
+  for (let i = 0; i <= 5; i++) {
+    const Nval = Nmax * i / 5;
+    const y = yOfN(Nval);
+    // Label as multiples of (1/λ) — clean "1·R/λ", "2·R/λ", ... isn't quite
+    // right because the unit is fixed, not per-R. Just show 0..5 in units
+    // of 1/λ (which is τ = mean lifetime).
+    const label = (i === 0) ? '0' : i + '·(1/λ)';
+    ctx.fillText(label, padL - 6, y + 4);
+    ctx.strokeStyle = '#1c2031';
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+  }
+  // x ticks (in half-lives)
+  ctx.textAlign = 'center';
+  for (let k = 0; k <= 6; k++) {
+    const t = k * iso.t12;
+    const x = xOfT(t);
+    ctx.fillText(k + ' t₁/₂', x, padT + plotH + 14);
+    ctx.strokeStyle = '#1c2031';
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
+  }
+  ctx.fillStyle = '#7a8095';
+  ctx.fillText('time (units of one half-life)', padL + plotW/2, padT + plotH + 30);
+  ctx.save();
+  ctx.translate(14, padT + plotH/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText('Population N(t)  [units of 1/λ]', 0, 0);
+  ctx.restore();
+  // Saturation line (moves visibly with R now)
+  ctx.strokeStyle = '#a6e22e';
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  ctx.moveTo(padL, yOfN(Nsat));
+  ctx.lineTo(padL + plotW, yOfN(Nsat));
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#a6e22e';
+  ctx.textAlign = 'left';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.fillText('N_sat = R/λ = ' + R.toFixed(2) + '·(1/λ)', padL + 8, yOfN(Nsat) - 6);
+  // The buildup curve
+  ctx.strokeStyle = '#66d9ef';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i <= 200; i++) {
+    const t = tMax * i / 200;
+    const N = (R / lam) * (1 - Math.exp(-lam * t));
+    const x = xOfT(t), y = yOfN(N);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  // Equation label (top-center, doesn't overlap the saturation line text)
+  ctx.fillStyle = '#66d9ef';
+  ctx.font = '12px ui-monospace, monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('N(t) = (R/λ)(1 − e^(−λt))', padL + plotW * 0.5, padT + 16);
+}
+rxR.addEventListener('input', updateReactor);
+rxSelect.addEventListener('change', updateReactor);
+updateReactor();
+
+//===========================================================
+// 3. Valley of stability chart
+//===========================================================
+// Curated isotope dataset: ~230 isotopes — all stable up through Z=30,
+// representative stables for Z=31-83, and selected radioactive species.
+// Each: [Z, N, symbol, t12 (years; null=stable), decay_type]
+const stab = [];
+const _add = (Z, N, sym, t12y, type) => stab.push({Z, N, A: Z+N, sym, t12y, type});
+// Most stable & important radioactive isotopes (data from NUBASE/AME public)
+// type codes: 's'=stable, 'b-' = β⁻, 'b+' = β⁺/EC, 'a' = α, 'sf' = spontaneous fission
+// (Curated subset of ~250 isotopes; many radioactive ones omitted)
+// Z=1 H
+_add(1,0,'H',null,'s'); _add(1,1,'H',null,'s'); _add(1,2,'H',12.32,'b-');
+// Z=2 He
+_add(2,1,'He',null,'s'); _add(2,2,'He',null,'s'); _add(2,4,'He',0.119/365e9,'b-');
+// Z=3 Li
+_add(3,3,'Li',null,'s'); _add(3,4,'Li',null,'s');
+// Z=4 Be
+_add(4,3,'Be',53.22/365,'b+'); _add(4,5,'Be',null,'s'); _add(4,6,'Be',1.39e6,'b-');
+// Z=5 B
+_add(5,5,'B',null,'s'); _add(5,6,'B',null,'s');
+// Z=6 C
+_add(6,5,'C',20.36/(60*24*365),'b+'); _add(6,6,'C',null,'s'); _add(6,7,'C',null,'s'); _add(6,8,'C',5730,'b-');
+// Z=7 N
+_add(7,6,'N',9.965/(60*24*365),'b+'); _add(7,7,'N',null,'s'); _add(7,8,'N',null,'s');
+// Z=8 O
+_add(8,7,'O',122.24/(365*24*3600),'b+'); _add(8,8,'O',null,'s'); _add(8,9,'O',null,'s'); _add(8,10,'O',null,'s');
+// Z=9 F
+_add(9,9,'F',null,'s'); _add(9,10,'F',109.77/(60*24*365),'b+');
+// Z=10 Ne
+_add(10,10,'Ne',null,'s'); _add(10,11,'Ne',null,'s'); _add(10,12,'Ne',null,'s');
+// Z=11 Na
+_add(11,11,'Na',null,'s'); _add(11,12,'Na',2.602,'b+'); _add(11,13,'Na',14.96/(24*365),'b-');
+// Z=12 Mg
+_add(12,12,'Mg',null,'s'); _add(12,13,'Mg',null,'s'); _add(12,14,'Mg',null,'s');
+// Z=13 Al
+_add(13,14,'Al',null,'s'); _add(13,15,'Al',7.17e5,'b+');
+// Z=14 Si
+_add(14,14,'Si',null,'s'); _add(14,15,'Si',null,'s'); _add(14,16,'Si',null,'s'); _add(14,18,'Si',150,'b-');
+// Z=15 P
+_add(15,16,'P',null,'s'); _add(15,17,'P',14.268/365,'b-'); _add(15,18,'P',25.35/365,'b-');
+// Z=16 S
+_add(16,16,'S',null,'s'); _add(16,17,'S',null,'s'); _add(16,18,'S',null,'s'); _add(16,19,'S',87.51/365,'b-'); _add(16,20,'S',null,'s');
+// Z=17 Cl
+_add(17,18,'Cl',null,'s'); _add(17,19,'Cl',3.01e5,'b-'); _add(17,20,'Cl',null,'s');
+// Z=18 Ar
+_add(18,18,'Ar',null,'s'); _add(18,19,'Ar',269,'b-'); _add(18,20,'Ar',null,'s'); _add(18,22,'Ar',null,'s');
+// Z=19 K
+_add(19,20,'K',null,'s'); _add(19,21,'K',1.248e9,'b-'); _add(19,22,'K',null,'s');
+// Z=20 Ca
+_add(20,20,'Ca',null,'s'); _add(20,22,'Ca',null,'s'); _add(20,23,'Ca',null,'s'); _add(20,24,'Ca',null,'s'); _add(20,25,'Ca',1.03e5,'b-'); _add(20,26,'Ca',null,'s'); _add(20,28,'Ca',null,'s');
+// Z=21 Sc — only 1 stable
+_add(21,24,'Sc',null,'s');
+// Z=22 Ti
+_add(22,24,'Ti',null,'s'); _add(22,25,'Ti',null,'s'); _add(22,26,'Ti',null,'s'); _add(22,27,'Ti',null,'s'); _add(22,28,'Ti',null,'s');
+// Z=23 V
+_add(23,27,'V',null,'s'); _add(23,28,'V',null,'s');
+// Z=24 Cr
+_add(24,26,'Cr',null,'s'); _add(24,28,'Cr',null,'s'); _add(24,29,'Cr',null,'s'); _add(24,30,'Cr',null,'s'); _add(24,27,'Cr',27.7/365,'b+');
+// Z=25 Mn
+_add(25,30,'Mn',null,'s'); _add(25,29,'Mn',2.737,'b+');
+// Z=26 Fe
+_add(26,28,'Fe',null,'s'); _add(26,29,'Fe',2.737,'b+'); _add(26,30,'Fe',null,'s'); _add(26,31,'Fe',null,'s'); _add(26,33,'Fe',null,'s');
+// Z=27 Co
+_add(27,32,'Co',null,'s'); _add(27,33,'Co',5.27,'b-');
+// Z=28 Ni
+_add(28,30,'Ni',null,'s'); _add(28,32,'Ni',null,'s'); _add(28,33,'Ni',null,'s'); _add(28,34,'Ni',null,'s'); _add(28,36,'Ni',null,'s'); _add(28,35,'Ni',101.2,'b-');
+// Z=29 Cu
+_add(29,34,'Cu',null,'s'); _add(29,36,'Cu',null,'s'); _add(29,35,'Cu',12.7/(24*365),'b-');
+// Z=30 Zn
+_add(30,34,'Zn',null,'s'); _add(30,36,'Zn',null,'s'); _add(30,37,'Zn',null,'s'); _add(30,38,'Zn',null,'s'); _add(30,40,'Zn',null,'s');
+// Z=31-40 — representative samples
+_add(31,38,'Ga',null,'s'); _add(31,40,'Ga',null,'s');
+_add(32,40,'Ge',null,'s'); _add(32,41,'Ge',null,'s'); _add(32,42,'Ge',null,'s'); _add(32,44,'Ge',null,'s'); _add(32,38,'Ge',270.95/365,'b+');
+_add(33,42,'As',null,'s');
+_add(34,40,'Se',null,'s'); _add(34,42,'Se',null,'s'); _add(34,43,'Se',null,'s'); _add(34,44,'Se',null,'s'); _add(34,46,'Se',null,'s');
+_add(35,44,'Br',null,'s'); _add(35,46,'Br',null,'s');
+_add(36,42,'Kr',null,'s'); _add(36,44,'Kr',null,'s'); _add(36,46,'Kr',null,'s'); _add(36,47,'Kr',null,'s'); _add(36,48,'Kr',null,'s'); _add(36,50,'Kr',null,'s'); _add(36,49,'Kr',10.76,'b-');
+_add(37,48,'Rb',null,'s'); _add(37,50,'Rb',4.81e10,'b-');
+_add(38,46,'Sr',null,'s'); _add(38,48,'Sr',null,'s'); _add(38,49,'Sr',null,'s'); _add(38,50,'Sr',null,'s'); _add(38,52,'Sr',28.79,'b-');
+_add(39,50,'Y',null,'s'); _add(39,51,'Y',64.05/(24*365),'b-');
+_add(40,50,'Zr',null,'s'); _add(40,51,'Zr',null,'s'); _add(40,52,'Zr',null,'s'); _add(40,54,'Zr',1.5e6,'b-'); _add(40,56,'Zr',null,'s');
+// Z=41-50
+_add(41,52,'Nb',null,'s'); _add(41,53,'Nb',3.47e7,'b-');
+_add(42,50,'Mo',null,'s'); _add(42,52,'Mo',null,'s'); _add(42,53,'Mo',null,'s'); _add(42,54,'Mo',null,'s'); _add(42,55,'Mo',null,'s'); _add(42,56,'Mo',null,'s'); _add(42,57,'Mo',65.94/(24*365),'b-');
+_add(43,55,'Tc',2.1e5,'b-'); _add(43,56,'Tc',6.01/(24*365),'b-');
+_add(44,52,'Ru',null,'s'); _add(44,54,'Ru',null,'s'); _add(44,55,'Ru',null,'s'); _add(44,56,'Ru',null,'s'); _add(44,57,'Ru',null,'s'); _add(44,58,'Ru',null,'s'); _add(44,60,'Ru',null,'s');
+_add(45,58,'Rh',null,'s');
+_add(46,56,'Pd',null,'s'); _add(46,59,'Pd',null,'s'); _add(46,60,'Pd',null,'s'); _add(46,62,'Pd',null,'s');
+_add(47,60,'Ag',null,'s'); _add(47,62,'Ag',null,'s');
+_add(48,58,'Cd',null,'s'); _add(48,60,'Cd',null,'s'); _add(48,62,'Cd',null,'s'); _add(48,64,'Cd',null,'s'); _add(48,66,'Cd',null,'s');
+_add(49,64,'In',null,'s'); _add(49,66,'In',4.41e14,'b-');
+_add(50,62,'Sn',null,'s'); _add(50,64,'Sn',null,'s'); _add(50,66,'Sn',null,'s'); _add(50,68,'Sn',null,'s'); _add(50,70,'Sn',null,'s'); _add(50,72,'Sn',null,'s');
+// Z=51-60
+_add(51,70,'Sb',null,'s'); _add(51,72,'Sb',null,'s');
+_add(52,68,'Te',null,'s'); _add(52,70,'Te',null,'s'); _add(52,73,'Te',null,'s'); _add(52,76,'Te',null,'s');
+_add(53,74,'I',null,'s'); _add(53,78,'I',8.025/365,'b-'); _add(53,80,'I',1.57e7,'b-');
+_add(54,74,'Xe',null,'s'); _add(54,76,'Xe',null,'s'); _add(54,78,'Xe',null,'s'); _add(54,80,'Xe',null,'s'); _add(54,82,'Xe',null,'s');
+_add(55,78,'Cs',null,'s'); _add(55,82,'Cs',30.05,'b-');
+_add(56,74,'Ba',null,'s'); _add(56,76,'Ba',null,'s'); _add(56,78,'Ba',null,'s'); _add(56,80,'Ba',null,'s'); _add(56,82,'Ba',null,'s');
+_add(57,82,'La',null,'s');
+_add(58,78,'Ce',null,'s'); _add(58,80,'Ce',null,'s'); _add(58,82,'Ce',null,'s'); _add(58,84,'Ce',null,'s');
+_add(59,82,'Pr',null,'s');
+_add(60,82,'Nd',null,'s'); _add(60,84,'Nd',null,'s'); _add(60,85,'Nd',null,'s'); _add(60,86,'Nd',null,'s');
+// Z=61-70
+_add(61,84,'Pm',17.7,'b-');
+_add(62,82,'Sm',null,'s'); _add(62,87,'Sm',null,'s'); _add(62,90,'Sm',null,'s'); _add(62,86,'Sm',1.06e11,'a');
+_add(63,89,'Eu',null,'s');
+_add(64,88,'Gd',null,'s'); _add(64,90,'Gd',null,'s'); _add(64,92,'Gd',null,'s'); _add(64,94,'Gd',null,'s');
+_add(65,94,'Tb',null,'s');
+_add(66,94,'Dy',null,'s'); _add(66,96,'Dy',null,'s'); _add(66,97,'Dy',null,'s');
+_add(67,98,'Ho',null,'s');
+_add(68,96,'Er',null,'s'); _add(68,98,'Er',null,'s'); _add(68,99,'Er',null,'s'); _add(68,100,'Er',null,'s');
+// Z=71-82
+_add(70,102,'Yb',null,'s'); _add(70,104,'Yb',null,'s'); _add(72,106,'Hf',null,'s'); _add(74,108,'W',null,'s');
+_add(75,112,'Re',4.12e10,'b-');
+_add(78,116,'Pt',null,'s'); _add(79,118,'Au',null,'s');
+_add(80,116,'Hg',null,'s'); _add(80,118,'Hg',null,'s'); _add(80,120,'Hg',null,'s'); _add(80,122,'Hg',null,'s');
+_add(82,124,'Pb',null,'s'); _add(82,125,'Pb',null,'s'); _add(82,126,'Pb',null,'s');
+// Z=83-92 — all radioactive
+_add(83,126,'Bi',2.01e19,'a');
+_add(84,124,'Po',0.299/(365*24*3600),'a'); _add(84,126,'Po',138.4/365,'a');
+_add(86,136,'Rn',3.82/365,'a');
+_add(88,138,'Ra',1600,'a');
+_add(89,138,'Ac',21.77,'b-');
+_add(90,140,'Th',1.405e10,'a'); _add(90,142,'Th',24.10/(365),'b-'); _add(90,143,'Th',7.34e4,'a');
+_add(91,140,'Pa',32760,'a');
+_add(92,143,'U',7.04e8,'a'); _add(92,146,'U',4.468e9,'a');
+_add(93,144,'Np',2.144e6,'a');
+_add(94,145,'Pu',2.41e4,'a'); _add(94,146,'Pu',6564,'a');
+_add(95,146,'Am',432.6,'a');
+
+const cvStab = document.getElementById('cvStab');
+const stabTip = document.getElementById('stabTip');
+
+// Build a fast (Z,N) → entry lookup
+const stabIdx = new Map();
+stab.forEach(d => stabIdx.set(d.Z*1000 + d.N, d));
+
+let stabHover = null;
+// Axes: Z on x (horizontal), N on y (vertical) — Burchat / chart-of-nuclides convention
+const STAB_PAD = { L: 56, R: 16, T: 22, B: 40 };
+const STAB_MAX = { N: 150, Z: 100 };
+function drawStab() {
+  const { ctx, w, h } = setupHiDPI(cvStab);
+  ctx.clearRect(0, 0, w, h);
+  const padL = STAB_PAD.L, padR = STAB_PAD.R, padT = STAB_PAD.T, padB = STAB_PAD.B;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const Nmax = STAB_MAX.N, Zmax = STAB_MAX.Z;
+  const xOfZ = z => padL + plotW * z / Zmax;
+  const yOfN = n => padT + plotH - plotH * n / Nmax;
+  // Axes
+  ctx.strokeStyle = '#2a2f43';
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+  ctx.lineTo(padL + plotW, padT + plotH);
+  ctx.stroke();
+  ctx.fillStyle = '#9aa2b6';
+  ctx.font = '11px ui-monospace, monospace';
+  // y-axis (N) tick labels on left
+  ctx.textAlign = 'right';
+  for (let n = 0; n <= Nmax; n += 20) {
+    const y = yOfN(n);
+    ctx.fillText(n.toString(), padL - 6, y + 4);
+  }
+  // x-axis (Z) tick labels along bottom
+  ctx.textAlign = 'center';
+  for (let z = 0; z <= Zmax; z += 20) {
+    const x = xOfZ(z);
+    ctx.fillText(z.toString(), x, padT + plotH + 14);
+  }
+  ctx.fillStyle = '#7a8095';
+  ctx.fillText('Proton number Z', padL + plotW/2, padT + plotH + 30);
+  ctx.save();
+  ctx.translate(14, padT + plotH/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText('Neutron number N', 0, 0);
+  ctx.restore();
+  // N = Z diagonal — with N on y and Z on x, this is the y = x line from (0,0)
+  ctx.strokeStyle = '#5a6276';
+  ctx.lineWidth = 1.2;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath();
+  ctx.moveTo(xOfZ(0), yOfN(0));
+  const NeqZmax = Math.min(Nmax, Zmax);
+  ctx.lineTo(xOfZ(NeqZmax), yOfN(NeqZmax));
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#7a8095';
+  ctx.font = '10px ui-monospace, monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('N = Z', xOfZ(NeqZmax) + 4, yOfN(NeqZmax) - 4);
+  // Stability ridge — empirical Z_β(A) ≈ A / (1.98 + 0.0155 A^(2/3))
+  // Heavy nuclei sit ABOVE the N = Z line (N > Z, so y > x)
+  ctx.strokeStyle = '#a6e22e';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  let first = true;
+  for (let A = 4; A <= 260; A += 2) {
+    const Z = A / (1.98 + 0.0155 * Math.pow(A, 2/3));
+    const N = A - Z;
+    if (N > Nmax || Z > Zmax) continue;
+    const x = xOfZ(Z), y = yOfN(N);
+    if (first) { ctx.moveTo(x, y); first = false; }
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  // Isotope squares
+  const sqW = Math.max(2, plotW / Zmax * 0.85);
+  const sqH = Math.max(2, plotH / Nmax * 0.85);
+  for (const d of stab) {
+    const x = xOfZ(d.Z) - sqW/2;
+    const y = yOfN(d.N) - sqH/2;
+    let color;
+    switch (d.type) {
+      case 's':  color = '#e6e8ef'; break;
+      case 'b-': color = '#66d9ef'; break;
+      case 'b+': color = '#ff9a4d'; break;
+      case 'a':  color = '#ffd166'; break;
+      default:   color = '#9aa2b6';
+    }
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, sqW, sqH);
+  }
+  // Highlight hovered
+  if (stabHover) {
+    const x = xOfZ(stabHover.Z) - sqW/2;
+    const y = yOfN(stabHover.N) - sqH/2;
+    ctx.strokeStyle = '#ff4db8';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x - 1, y - 1, sqW + 2, sqH + 2);
+  }
+}
+drawStab();
+
+// Mouse hover handler
+function formatHL(t12y) {
+  if (t12y === null) return 'stable';
+  if (t12y > 1e6) return (t12y).toExponential(2) + ' yr';
+  if (t12y > 1) return t12y.toFixed(2) + ' yr';
+  const d = t12y * 365.25;
+  if (d > 1) return d.toFixed(2) + ' days';
+  const h = d * 24;
+  if (h > 1) return h.toFixed(2) + ' h';
+  const m = h * 60;
+  if (m > 1) return m.toFixed(2) + ' min';
+  return (m * 60).toFixed(2) + ' s';
+}
+function decayLabel(t) {
+  switch (t) {
+    case 's': return 'stable';
+    case 'b-': return 'β⁻ decay';
+    case 'b+': return 'β⁺ / EC';
+    case 'a': return 'α decay';
+    default: return t;
+  }
+}
+cvStab.addEventListener('mousemove', (e) => {
+  const rect = cvStab.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  const padL = STAB_PAD.L, padR = STAB_PAD.R, padT = STAB_PAD.T, padB = STAB_PAD.B;
+  const plotW = rect.width - padL - padR, plotH = rect.height - padT - padB;
+  const Nmax = STAB_MAX.N, Zmax = STAB_MAX.Z;
+  // Inverse mapping: Z from x, N from y
+  const Z = Math.round((x - padL) / plotW * Zmax);
+  const N = Math.round((1 - (y - padT) / plotH) * Nmax);
+  const found = stabIdx.get(Z*1000 + N);
+  if (found && found !== stabHover) {
+    stabHover = found;
+    drawStab();
+    stabTip.style.display = 'block';
+    stabTip.style.left = (x + 14) + 'px';
+    stabTip.style.top = (y + 8) + 'px';
+    stabTip.innerHTML =
+      '<div class="iso-sym">' + found.A + found.sym + '</div>'
+      + '<div class="iso-row"><span>Z:</span><span>' + found.Z + '</span></div>'
+      + '<div class="iso-row"><span>N:</span><span>' + found.N + '</span></div>'
+      + '<div class="iso-row"><span>A:</span><span>' + found.A + '</span></div>'
+      + '<div class="iso-row"><span>Mode:</span><span>' + decayLabel(found.type) + '</span></div>'
+      + '<div class="iso-row"><span>t₁/₂:</span><span>' + formatHL(found.t12y) + '</span></div>';
+  } else if (!found && stabHover) {
+    stabHover = null;
+    drawStab();
+    stabTip.style.display = 'none';
+  } else if (found) {
+    // Re-position tooltip even if same isotope
+    stabTip.style.left = (x + 14) + 'px';
+    stabTip.style.top = (y + 8) + 'px';
+  }
+});
+cvStab.addEventListener('mouseleave', () => {
+  stabHover = null;
+  stabTip.style.display = 'none';
+  drawStab();
+});
+
+window.addEventListener('resize', () => {
+  const iso = rxIsos[rxSelect.value];
+  drawReactor(iso, parseFloat(rxR.value));
+  drawStab();
+});
+</script>
+
+</div>
+</body>
+</html>

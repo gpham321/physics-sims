@@ -320,6 +320,50 @@ MathJax = {
 <div class="good-callout">
 <strong>Which force drives which decay?</strong> α decay = strong &amp; electromagnetic (the α tunnels out through the Coulomb barrier). β decay = <em>weak</em> (only the weak interaction can change a quark's flavor). γ decay = electromagnetic (a charged-system rearrangement emits a photon). Gravity doesn't play any role at the nuclear scale.
 </div>
+
+<h3 style="margin-top: 24px;">1b. Worked example — checking endothermic vs. exothermic</h3>
+<p>Every decay you write down should be checked for energy balance before you trust it. The Q-value tells you everything: positive means the reaction releases energy and can happen spontaneously; negative means it can't go without an external energy source.</p>
+
+<div class="formula-box">
+<strong>The recipe.</strong>
+<ol style="margin: 6px 0 6px 18px;">
+  <li>Look up the <strong>neutral-atomic mass</strong> of each side (in u) from a table of isotopes.</li>
+  <li>Take the <strong>mass difference</strong> &nbsp;Δm = M<sub>initial</sub> − M<sub>final</sub>.</li>
+  <li>Multiply by <span class="mono">931.494 MeV/u</span> to get Q in MeV.</li>
+  <li>Check sign:<br>
+   &nbsp;&nbsp;&nbsp; <strong>Q &gt; 0 → exothermic</strong> (mass goes <em>down</em>, energy comes out as KE of products). Spontaneous decay is possible.<br>
+   &nbsp;&nbsp;&nbsp; <strong>Q &lt; 0 → endothermic</strong> (mass goes <em>up</em>; you'd need to supply external energy to drive it). No spontaneous decay.
+  </li>
+</ol>
+</div>
+
+<h4>Example 1: <span class="mono">²²⁶Ra → ²²²Rn + α</span> &nbsp; (a famous α decay)</h4>
+<div class="card">
+<table style="width: 100%; border-collapse: collapse; font-family: ui-monospace, monospace; font-size: 13.5px;">
+<tr><td style="padding: 4px 12px;">M(²²⁶Ra)</td><td style="text-align: right; padding: 4px 12px; color: #66d9ef;">226.025410 u</td></tr>
+<tr><td style="padding: 4px 12px;">M(²²²Rn)</td><td style="text-align: right; padding: 4px 12px; color: #66d9ef;">222.017576 u</td></tr>
+<tr><td style="padding: 4px 12px;">M(⁴He)</td><td style="text-align: right; padding: 4px 12px; color: #66d9ef;">4.002602 u</td></tr>
+<tr style="border-top: 1px solid #2a2f43;"><td style="padding: 4px 12px;"><strong>Δm = M(²²⁶Ra) − [M(²²²Rn) + M(⁴He)]</strong></td><td style="text-align: right; padding: 4px 12px; color: #a6e22e;"><strong>+0.005232 u</strong></td></tr>
+<tr><td style="padding: 4px 12px;"><strong>Q = Δm × 931.494 MeV/u</strong></td><td style="text-align: right; padding: 4px 12px; color: #a6e22e;"><strong>+4.87 MeV</strong></td></tr>
+</table>
+<p class="hint" style="margin-top: 10px;">Q &gt; 0 → <strong>exothermic</strong>. The decay proceeds spontaneously, and the 4.87 MeV is partitioned between the α (most of it) and the recoiling ²²²Rn nucleus. This matches the textbook value to within rounding.</p>
+</div>
+
+<h4>Example 2: trying to make <span class="mono">⁵⁶Fe</span> α-decay</h4>
+<div class="card">
+<table style="width: 100%; border-collapse: collapse; font-family: ui-monospace, monospace; font-size: 13.5px;">
+<tr><td style="padding: 4px 12px;">M(⁵⁶Fe)</td><td style="text-align: right; padding: 4px 12px; color: #66d9ef;">55.934936 u</td></tr>
+<tr><td style="padding: 4px 12px;">M(⁵²Cr)</td><td style="text-align: right; padding: 4px 12px; color: #66d9ef;">51.940506 u</td></tr>
+<tr><td style="padding: 4px 12px;">M(⁴He)</td><td style="text-align: right; padding: 4px 12px; color: #66d9ef;">4.002602 u</td></tr>
+<tr style="border-top: 1px solid #2a2f43;"><td style="padding: 4px 12px;"><strong>Δm = M(⁵⁶Fe) − [M(⁵²Cr) + M(⁴He)]</strong></td><td style="text-align: right; padding: 4px 12px; color: #ff5f6d;"><strong>−0.008172 u</strong></td></tr>
+<tr><td style="padding: 4px 12px;"><strong>Q = Δm × 931.494 MeV/u</strong></td><td style="text-align: right; padding: 4px 12px; color: #ff5f6d;"><strong>−7.61 MeV</strong></td></tr>
+</table>
+<p class="hint" style="margin-top: 10px;">Q &lt; 0 → <strong>endothermic</strong>. ⁵⁶Fe sits right at the peak of the BE/nucleon curve — it's the most tightly-bound nucleus per nucleon. Trying to break it up <em>costs</em> energy. That's why ⁵⁶Fe is observationally stable: every &ldquo;downhill&rdquo; rearrangement is actually uphill in energy. This is the same reason iron piles up in the ash of dying stars and seeds the cosmic abundance peak around it.</p>
+</div>
+
+<div class="key-takeaway">
+<strong>The general pattern.</strong> The Q-value sign tells you which side of the BE/nucleon curve the reaction is on. For α decay, the parent must be heavier per nucleon than the sum of products. For β decay, the parent and daughter masses differ by less than the rest-energy budget of the leptons being created. Whenever a calculation gives Q &lt; 0, the decay simply doesn't happen — no matter how natural the equation looks on paper.
+</div>
 </div>
 
 <!-- ============================================================ -->
@@ -699,6 +743,17 @@ For a heavy parent <span class="mono">m_D ≫ m_α</span>, so the alpha carries 
 <div class="good-callout">
 <strong>Why ¹⁴C is so well-suited for archaeology.</strong> Its half-life (5,730 yr) is just right for dating organic material from the past ~50,000 years — long enough to span the bronze age, short enough that 5–10 half-lives gives an exponentially-decreasing signal you can measure with current sensitivity. For older samples you switch to ⁴⁰K → ⁴⁰Ar (1.25 × 10⁹ yr, dates rocks and lava flows) or ²³⁸U → ²⁰⁶Pb (4.5 × 10⁹ yr, dates the age of Earth itself).
 </div>
+
+<h3 style="margin-top: 24px;">6b. &ldquo;Exothermic&rdquo; does <em>not</em> mean &ldquo;runaway&rdquo; for nuclear decay</h3>
+<p>A common piece of intuition: <em>since each decay releases energy, doesn't that energy go on to trigger more decays — like a chain reaction?</em> The answer for ordinary α, β, γ decay is <strong>no</strong>, and it's worth knowing why.</p>
+
+<div class="warning-callout">
+<strong>Exothermic Q only means the reaction <em>can</em> happen.</strong> Once a population of unstable nuclei exists, every nucleus has the same constant decay probability λ per unit time. That probability is set by quantum mechanics (tunneling for α, weak-interaction matrix elements for β, electromagnetic transition rates for γ) — not by how much heat the surroundings are at. Heating a sample of ²³⁸U doesn't speed up its decay; cooling it doesn't slow it down. <em>That's why <span class="mono">N(t) = N₀ e<sup>−λt</sup></span> is a fixed exponential, the same shape no matter the temperature or how much energy was released earlier.</em>
+</div>
+
+<p>Chain reactions <em>do</em> exist in nuclear physics, but they live specifically in <strong>induced reactions</strong> where the products of one event become the inputs of another. The canonical case is fission of <span class="mono">²³⁵U</span>: each fission releases 2–3 free neutrons, and those neutrons can hit other ²³⁵U nuclei and trigger more fissions — that's the multiplication factor <span class="mono">k</span>. The energy released by each fission isn't what propagates the chain; the <em>neutrons</em> are. See the <a href="fission_fusion.html" style="color: #66d9ef;">Fission &amp; Fusion page</a> for the chain-reaction simulator and the full reactor / bomb comparison.</p>
+
+<p>So: α, β, γ decay → no chain reaction, just an exponential decay curve. Fission → genuine chain reaction, with the neutrons doing the propagating. Fusion → not a chain reaction either (no &ldquo;catalyst particle&rdquo;), but high temperature keeps the rate up by raising the fraction of nuclei above the Coulomb barrier.</p>
 </div>
 
 <!-- ============================================================ -->
@@ -755,10 +810,45 @@ For a heavy parent <span class="mono">m_D ≫ m_α</span>, so the alpha carries 
 </div>
 
 <!-- ============================================================ -->
-<!-- 8. TEXTBOOK REFERENCES                                       -->
+<!-- 8. ISOTOPE REFERENCE TAB                                     -->
 <!-- ============================================================ -->
 <div class="panel">
-<h2>8. Where to read about all this</h2>
+<h2>8. Isotope reference — masses, abundances, half-lives</h2>
+<p>A curated table of common isotopes you'll see in PHYS 25 problems. <strong>Masses</strong> are neutral-atomic in atomic mass units (u). <strong>Abundance</strong> is the natural fraction (only listed for stable isotopes). <strong>t<sub>1/2</sub></strong> and decay mode are listed for unstable isotopes. Data sourced from NIST AME 2020 (masses), NUBASE 2020 (half-lives, modes), and CIAAW 2021 (natural abundances) — the same primary references your textbook's appendix is drawn from.</p>
+
+<div class="decay-tabs" id="isoTabs">
+  <button data-itab="all" class="active">All</button>
+  <button data-itab="stable">Stable only</button>
+  <button data-itab="radio">Radioactive only</button>
+  <button data-itab="alpha">α emitters</button>
+  <button data-itab="beta">β emitters</button>
+</div>
+
+<input type="text" id="isoSearch" placeholder="Filter (e.g. &quot;U&quot;, &quot;carbon&quot;, &quot;238&quot;, &quot;alpha&quot;)..." style="width: 100%; padding: 10px 14px; background: #1d2130; border: 1px solid #2a2f43; border-radius: 8px; color: #e6e8ef; font-family: inherit; font-size: 14px; margin-bottom: 10px;">
+
+<div style="max-height: 540px; overflow: auto; border: 1px solid #2a2f43; border-radius: 8px;">
+<table class="lvl" id="isoTable">
+<thead style="position: sticky; top: 0; background: #161924;">
+<tr>
+  <th>Z</th><th>Symbol</th><th>Element</th><th>A</th>
+  <th style="text-align: right;">Mass (u)</th>
+  <th style="text-align: right;">Abundance</th>
+  <th style="text-align: right;">t<sub>1/2</sub></th>
+  <th>Decay</th>
+</tr>
+</thead>
+<tbody id="isoTbody"></tbody>
+</table>
+</div>
+
+<p class="hint" style="margin-top: 10px;">~90 isotopes shown. The full NUBASE reference contains ~3,300 known nuclides. Hover any row to see additional notes where included.</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- 9. TEXTBOOK REFERENCES                                       -->
+<!-- ============================================================ -->
+<div class="panel">
+<h2>9. Where to read about all this</h2>
 <p>Pulled from the post-5/11 reference document. The Burchat lecture notes (course folder) are the most concise treatment at exactly this class's level; OpenStax UPv3 and CP2e are the textbook backups.</p>
 
 <div class="ref-block">
@@ -1592,6 +1682,153 @@ function drawC14(r) {
 }
 c14Slider.addEventListener('input', updateC14);
 updateC14();
+
+//===========================================================
+// 8. Isotope reference table
+// Data: NIST AME 2020 (masses), NUBASE 2020 (half-lives, decay modes),
+// CIAAW 2021 (natural abundances). Curated subset of ~90 isotopes.
+//===========================================================
+// fields: [Z, A, sym, name, mass (u), abundance (%, null if unstable), t12 (ISO-string, null if stable), decay]
+const isoRef = [
+  [1,1,'H','Hydrogen',1.007825,99.9885,null,'stable'],
+  [1,2,'H','Deuterium',2.014102,0.0115,null,'stable'],
+  [1,3,'H','Tritium',3.016049,null,'12.32 yr','β⁻'],
+  [2,3,'He','Helium-3',3.016029,0.000137,null,'stable'],
+  [2,4,'He','Helium-4',4.002602,99.999863,null,'stable'],
+  [3,6,'Li','Lithium-6',6.015123,7.59,null,'stable'],
+  [3,7,'Li','Lithium-7',7.016003,92.41,null,'stable'],
+  [4,7,'Be','Beryllium-7',7.016929,null,'53.22 d','EC'],
+  [4,9,'Be','Beryllium-9',9.012183,100,null,'stable'],
+  [4,10,'Be','Beryllium-10',10.013534,null,'1.39 × 10⁶ yr','β⁻'],
+  [5,10,'B','Boron-10',10.012937,19.9,null,'stable'],
+  [5,11,'B','Boron-11',11.009305,80.1,null,'stable'],
+  [6,11,'C','Carbon-11',11.011434,null,'20.36 min','β⁺'],
+  [6,12,'C','Carbon-12',12.000000,98.93,null,'stable (defines u)'],
+  [6,13,'C','Carbon-13',13.003355,1.07,null,'stable'],
+  [6,14,'C','Carbon-14',14.003242,null,'5,730 yr','β⁻'],
+  [7,13,'N','Nitrogen-13',13.005739,null,'9.97 min','β⁺'],
+  [7,14,'N','Nitrogen-14',14.003074,99.636,null,'stable'],
+  [7,15,'N','Nitrogen-15',15.000109,0.364,null,'stable'],
+  [8,15,'O','Oxygen-15',15.003066,null,'122.2 s','β⁺'],
+  [8,16,'O','Oxygen-16',15.994915,99.757,null,'stable'],
+  [8,17,'O','Oxygen-17',16.999132,0.038,null,'stable'],
+  [8,18,'O','Oxygen-18',17.999159,0.205,null,'stable'],
+  [9,18,'F','Fluorine-18',18.000938,null,'109.7 min','β⁺'],
+  [9,19,'F','Fluorine-19',18.998403,100,null,'stable'],
+  [10,20,'Ne','Neon-20',19.992440,90.48,null,'stable'],
+  [10,22,'Ne','Neon-22',21.991385,9.25,null,'stable'],
+  [11,22,'Na','Sodium-22',21.994437,null,'2.602 yr','β⁺'],
+  [11,23,'Na','Sodium-23',22.989769,100,null,'stable'],
+  [11,24,'Na','Sodium-24',23.990963,null,'14.96 h','β⁻'],
+  [12,24,'Mg','Magnesium-24',23.985042,78.99,null,'stable'],
+  [13,27,'Al','Aluminum-27',26.981538,100,null,'stable'],
+  [14,28,'Si','Silicon-28',27.976927,92.223,null,'stable'],
+  [15,31,'P','Phosphorus-31',30.973762,100,null,'stable'],
+  [15,32,'P','Phosphorus-32',31.973907,null,'14.28 d','β⁻'],
+  [16,32,'S','Sulfur-32',31.972071,94.99,null,'stable'],
+  [16,35,'S','Sulfur-35',34.969032,null,'87.51 d','β⁻'],
+  [17,35,'Cl','Chlorine-35',34.968853,75.76,null,'stable'],
+  [17,36,'Cl','Chlorine-36',35.968307,null,'3.01 × 10⁵ yr','β⁻'],
+  [17,37,'Cl','Chlorine-37',36.965903,24.24,null,'stable'],
+  [18,40,'Ar','Argon-40',39.962383,99.604,null,'stable'],
+  [19,39,'K','Potassium-39',38.963707,93.258,null,'stable'],
+  [19,40,'K','Potassium-40',39.963998,0.0117,'1.25 × 10⁹ yr','β⁻ / EC (primordial)'],
+  [19,41,'K','Potassium-41',40.961825,6.730,null,'stable'],
+  [20,40,'Ca','Calcium-40',39.962591,96.941,null,'stable'],
+  [21,45,'Sc','Scandium-45',44.955908,100,null,'stable'],
+  [22,48,'Ti','Titanium-48',47.947942,73.72,null,'stable'],
+  [25,55,'Mn','Manganese-55',54.938044,100,null,'stable'],
+  [26,55,'Fe','Iron-55',54.938293,null,'2.737 yr','EC'],
+  [26,56,'Fe','Iron-56',55.934936,91.754,null,'stable (BE peak)'],
+  [26,57,'Fe','Iron-57',56.935394,2.119,null,'stable'],
+  [27,57,'Co','Cobalt-57',56.936290,null,'271.7 d','EC'],
+  [27,59,'Co','Cobalt-59',58.933194,100,null,'stable'],
+  [27,60,'Co','Cobalt-60',59.933820,null,'5.27 yr','β⁻ + γ'],
+  [28,58,'Ni','Nickel-58',57.935342,68.077,null,'stable'],
+  [28,60,'Ni','Nickel-60',59.930786,26.223,null,'stable'],
+  [29,63,'Cu','Copper-63',62.929598,69.15,null,'stable'],
+  [29,65,'Cu','Copper-65',64.927790,30.85,null,'stable'],
+  [30,64,'Zn','Zinc-64',63.929142,49.2,null,'stable'],
+  [33,75,'As','Arsenic-75',74.921595,100,null,'stable'],
+  [35,79,'Br','Bromine-79',78.918337,50.69,null,'stable'],
+  [36,84,'Kr','Krypton-84',83.911498,56.987,null,'stable'],
+  [38,88,'Sr','Strontium-88',87.905612,82.58,null,'stable'],
+  [38,90,'Sr','Strontium-90',89.907738,null,'28.79 yr','β⁻ (fission product)'],
+  [42,99,'Mo','Molybdenum-99',98.907708,null,'65.94 h','β⁻ → ⁹⁹ᵐTc'],
+  [43,99,'Tc','Technetium-99m',98.906254,null,'6.01 h','γ (medical imaging)'],
+  [43,99,'Tc','Technetium-99',98.906254,null,'2.11 × 10⁵ yr','β⁻'],
+  [47,107,'Ag','Silver-107',106.905092,51.839,null,'stable'],
+  [47,109,'Ag','Silver-109',108.904756,48.161,null,'stable'],
+  [53,127,'I','Iodine-127',126.904473,100,null,'stable'],
+  [53,131,'I','Iodine-131',130.906124,null,'8.025 d','β⁻ (thyroid therapy)'],
+  [54,131,'Xe','Xenon-131',130.905082,21.18,null,'stable'],
+  [55,133,'Cs','Cesium-133',132.905452,100,null,'stable'],
+  [55,137,'Cs','Cesium-137',136.907085,null,'30.05 yr','β⁻ (fission product)'],
+  [56,138,'Ba','Barium-138',137.905247,71.698,null,'stable'],
+  [79,197,'Au','Gold-197',196.966569,100,null,'stable'],
+  [80,202,'Hg','Mercury-202',201.970643,29.86,null,'stable'],
+  [82,206,'Pb','Lead-206',205.974465,24.1,null,'stable (²³⁸U chain end)'],
+  [82,207,'Pb','Lead-207',206.975897,22.1,null,'stable'],
+  [82,208,'Pb','Lead-208',207.976652,52.4,null,'stable (²³²Th chain end)'],
+  [83,209,'Bi','Bismuth-209',208.980399,100,'2.01 × 10¹⁹ yr','α (effectively stable)'],
+  [84,210,'Po','Polonium-210',209.982874,null,'138.4 d','α'],
+  [86,222,'Rn','Radon-222',222.017576,null,'3.82 d','α (radon-gas hazard)'],
+  [88,226,'Ra','Radium-226',226.025410,null,'1,600 yr','α'],
+  [90,232,'Th','Thorium-232',232.038055,100,'1.40 × 10¹⁰ yr','α (primordial)'],
+  [92,234,'U','Uranium-234',234.040952,0.0054,'2.46 × 10⁵ yr','α'],
+  [92,235,'U','Uranium-235',235.043930,0.7204,'7.04 × 10⁸ yr','α (fissile)'],
+  [92,238,'U','Uranium-238',238.050788,99.2742,'4.47 × 10⁹ yr','α (primordial)'],
+  [93,237,'Np','Neptunium-237',237.048172,null,'2.14 × 10⁶ yr','α'],
+  [94,239,'Pu','Plutonium-239',239.052163,null,'24,110 yr','α (fissile, bred from ²³⁸U)'],
+  [94,244,'Pu','Plutonium-244',244.064204,null,'8.00 × 10⁷ yr','α'],
+  [95,241,'Am','Americium-241',241.056829,null,'432.6 yr','α (smoke detectors)'],
+];
+
+function isoMatchesTab(d, tab) {
+  const dec = d[7].toLowerCase();
+  if (tab === 'all') return true;
+  if (tab === 'stable') return dec.startsWith('stable');
+  if (tab === 'radio')  return !dec.startsWith('stable');
+  if (tab === 'alpha')  return dec.includes('α');
+  if (tab === 'beta')   return dec.includes('β');
+  return true;
+}
+
+let isoActiveTab = 'all';
+function renderIso() {
+  const search = document.getElementById('isoSearch').value.toLowerCase().trim();
+  const tbody = document.getElementById('isoTbody');
+  tbody.innerHTML = '';
+  for (const d of isoRef) {
+    if (!isoMatchesTab(d, isoActiveTab)) continue;
+    if (search) {
+      const haystack = (d[2] + ' ' + d[3] + ' ' + d[1] + ' ' + d[7]).toLowerCase();
+      if (!haystack.includes(search)) continue;
+    }
+    const tr = document.createElement('tr');
+    const stable = d[7].toLowerCase().startsWith('stable');
+    tr.innerHTML =
+      '<td>' + d[0] + '</td>' +
+      '<td><strong>' + d[1] + '</strong></td>' +
+      '<td>' + d[3] + '</td>' +
+      '<td>' + d[1] + '<sup>' + d[2] + '</sup></td>'.replace(d[1] + '<sup>' + d[2] + '</sup>', '<sup>' + d[2] + '</sup>' + d[1]) +
+      '<td style="text-align:right;">' + d[4].toFixed(6) + '</td>' +
+      '<td style="text-align:right;">' + (d[5] !== null ? d[5] + '%' : '—') + '</td>' +
+      '<td style="text-align:right; color:' + (stable ? '#a6e22e' : '#ffd166') + ';">' + (d[6] || '—') + '</td>' +
+      '<td style="color:' + (stable ? '#a6e22e' : '#66d9ef') + ';">' + d[7] + '</td>';
+    tbody.appendChild(tr);
+  }
+}
+
+document.getElementById('isoTabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-itab]');
+  if (!btn) return;
+  document.querySelectorAll('#isoTabs button').forEach(b => b.classList.toggle('active', b === btn));
+  isoActiveTab = btn.dataset.itab;
+  renderIso();
+});
+document.getElementById('isoSearch').addEventListener('input', renderIso);
+renderIso();
 
 //===========================================================
 // Resize handling
