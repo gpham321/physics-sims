@@ -149,6 +149,85 @@ MathJax = {
 <strong>Mean lifetime</strong>: <span class="eq">\(\tau \;=\; 1/\lambda \;=\; t_{1/2}/\ln 2 \;\approx\; 1.44\, t_{1/2}\)</span>
 </div>
 
+<h3 style="margin-top: 24px;">1a. Two ways to write the same physics: <span class="mono">N(t)</span> vs. <span class="mono">R(t)</span></h3>
+<p>The formula box above lists two characterizations of a decaying sample side-by-side: the <em>population</em> <span class="mono">N(t)</span> and the <em>activity</em> <span class="mono">R(t) ≡ |dN/dt|</span>. They aren't independent equations — they're two views of the same exponential, and you can derive each one from the other in two lines.</p>
+
+<h4>The population view <span class="mono">N(t)</span></h4>
+<p>N(t) counts the number of unstable nuclei still present in the sample. The decay law just says that count drops exponentially with time:</p>
+<div class="formula-box">
+<span class="eq">\(N(t) \;=\; N_0\,e^{-\lambda t}\)</span>
+</div>
+<p>This is what you'd see if you could count individual atoms directly (mass spectrometer, chemical assay, accelerator mass spectrometry).</p>
+
+<h4>The activity view <span class="mono">R(t)</span></h4>
+<p>R(t) is the number of decays happening per unit time — the click rate of a Geiger counter pointed at the sample. To get it from <span class="mono">N(t)</span>, just differentiate:</p>
+<div class="formula-box">
+<span class="eq">\(\dfrac{dN}{dt} \;=\; \dfrac{d}{dt}\!\left(N_0\,e^{-\lambda t}\right) \;=\; -\lambda\,N_0\,e^{-\lambda t} \;=\; -\lambda\,N(t)\)</span>
+The minus sign reflects N decreasing with time. Activity is the magnitude of that rate (positive number, &ldquo;decays per second&rdquo;):
+<span class="eq">\(R(t) \;\equiv\; \left|\dfrac{dN}{dt}\right| \;=\; \lambda\,N(t)\)</span>
+At <span class="mono">t = 0</span> we get the initial activity <span class="mono">R₀ = λN₀</span>, so:
+<span class="eq">\(R(t) \;=\; \lambda\,N_0\,e^{-\lambda t} \;=\; R_0\,e^{-\lambda t}\)</span>
+</div>
+
+<h4>The two views are interchangeable</h4>
+<ul>
+  <li>Know <span class="mono">N(t)</span>? Multiply by λ to get <span class="mono">R(t)</span>.</li>
+  <li>Know <span class="mono">R(t)</span>? Divide by λ to get <span class="mono">N(t)</span>.</li>
+  <li>Both follow the <em>same</em> exponential <span class="mono">e^(−λt)</span> with the <em>same</em> decay constant λ. They share the same half-life. If you measured both and plotted them on the same semi-log axes, they'd be two parallel straight lines.</li>
+</ul>
+
+<div class="principle-callout">
+<strong>Which one you measure depends on the instrument.</strong>
+<ul>
+  <li><strong>Geiger counter / scintillator</strong> → measures <span class="mono">R(t)</span> directly (decays per second).</li>
+  <li><strong>Mass spectrometer (esp. AMS)</strong> → measures <span class="mono">N(t)</span> directly (atom count).</li>
+</ul>
+A ¹⁴C dating lab using AMS counts the actual ¹⁴C atoms in a milligram-sized sample — much more sensitive than the traditional method of measuring the β⁻ count rate, which requires grams of carbon. Both methods give the same age because <span class="mono">N(t)/N₀ = R(t)/R₀</span> — the ratio is the same.
+</div>
+
+<h3 style="margin-top: 24px;">1b. Deriving the <span class="mono">(½)^(t/t₁/₂)</span> form</h3>
+<p>The <span class="mono">e^(−λt)</span> form falls out of the differential equation, but for problem-solving it's often more intuitive to count time in half-lives directly. Here's the algebra that gets you there.</p>
+
+<div class="formula-box">
+<strong>Step 1.</strong> &nbsp;Start with the exponential decay equation:
+<span class="eq">\(\dfrac{N}{N_0} \;=\; e^{-\lambda t}\)</span>
+
+<strong>Step 2.</strong> &nbsp;By definition of the half-life: when <span class="mono">t = t₁/₂</span>, the surviving fraction is exactly ½. Plug that in:
+<span class="eq">\(\dfrac{1}{2} \;=\; e^{-\lambda\,t_{1/2}}\)</span>
+
+<strong>Step 3.</strong> &nbsp;Solve for λ. Take the natural log of both sides:
+<span class="eq">\(\ln\!\left(\dfrac{1}{2}\right) \;=\; \ln\!\left(e^{-\lambda\,t_{1/2}}\right)\)</span>
+<span class="eq">\(-\ln 2 \;=\; -\lambda\,t_{1/2}\)</span>
+<span class="eq">\(\lambda \;=\; \dfrac{\ln 2}{t_{1/2}}\)</span>
+
+<strong>Step 4.</strong> &nbsp;Substitute that expression for λ back into the original decay law:
+<span class="eq">\(\dfrac{N}{N_0} \;=\; e^{-\lambda t} \;=\; e^{-\left(\frac{\ln 2}{t_{1/2}}\right)t} \;=\; e^{-(\ln 2)\,\frac{t}{t_{1/2}}}\)</span>
+
+<strong>Step 5.</strong> &nbsp;Use the identity <span class="mono">a^x = e^(x ln a)</span>, which rearranges to <span class="mono">e^(−(ln 2)·x) = (e^(−ln 2))^x = (½)^x</span>. Apply it with <span class="mono">x = t / t₁/₂</span>:
+<span class="eq">\(e^{-(\ln 2)\,\frac{t}{t_{1/2}}} \;=\; \left(e^{-\ln 2}\right)^{t/t_{1/2}} \;=\; \left(\dfrac{1}{2}\right)^{t/t_{1/2}}\)</span>
+
+<strong>Result.</strong>
+<span class="eq">\(\boxed{\;\;\dfrac{N}{N_0} \;=\; \left(\dfrac{1}{2}\right)^{t/t_{1/2}}\;\;}\)</span>
+</div>
+
+<p>The exponent <span class="mono">t/t₁/₂</span> just counts <em>how many half-lives have elapsed</em>. After one half-life the fraction is (½)¹ = ½; after two it's (½)² = ¼; after n half-lives, (½)ⁿ.</p>
+
+<h4>Quick check</h4>
+<p>If <span class="mono">t = 3·t₁/₂</span> (three half-lives have passed):</p>
+<div class="formula-box">
+<span class="eq">\(\dfrac{N}{N_0} \;=\; \left(\dfrac{1}{2}\right)^{3} \;=\; \dfrac{1}{8} \;=\; 12.5\%\)</span>
+</div>
+<p>You can verify against the exponential form: <span class="mono">e^(−λ · 3 t₁/₂) = e^(−3 ln 2) = (e^(ln 2))^(−3) = 2^(−3) = 1/8</span>. Identical.</p>
+
+<div class="good-callout">
+<strong>Which form to use when.</strong>
+<ul>
+  <li><span class="mono">N₀ e^(−λt)</span> — best when you have λ explicitly, when you need to differentiate / integrate, or when t isn't a whole number of half-lives.</li>
+  <li><span class="mono">N₀ (½)^(t/t₁/₂)</span> — best for back-of-envelope problems where t is measured in half-lives (&ldquo;5,000 years ≈ 0.87 half-lives of ¹⁴C, so the fraction left is (½)^0.87 ≈ 0.55&rdquo;).</li>
+</ul>
+They're <em>exactly the same equation</em>. The derivation above is just the substitution that connects them.
+</div>
+
 <h4>Reading half-lives</h4>
 <ul style="font-size: 13.5px;">
   <li>After <strong>1 half-life</strong>: 50% remains</li>

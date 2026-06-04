@@ -590,7 +590,7 @@ GaAs is the classic direct-gap semiconductor: at 1.42 eV its gap sits just below
 <!-- 5. CONCEPT-CHECK — WORKSHEET 8A MULTIPLE CHOICE              -->
 <!-- ============================================================ -->
 <div class="panel">
-<h2>6. Concept check — the worksheet's three trick questions</h2>
+<h2>6. Concept check — band-theory trick questions</h2>
 <p>The Topic 15 worksheet asks three multiple-choice questions; for each one <em>more than one answer can be right</em>. Click an option to check it. Multiple-correct, so click each one you think is true.</p>
 
 <div class="mc-question" id="q1">
@@ -654,10 +654,68 @@ GaAs is the classic direct-gap semiconductor: at 1.42 eV its gap sits just below
 <div class="principle-callout">
 <strong>The big idea connecting all three.</strong> A material with a <em>full</em> valence band and an <em>empty</em> conduction band can neither absorb a visible photon (no allowed final state below the violet) nor conduct (no empty state for an electron to move into) — <em>provided</em> the gap is wider than the relevant energy scale (photon energy for the first, k_B T for the second). Diamond satisfies both at room temperature; silicon satisfies the second only barely, which is why it's a semiconductor instead of an insulator.
 </div>
+
+<h3 style="margin-top: 28px;">6b. Two more — True/False, the &ldquo;delocalized&rdquo; trap</h3>
+<p>Two true/false questions that poke at the same band-structure ideas as Q1–Q3 above, but from a different angle — and the second in particular forces you to be precise about a word everyone uses loosely: <strong>delocalized</strong>. Click an option to check.</p>
+
+<div class="mc-question" id="qh">
+  <div class="q-text">(h) True or False? &nbsp; <em>If atoms which have half-filled outer electron shells are brought together into a crystal, they tend to form covalent bonds and are insulators or semiconductors.</em></div>
+  <div class="mc-options">
+    <button data-correct="true">True</button>
+    <button data-correct="false">False</button>
+  </div>
+  <div class="mc-feedback">
+    <strong>Answer: True.</strong>
+    <p style="margin: 6px 0;">A &ldquo;half-filled outer shell&rdquo; here means an atom whose outermost s and p orbitals are half-occupied — 4 valence electrons in the 8 available slots of an <span class="mono">s²p⁶</span> octet. Carbon (2s²2p²), silicon (3s²3p²), germanium (4s²4p²) all fit. When such atoms are brought together:</p>
+    <ul>
+      <li><strong>Covalent bonding is favored.</strong> Each atom shares one electron with each of four neighbors. The shared pairs let every atom &ldquo;effectively&rdquo; complete its octet (its own 4 valence electrons + 4 shared = 8). That's exactly the sp³ tetrahedral structure of diamond and silicon.</li>
+      <li><strong>In band-theory language</strong>: the 4 bonding orbitals per atom fill <em>completely</em> with 2 electrons each (8 electrons per atom = 4 valence + 4 from neighbors), forming a full valence band. The corresponding 4 antibonding orbitals per atom sit higher in energy as an empty band. Between them is a band gap — large for diamond (5.47 eV → insulator), modest for silicon (1.12 eV → semiconductor), small for germanium (0.67 eV → narrow-gap semiconductor).</li>
+    </ul>
+    <p style="margin: 6px 0;">So the chain of logic in the question — &ldquo;half-filled outer shell → covalent bonds → insulator/semiconductor&rdquo; — is exactly right for s/p-block atoms. Quick mental check: every column-14 element (C, Si, Ge, Sn, Pb) follows the rule.</p>
+    <p style="margin: 6px 0; color: #9aa2b6;"><em>A footnote on transition metals:</em> &ldquo;half-filled&rdquo; can also describe d⁵ (Mn, Cr³⁺), since the d subshell holds 10. But the (h) rule doesn't apply there — d⁵ atoms typically end up <em>metallic</em>, because their d band overlaps with the s band rather than forming clean bonding/antibonding pairs. The rule is for valence s/p shells, not for d.</em></p>
+  </div>
+</div>
+
+<div class="mc-question" id="qj">
+  <div class="q-text">(j) True or False? &nbsp; <em>Diamond is insulating because its electrons are localized around individual atoms.</em></div>
+  <div class="mc-options">
+    <button data-correct="false">True</button>
+    <button data-correct="true">False</button>
+  </div>
+  <div class="mc-feedback">
+    <strong>Answer: False.</strong> &nbsp;In diamond, like in other covalently-bonded crystals, electrons are <em>delocalized</em> — and that turns out to be the heart of why the question's reasoning fails.
+    <p style="margin: 6px 0;">This is the same subtle point as Q3(a) above. Diamond's valence electrons are <em>not</em> localized on individual carbons; they sit in sp³ covalent bonds that spread each electron across two adjacent atoms. Equivalently in k-space, the valence band is built from delocalized Bloch states across the whole crystal (Wannier ↔ Bloch are unitarily related — both descriptions are mathematically valid).</p>
+    <p style="margin: 6px 0;">So if it's not localization that makes diamond insulating, what is? Two conditions, both met by diamond:</p>
+    <ol>
+      <li><strong>The valence band is completely full</strong> → for every Bloch state with momentum +k there's an equally-occupied state with −k, so net current = 0 by symmetry.</li>
+      <li><strong>The gap above is large</strong> (5.47 eV, much bigger than k<sub>B</sub>T ≈ 0.025 eV at room temperature) → no thermal mechanism can promote enough electrons into the empty conduction band to make a dent in the conductivity.</li>
+    </ol>
+    <p style="margin: 6px 0;">The question's <em>conclusion</em> (diamond is insulating ✓) is right; its <em>reason</em> (localized electrons ✗) is wrong. That's what makes it false as a T/F: the &ldquo;because&rdquo; clause has to actually be the cause.</p>
+  </div>
+</div>
+
+<div class="key-takeaway">
+<strong>The three-way distinction that fixes the confusion.</strong>
+<table style="width: 100%; border-collapse: collapse; font-family: ui-monospace, monospace; font-size: 13px; margin: 10px 0;">
+<thead>
+<tr style="border-bottom: 1px solid rgba(255,77,184,0.4);">
+  <th style="text-align: left; padding: 6px 12px; color: #ff4db8;">Property</th>
+  <th style="text-align: left; padding: 6px 12px; color: #ff4db8;">Meaning</th>
+  <th style="text-align: left; padding: 6px 12px; color: #ff4db8;">Example where it's the case</th>
+</tr>
+</thead>
+<tbody>
+<tr><td style="padding: 6px 12px;">localized</td><td style="padding: 6px 12px;">electron stuck on one atom</td><td style="padding: 6px 12px;">core 1s electrons; isolated-atom valence electrons; Cl⁻ in NaCl</td></tr>
+<tr><td style="padding: 6px 12px;">delocalized</td><td style="padding: 6px 12px;">electron's wavefunction spreads over many atoms (bonds or Bloch states)</td><td style="padding: 6px 12px;"><strong>diamond, Si, Cu</strong></td></tr>
+<tr><td style="padding: 6px 12px;">mobile</td><td style="padding: 6px 12px;">electron can carry net current (= delocalized <em>and</em> has empty nearby states to move into)</td><td style="padding: 6px 12px;">Cu (partial band); Si only at room T (a few thermally promoted carriers)</td></tr>
+</tbody>
+</table>
+<p style="margin: 8px 0 0; color: #e6e8ef;"><strong>Delocalized does not imply mobile.</strong> Conducting requires delocalization <em>plus</em> empty nearby states to drift into. Metals have both (partial band). Diamond has only the first (full band, big gap). That's why (j) is false — &ldquo;localized → insulating&rdquo; gets the mechanism wrong; diamond is delocalized-but-immobile.</p>
+</div>
 </div>
 
 <!-- ============================================================ -->
-<!-- 6. ELECTRON–HOLE PAIRS (WORKSHEET ITEMS 6–7)                  -->
+<!-- 7. ELECTRON–HOLE PAIRS (WORKSHEET ITEMS 6–7)                  -->
 <!-- ============================================================ -->
 <div class="panel">
 <h2>7. Creating electron–hole pairs — the wave and particle pictures</h2>
